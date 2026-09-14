@@ -1,0 +1,102 @@
+%%%%%%%% CSCI 566 PROJECT PROPOSAL %%%%%%%%%%%%%%%%%
+%%%%%%%% Adapted from the provided ICML 2021 template %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Keep the provided ICML style file unchanged.
+\usepackage[accepted]{icml2021}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Project Proposal for Understanding Reduced-Lead ECG Robustness Under Cross-Dataset Shift}
+
+\begin{icmlauthorlist}
+
+\icmlauthor{Brandon Tsai}{}
+\icmlauthor{Calvin Kwong}{}
+\icmlauthor{Chien (Aaron) Lee}{}
+
+\par\vspace{0.02in}
+
+\icmlauthor{Matthew (Matt) Montoya}{}
+\icmlauthor{Will Liao}{}
+\icmlauthor{Yifei Wang}{}
+\icmlauthor{Yinu (Frank) Chen}{}
+
+\end{icmlauthorlist}
+
+\vskip 0.3in
+]
+
+\begin{abstract}
+Deep ECG classifiers may face two deployment changes at once: the test data may come from a dataset not seen during development, and fewer than 12 leads may be available. The PhysioNet/Computing in Cardiology Challenge 2021 found that aggregate performance could remain relatively stable across reduced-lead settings while changing more substantially on unseen datasets (Reyna et al., 2021). We will study how these two effects interact. Using four public ECG datasets, we will compare a residual CNN and a waveform Transformer under standard 12-lead training and structured lead-dropout training. Each model will be developed on three datasets and tested on the fourth, rotating the held-out dataset across all four. We will then evaluate each trained deep model at 12, 6, 4, 3, and 2 leads and compare against a feature-based XGBoost baseline.
+\end{abstract}
+
+\section{Introduction}
+
+Modern deep-learning models can learn directly from multichannel ECG waveforms, but strong results on familiar data do not guarantee reliable performance after deployment. ECG datasets can differ in patient populations, disease prevalence, recording systems, preprocessing, annotation practices, and signal quality. At the same time, the full 12-lead input may not always be available. Prior Challenge results suggest that reducing the number of leads and moving to an unseen dataset are not equivalent sources of difficulty, and diagnosis-specific behavior can be hidden by aggregate scores (Reyna et al., 2021).
+
+Our research question is: \emph{Under cross-dataset shift, how does reduced-lead ECG classification robustness vary across model families and diagnoses, and does structured lead-dropout training consistently improve it?}
+
+\subsection{Why is it useful?}
+
+A model that depends on the datasets and lead configuration seen during development may be unreliable in a new setting. Studying both changes together can identify which diagnoses and model families are most sensitive, whether reduced-lead robustness transfers to held-out datasets, and whether a simple training intervention improves reliability. A negative result is also useful: if lead dropout does not help consistently, then exposure to missing leads alone is not enough to solve cross-dataset generalization.
+
+\subsection{How is it interesting?}
+
+The intuitive expectation is that fewer leads should steadily reduce performance. However, the 2021 Challenge observed relatively small aggregate changes across standardized lead combinations while performance varied much more on unseen datasets (Reyna et al., 2021). This creates a useful interaction to study: a model may appear robust to fewer leads on familiar data but fail when the same reduced-lead test is applied to a held-out dataset. We will examine whether that pattern depends on architecture and diagnosis rather than treating lead count as an isolated variable.
+
+\section{Potential Solution}
+
+\subsection{Data and Evaluation}
+
+We will use PTB-XL, Georgia/G12EC, Chapman-Shaoxing, and Ningbo from the PhysioNet/CinC 2021 collection. These are large 500 Hz ECG datasets with compatible short recordings, making them practical for a controlled cross-dataset study. The task will be multi-label classification. Our current candidate labels are normal sinus rhythm, sinus bradycardia, sinus tachycardia, and T-wave abnormality; we will finalize the set after checking label support and diagnosis-specific reduced-lead behavior across all four datasets.
+
+For each outer rotation, three datasets will form the development pool and the fourth will be reserved for final testing. A training/validation split inside the development pool will be used for model selection, early stopping, and hyperparameter tuning. Repeated recordings from the same known patient will remain in the same split where reliable patient identifiers are available. The held-out dataset will not be used for model selection. Before training, we will validate lead names, signal scaling and length, labels, missing or malformed records, and duplicate recordings, and use one shared waveform preprocessing protocol across the deep models.
+
+\subsection{Models and Reduced-Lead Training}
+
+We will compare two waveform-only deep model families. The first is a 1D residual CNN informed by the residual architecture used in a top-performing 2021 Challenge system, but without that system's auxiliary attention component (Nejedly et al., 2021). The second is a convolution-free waveform Transformer informed by prior multi-lead ECG work (Natarajan et al., 2021). Keeping both models waveform-only makes the comparison focus on primarily convolutional versus self-attention-based representations.
+
+Each model will use two training strategies. Standard training uses all 12 leads. Structured lead-dropout training presents examples using the Challenge's standardized 12-, 6-, 4-, 3-, or 2-lead configurations, with unavailable channels masked. Both strategies will then be evaluated at all five lead counts on the held-out dataset. Across two architectures, two training strategies, and four held-out-dataset rotations, this gives 16 deep-model configurations.
+
+We will also train a feature-based XGBoost baseline separately for each held-out-dataset rotation and lead configuration. The primary metric will be macro AUROC across the selected diagnoses, with per-diagnosis AUROC, AUPRC, and F1 as secondary measures. F1 thresholds will be selected using development validation data only and fixed before evaluation on the held-out dataset. We will compare each reduced-lead result with its 12-lead result to measure how much discrimination is preserved as leads are removed.
+
+\section{Expected Outcomes}
+
+We expect performance to depend on both the held-out dataset and the diagnosis rather than decline uniformly with lead count. Our main hypothesis is that structured lead dropout will reduce reduced-lead degradation compared with standard 12-lead training, but the size of the benefit may differ between the residual CNN and Transformer and across diagnoses. We will also check whether improved reduced-lead robustness comes at the cost of lower 12-lead performance. If lead dropout provides little or inconsistent benefit, that result would still clarify the limits of missing-lead training under cross-dataset shift.
+
+\section{Timeline}
+
+\subsection{Weeks 1--3: Dataset and Pipeline Preparation}
+Finalize the label set, validate the four datasets, implement preprocessing and patient-aware splitting where possible, and complete an end-to-end smoke test.
+
+\subsection{Weeks 4--6: Baselines and Model Development}
+Implement XGBoost, the residual CNN, and the waveform Transformer; establish standard 12-lead training and the held-out-dataset evaluation pipeline.
+
+\subsection{Weeks 7--10: Robustness Experiments}
+Run the four held-out-dataset rotations, add structured lead-dropout training, evaluate 12-, 6-, 4-, 3-, and 2-lead conditions, and analyze aggregate and diagnosis-specific results.
+
+\subsection{Weeks 11--12: Analysis and Final Deliverables}
+Complete error analysis and reproducibility checks, finalize figures and conclusions, and prepare the poster/demo and final report.
+
+\section*{References}
+\noindent Reyna, M. A. et al. (2021). Will two do? Varying dimensions in electrocardiography: The PhysioNet/Computing in Cardiology Challenge 2021. \textit{Computing in Cardiology}.
+
+\noindent Nejedly, P. et al. (2021). Classification of ECG using ensemble of residual CNNs with attention mechanism. \textit{Computing in Cardiology}.
+
+\noindent Natarajan, A. et al. (2021). Convolution-free waveform transformers for multi-lead ECG classification. \textit{Computing in Cardiology}.
+
+\end{document}
