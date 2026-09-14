@@ -68,11 +68,11 @@ For each outer rotation, three datasets will form the development pool and the f
 
 \subsection{Models and Reduced-Lead Training}
 
-We will compare two waveform-only deep model families. The first is a 1D residual CNN informed by the residual architecture used in a top-performing 2021 Challenge system, but without that system's auxiliary attention component (Nejedly et al., 2021). The second is a convolution-free waveform Transformer informed by prior multi-lead ECG work (Natarajan et al., 2021). Keeping both models waveform-only makes the comparison focus on primarily convolutional versus self-attention-based representations.
+We will compare two waveform deep model families and a statistical model. The first deep model is a 1D residual CNN informed by the residual architecture used in a top-performing 2021 Challenge system, but without that system's auxiliary attention component (Nejedly et al., 2021). The second deep model is a convolution-free waveform Transformer informed by prior multi-lead ECG work (Natarajan et al., 2021). Keeping both deep models waveform-only makes the comparison focus on primarily convolutional versus self-attention-based representations.
 
 Each model will use two training strategies. Standard training uses all 12 leads. Structured lead-dropout training presents examples using the Challenge's standardized 12-, 6-, 4-, 3-, or 2-lead configurations, with unavailable channels masked. Both strategies will then be evaluated at all five lead counts on the held-out dataset. Across two architectures, two training strategies, and four held-out-dataset rotations, this gives 16 deep-model configurations.
 
-We will also train a feature-based XGBoost baseline separately for each held-out-dataset rotation and lead configuration. The primary metric will be macro AUROC across the selected diagnoses, with per-diagnosis AUROC, AUPRC, and F1 as secondary measures. F1 thresholds will be selected using development validation data only and fixed before evaluation on the held-out dataset. We will compare each reduced-lead result with its 12-lead result to measure how much discrimination is preserved as leads are removed.
+The statistical model a feature-based XGBoost baseline separately for each held-out-dataset rotation and lead configuration. The primary metric will be macro AUROC across the selected diagnoses, with per-diagnosis AUROC, AUPRC, and F1 as secondary measures. F1 thresholds will be selected using development validation data only and fixed before evaluation on the held-out dataset. We will compare each reduced-lead result with its 12-lead result to measure how much discrimination is preserved as leads are removed.
 
 \section{Expected Outcomes}
 
@@ -86,7 +86,7 @@ Finalize the label set, validate the four datasets, implement preprocessing and 
 \subsection{Weeks 4--6: Baselines and Model Development}
 Implement XGBoost, the residual CNN, and the waveform Transformer; establish standard 12-lead training and the held-out-dataset evaluation pipeline.
 
-\subsection{Weeks 7--10: Robustness Experiments}
+\subsection{Weeks 7--10: Lead-Dropout Training and Robustness Experiments}
 Run the four held-out-dataset rotations, add structured lead-dropout training, evaluate 12-, 6-, 4-, 3-, and 2-lead conditions, and analyze aggregate and diagnosis-specific results.
 
 \subsection{Weeks 11--12: Analysis and Final Deliverables}
