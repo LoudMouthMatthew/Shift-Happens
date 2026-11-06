@@ -1,0 +1,3 @@
+# Shared default experiment configuration.
+project: shift-happens
+seed: 42
