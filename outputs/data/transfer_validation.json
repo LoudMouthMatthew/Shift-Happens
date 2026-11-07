@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "date": "2026-11-05",
+  "scope": "Person A local transfer only; no model training or held-out predictive evaluation",
+  "manifest_rows": 77333,
+  "signal_eligible": 75725,
+  "manifest_checksums_verified": true,
+  "unit_tests_passed": 6,
+  "real_record_checks": [
+    {
+      "dataset": "PTB-XL",
+      "record_id": "HR00001",
+      "deterministic": true,
+      "identical_to_original_preprocessing": true,
+      "metadata_and_audit_hash_verified": true,
+      "valid_samples": 5000
+    },
+    {
+      "dataset": "Georgia",
+      "record_id": "E00001",
+      "deterministic": true,
+      "identical_to_original_preprocessing": true,
+      "metadata_and_audit_hash_verified": true,
+      "valid_samples": 5000
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "record_id": "JS00001",
+      "deterministic": true,
+      "identical_to_original_preprocessing": true,
+      "metadata_and_audit_hash_verified": true,
+      "valid_samples": 5000
+    },
+    {
+      "dataset": "Ningbo",
+      "record_id": "JS10650",
+      "deterministic": true,
+      "identical_to_original_preprocessing": true,
+      "metadata_and_audit_hash_verified": true,
+      "valid_samples": 5000
+    },
+    {
+      "dataset": "Georgia",
+      "record_id": "E00841",
+      "deterministic": true,
+      "identical_to_original_preprocessing": true,
+      "metadata_and_audit_hash_verified": true,
+      "valid_samples": 2500
+    },
+    {
+      "dataset": "Ningbo",
+      "record_id": "S23074",
+      "deterministic": true,
+      "identical_to_original_preprocessing": true,
+      "metadata_and_audit_hash_verified": true,
+      "valid_samples": 5000
+    }
+  ],
+  "batch_shape": [
+    6,
+    12,
+    5000
+  ],
+  "known_short_record_checked": true,
+  "header_signal_stem_alias_checked": true,
+  "branch_created": false,
+  "committed": false,
+  "pushed": false
+}

@@ -1,0 +1,12 @@
+{
+  "protocol_version": "ecg-preparation-v1-person-a-transfer",
+  "sample_rate_hz": 500,
+  "duration_seconds": 10,
+  "short_record_policy": "right_zero_pad_with_valid_time_mask",
+  "long_record_policy": "reject_over_10_seconds",
+  "centering": "per_record_per_lead_median_over_recorded_samples",
+  "amplitude_scale_mV": 1.0,
+  "filtering": "none",
+  "nonfinite_policy": "exclude_no_imputation",
+  "flat_std_threshold_mV": 1e-8
+}

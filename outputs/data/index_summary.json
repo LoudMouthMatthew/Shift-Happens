@@ -1,0 +1,33 @@
+{
+  "snapshot_date": "2026-11-05",
+  "scope": "Person A: signal indexing and ingestion only; not a training cohort or split assignment",
+  "records": 77333,
+  "signal_eligible": 75725,
+  "datasets": {
+    "Chapman-Shaoxing": {
+      "records": 10247,
+      "signal_eligible": 10232
+    },
+    "Georgia": {
+      "records": 10344,
+      "signal_eligible": 10329
+    },
+    "Ningbo": {
+      "records": 34905,
+      "signal_eligible": 33328
+    },
+    "PTB-XL": {
+      "records": 21837,
+      "signal_eligible": 21836
+    }
+  },
+  "manifest_uncompressed_sha256": "82720cd2b4d06e913415ee78427c4adc310ea80f53195044766f8fa60780f8f1",
+  "manifest_gzip_sha256": "8df3e6839bf531ee2bf2d0ee0ba9881042c95ddf8719c97ba476589afef45b1c",
+  "source_artifacts": {
+    "files/ecg_inspection_results/ecg_metadata_all.csv": "29ef82a4e7ef84ccf997a804b3295ece7516ba7e8612b8ac1d0e5da87c2d7750",
+    "files/ecg_pipeline_results/signal_quality_all.csv": "38cc1c6ab9667c37348998cc8fca0ffb44a2b76120e8c19fa8b02f73386e6e9c",
+    "files/ecg_pipeline_results/patient_groups.csv": "317b6d9e13a697a50ae7a0100cee7343eeba8cdd50d0b4456e9388e1a33583ff"
+  },
+  "patient_id_provenance": "Pass-through of previously recovered metadata; this package does not recover or infer identity. Empty IDs remain unknown.",
+  "labels": "Raw codes only; no target mapping, label negatives, split membership, or duplicate decisions are assigned by this package."
+}
