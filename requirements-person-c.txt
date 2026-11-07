@@ -1,0 +1,5 @@
+# Dependencies for CNN, config example, and interface tests.
+torch>=2.2,<3
+pytest>=8,<10
+PyYAML>=6,<7
+numpy>=1.24,<3
