@@ -3,8 +3,9 @@ import numpy as np
 import pytest
 import torch
 import wfdb
+from pathlib import Path
 from torch.utils.data import DataLoader
-from src.data.loader import ECGDataset, collate_ecg
+from src.data.loader import ECGDataset, collate_ecg, read_manifest
 from src.data.preprocessing import LEADS, canonical_record, physical_sha256, preprocess
 
 
@@ -90,3 +91,17 @@ def test_exclusions_and_manifest_mismatch_fail_explicitly(tmp_path):
         ECGDataset([dict(row, physical_sha256='bad')], tmp_path)[0]
     with pytest.raises(ValueError, match='relative'):
         canonical_record('../outside.hea', tmp_path)
+
+
+def test_known_checksum_failure_is_excluded_from_the_manifest(tmp_path):
+    manifest = Path(__file__).resolve().parents[1] / 'manifests/data/dataset_manifest.csv.gz'
+    matches = [row for row in read_manifest(manifest)
+               if (row['dataset'], row['record_id']) == ('Ningbo', 'JS13118')]
+    assert len(matches) == 1
+    row = matches[0]
+    assert row['signal_eligible'] == '0'
+    assert row['validation_status'] == 'signal_excluded'
+    assert 'header_checksum_mismatch' in row['exclusion_reasons'].split('|')
+    # Rejection occurs before file access, even if the caller includes this row.
+    with pytest.raises(ValueError, match='not signal-eligible: JS13118'):
+        ECGDataset(matches, tmp_path)

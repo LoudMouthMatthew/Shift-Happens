@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-07",
+  "status": "passed",
+  "input": "Four raw Challenge 2021 v1.0.3 cohorts and public PTB-XL v1.0.1 references",
+  "header_records": 77333,
+  "header_errors": 0,
+  "waveforms_audited": 77333,
+  "signal_eligible": 75724,
+  "automatic_checksum_exclusions": [
+    {
+      "dataset": "Ningbo",
+      "record_id": "JS13118",
+      "leads": "I|II|III|aVR|aVL|aVF|V1|V2|V3|V4|V5|V6"
+    }
+  ],
+  "ptb_records_joined": 21837,
+  "ptb_unique_patients": 18885,
+  "reference_waveform_checks": 24,
+  "fresh_download_mode_verified": true,
+  "offline_cached_full_pipeline_verified": true,
+  "manifest_comparison": {
+    "uncompressed_bytes_identical": true,
+    "gzip_bytes_identical": true,
+    "expected_uncompressed_sha256": "11db421d726858212b16af970ccf4d845d1751bdf44c962a1386820fd0a206d0",
+    "rebuilt_uncompressed_sha256": "11db421d726858212b16af970ccf4d845d1751bdf44c962a1386820fd0a206d0"
+  },
+  "tests_passed": 15,
+  "machine_specific_paths_in_generated_tables": false,
+  "raw_files_modified": false,
+  "tracked_manifest_replaced": false,
+  "large_intermediates_git_ignored": true,
+  "code_sha256": {
+    "scripts/prepare_data.py": "d2b49b438f44faaee7de894c906ea513fcb1b3154f0887a67ae5a86db8c50106",
+    "scripts/index_data.py": "1d0bb227b4e41d9328366d69c9ec7f8d3bc23edad88e6bfe0178c907fee9f4f5",
+    "scripts/audit_data.py": "21e9ac09b93fa50e44dfbd4368508f1cf8696d590e115c653df2169282383640",
+    "scripts/recover_patient_metadata.py": "ffcd5123c5f66a77ba7cc99911cdf82e2c8e8df2ffd1f3ed837aa9af685582da",
+    "scripts/generate_data_manifest.py": "9cc8fb621c070dbe88103cb3863b94c816da4161b1c711ba9bfc5a57f54adba3",
+    "src/data/preparation_io.py": "12b4a0faf5fec781f19dfdbd881b646e98c96bce7d8799e36a8d76ab7e00f69f",
+    "src/data/preprocessing.py": "f8ea536d7f4524197cb69c122d624663549ad60f8d4caef6f6a44ffa23bee33a",
+    "configs/audit.json": "be75427022ec9643d3714f5ac243f0d8e061dba4433956646aaf462270edd677"
+  }
+}

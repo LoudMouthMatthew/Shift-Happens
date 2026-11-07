@@ -13,8 +13,12 @@ unchanged placeholders for their assigned owners.
 - `configs/data.json`: transferred waveform policy, extracted from the prior config.
 - `manifests/data/dataset_manifest.csv.gz`: full ingestion index; read directly as gzip.
 - `outputs/data/index_summary.json`: counts, source hashes and provenance.
+- `outputs/data/integrity_exclusions.json`: evidence for the JS13118 checksum exclusion.
 - `tests/test_loader.py`: scaling, shape, determinism, metadata, batching and invalid-input checks.
 - `scripts/preview_data.py`: real-batch example without training or label inference.
+- `scripts/prepare_data.py`: complete raw-to-manifest preparation, with individual
+  indexing, signal-audit, patient-recovery and export scripts.
+- [Preparation guide](PREPARATION.md): required raw/public inputs, commands and provenance.
 
 Use Python 3.12. `configs/requirements-data.txt` records the loader/test dependencies
 from the original environment; it is not a replacement for the team's complete
@@ -25,13 +29,14 @@ python -m pip install -r configs/requirements-data.txt
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider tests/test_loader.py
 ```
 
-Raw data are not included. Supply the absolute path of the Challenge 2021 v1.0.3
+Raw data are not included. Supply the path of the Challenge 2021 v1.0.3
 `training` directory containing `ptb-xl/`, `georgia/`, `chapman_shaoxing/`, and
 `ningbo/`. Keep all nested folders and filenames. The actual signal filename is
 read from each header, including the S23074/JS23074 stem mismatch.
 
 ```sh
-python -m scripts.preview_data --data-root /absolute/path/to/training --dataset Georgia
+export ECG_DATA_ROOT="data/raw/challenge-2021/1.0.3/training"
+python -m scripts.preview_data --data-root "$ECG_DATA_ROOT" --dataset Georgia
 ```
 
 ## Input, output and semantics
@@ -52,6 +57,15 @@ accepts 5–10-second records, rejects non-finite values, wholly flat leads
 (std below 1e-8 mV), and severe ADC saturation (at least 1% of any lead). Its
 engineering noise flags do not claim clinical cleanliness. Hash checks detect
 changes to indexed waveforms. Raw input files are never modified.
+
+The manifest was amended on 2026-11-07 to exclude Ningbo `JS13118` for
+`header_checksum_mismatch`, reducing signal-eligible records to 75,724. The
+record remains indexed and the loader rejects it before file access. See
+[`manifests/data/README.md`](../../manifests/data/README.md) and the integrity
+evidence above. Person B must propagate this exclusion into their selected rows;
+their previously prepared split files are not changed by this module. The
+original 2026-11-05 transfer report records the initial manifest counts; the
+current index summary and integrity validation describe the amended manifest.
 
 With `DataLoader(..., collate_fn=collate_ecg)`, batches contain:
 
@@ -90,7 +104,7 @@ from src.data.loader import ECGDataset, collate_ecg
 # label_columns and mask_columns: Person B's agreed ordered output columns.
 dataset = ECGDataset(
     selected_rows,
-    data_root="/absolute/path/to/training",
+    data_root="data/raw/challenge-2021/1.0.3/training",
     label_columns=label_columns,
     label_mask_columns=mask_columns,
 )

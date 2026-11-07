@@ -1,6 +1,6 @@
 """Person A real-batch preview; no label mapping, split creation or training.
 
-Run from repository root: python -m scripts.preview_data --data-root /path/to/training
+Run from repository root: python -m scripts.preview_data --data-root data/raw/training
 """
 import argparse
 from torch.utils.data import DataLoader

@@ -13,9 +13,13 @@ Georgia/G12EC, Chapman-Shaoxing, and Ningbo, including raw diagnosis codes,
 available patient information, and signal eligibility/exclusion status. It is not
 a training split or finalized target-label manifest; raw ECGs are not included.
 
-**Verification:** six loader tests pass. Real-record checks across all four
+**Verification:** seven loader tests and eight preparation tests pass. Real-record checks across all four
 datasets, including a short recording and a header/signal filename mismatch,
 match the original preprocessing outputs.
+
+**Integrity update (2026-11-07):** Ningbo `JS13118` is excluded for a header
+checksum mismatch on all 12 leads. The index retains all 77,333 rows, with 75,724
+signal-eligible records. Person B should carry this exclusion into saved splits.
 
 **Remaining coordination:** confirm Person B's label definitions/order, masks,
 and saved split manifests; verify a real labeled batch together; then integrate
@@ -23,3 +27,6 @@ with Person E's training loop when it is ready.
 
 See the [Person A loader guide](src/data/README.md) for dependencies, data paths,
 batch interfaces, test commands, a runnable preview example, and handoff details.
+The [raw-to-manifest preparation guide](src/data/PREPARATION.md) documents the
+complete generation scripts, including the three upstream CSVs. Paths are
+configurable; no machine-specific dataset paths are stored in the code or outputs.

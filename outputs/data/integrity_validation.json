@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "date": "2026-11-07",
+  "manifest_rows": 77333,
+  "signal_eligible": 75724,
+  "ningbo_signal_eligible": 33327,
+  "manifest_hashes_verified": true,
+  "only_one_manifest_row_changed": true,
+  "changes": [
+    [
+      "Ningbo",
+      "JS13118",
+      {
+        "signal_eligible": [
+          "1",
+          "0"
+        ],
+        "validation_status": [
+          "signal_eligible",
+          "signal_excluded"
+        ],
+        "exclusion_reasons": [
+          "",
+          "header_checksum_mismatch"
+        ]
+      }
+    ]
+  ],
+  "excluded_record_rejected_by_loader": true,
+  "existing_real_record_checks_passed": 6,
+  "unit_tests_passed": 7
+}

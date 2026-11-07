@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-07",
+  "action": "Mark signal-ineligible; retain manifest row and unmodified raw files",
+  "dataset": "Ningbo",
+  "record_id": "JS13118",
+  "relative_header": "ningbo/g3/JS13118.hea",
+  "reason": "header_checksum_mismatch",
+  "checksum_mismatch_leads": [
+    "I",
+    "II",
+    "III",
+    "aVR",
+    "aVL",
+    "aVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "maximum_absolute_amplitude_mV": 32.703,
+  "full_cohort_checks": {
+    "records": 77333,
+    "header_errors": 0,
+    "mat_errors": 0,
+    "shape_errors": 0,
+    "checksum_checked": 77333,
+    "checksum_mismatch_records": 1,
+    "initial_value_mismatch_records": 0,
+    "physical_hash_changes": 0
+  },
+  "official_copy_comparison": {
+    ".hea": {
+      "local_bytes": 757,
+      "downloaded_bytes": 757,
+      "byte_identical": true,
+      "local_sha256": "063951664ff7c889d18281107a98f1f09be6d7375ee248ae464c397519c81f30",
+      "official_download_sha256": "063951664ff7c889d18281107a98f1f09be6d7375ee248ae464c397519c81f30",
+      "source_url": "https://physionet.org/files/challenge-2021/1.0.3/training/ningbo/g3/JS13118.hea"
+    },
+    ".mat": {
+      "local_bytes": 120024,
+      "downloaded_bytes": 120024,
+      "byte_identical": true,
+      "local_sha256": "bbd5fe831ad2ce60dc62588a9f8eeccc2ea37564cf0bfb4d7a8d49c6a9eafdfd",
+      "official_download_sha256": "bbd5fe831ad2ce60dc62588a9f8eeccc2ea37564cf0bfb4d7a8d49c6a9eafdfd",
+      "source_url": "https://physionet.org/files/challenge-2021/1.0.3/training/ningbo/g3/JS13118.mat"
+    }
+  },
+  "previous_manifest_gzip_sha256": "8df3e6839bf531ee2bf2d0ee0ba9881042c95ddf8719c97ba476589afef45b1c",
+  "updated_manifest_gzip_sha256": "b77d368b9c4110d8dacaa2df1f94a27a913bb063983d506a13479d7d51415030",
+  "signal_eligible_before": 75725,
+  "signal_eligible_after": 75724,
+  "raw_files_modified": false,
+  "split_policy": "Person B must propagate this eligibility amendment to their manifests; no split artifacts are changed here."
+}

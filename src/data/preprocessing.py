@@ -16,13 +16,13 @@ def load_config(path=None):
     return json.loads(path.read_text())
 
 
-def canonical_record(relative_header, data_root):
-    """Return WFDB metadata and physical mV samples [time, canonical lead]."""
+def canonical_record(relative_header, data_root, digital=False):
+    """Return metadata and canonical [time,lead] physical mV (or digital counts)."""
     root = Path(data_root).expanduser().resolve()
     path = (root / relative_header).resolve()
     if not path.is_relative_to(root) or Path(relative_header).is_absolute():
         raise ValueError('Record path must be relative to the data root')
-    rec = wfdb.rdrecord(str(path.with_suffix('')), physical=True)
+    rec = wfdb.rdrecord(str(path.with_suffix('')), physical=not digital)
     if len(rec.sig_name) != 12 or set(rec.sig_name) != set(LEADS):
         raise ValueError('Expected each of the 12 standard lead names exactly once')
     order = [rec.sig_name.index(name) for name in LEADS]
@@ -33,7 +33,8 @@ def canonical_record(relative_header, data_root):
     factors = np.array([{'mv': 1., 'uv': .001, 'µv': .001, 'v': 1000.}.get(rec.units[i].lower(), np.nan) for i in order])
     if not np.isfinite(factors).all():
         raise ValueError('Unsupported physical units')
-    signal = np.asarray(rec.p_signal[:, order] * factors, dtype=np.float64)
+    signal = (np.asarray(rec.d_signal[:, order]) if digital else
+              np.asarray(rec.p_signal[:, order] * factors, dtype=np.float64))
     if signal.shape != (rec.sig_len, 12):
         raise ValueError('Waveform/header shape mismatch')
     return rec, signal

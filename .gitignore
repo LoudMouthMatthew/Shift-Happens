@@ -30,3 +30,12 @@ log/
 src/controllers/splunk/__pycache__/
 src/models/__pycache__/
 src/views/__pycache__/
+
+# Person A runtime/preparation artifacts (rebuild from raw data).
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+data/raw/
+outputs/data/rebuild*/
+outputs/data/source_metadata/

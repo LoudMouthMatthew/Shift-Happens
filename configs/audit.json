@@ -1,0 +1,14 @@
+{
+  "protocol_version": "ecg-audit-v2-header-checksums",
+  "sample_rate_hz": 500,
+  "duration_seconds": 10,
+  "minimum_duration_seconds": 5,
+  "flat_std_threshold_mV": 1e-8,
+  "long_flat_segment_seconds_flag": 1.0,
+  "extreme_amplitude_mV_flag": 10.0,
+  "saturation_fraction_flag": 0.001,
+  "severe_saturation_fraction_exclude": 0.01,
+  "baseline_range_mV_flag": 2.0,
+  "high_frequency_ratio_flag": 0.5,
+  "header_checksum_policy": "exclude_on_per_lead_digital_sum_modulo_65536_mismatch"
+}
