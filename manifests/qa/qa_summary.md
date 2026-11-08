@@ -73,7 +73,7 @@ Equivalent codes merged first (official Challenge scoring): `713427006`→`59118
 
 Ningbo's 1,578 A-excluded records are label-skewed: y_NSR 13.9%, y_SB 5.6%, y_STach 44.6%, y_TAb 5.6% (compare the included column above). This is why splits are built after filtering.
 
-**NSR definition decision (team sign-off 2026-11-07: harmonized rule).** Code 426783006 is "sinus rhythm" in the official mapping. In PTB-XL it co-occurs with SB/STach/AF/AFL (sinus rhythm at any rate); in the other datasets the rhythm labels are mutually exclusive. `y_NSR` therefore requires 426783006 and none of SB/STach/AF/AFL, in every dataset:
+**NSR definition decision (Person B, 2026-11-07: harmonized rule; rationale in `doc/B_process.md`).** Code 426783006 is "sinus rhythm" in the official mapping. In PTB-XL it co-occurs with SB/STach/AF/AFL (sinus rhythm at any rate); in the other datasets the rhythm labels are mutually exclusive. `y_NSR` therefore requires 426783006 and none of SB/STach/AF/AFL, in every dataset:
 
 | dataset | raw_426783006 | harmonized_y_NSR | changed | prevalence |
 |---|---|---|---|---|

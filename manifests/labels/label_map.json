@@ -120,5 +120,5 @@
       "dx_mapping_unscored.csv": "ce53c9e35406e922f1634a38bb13c31e8cf7603291641a16c201d8e679f4fe94"
     }
   },
-  "decided_by": "Person B with team sign-off recorded in downloads/B_process.md (K=4 proposal labels, harmonized NSR, >=100 positives per dataset)"
+  "decided_by": "Person B, 2026-11-07 (K=4 proposal labels, harmonized NSR, >=100 positives per dataset); rationale and team sign-off status in doc/B_process.md"
 }

@@ -70,6 +70,10 @@ rebuilds, consistency with A, and a real labeled batch through A's loader for ev
 and about 18% elsewhere). The per-rotation numbers are in the QA summary; Person F needs them
 for thresholds.
 
+Decisions, assumptions and deviations are logged in [`doc/B_process.md`](doc/B_process.md).
+The K = 4 label set and the NSR rule were chosen by Person B; the team should confirm them
+before Gate 2.
+
 Files: `manifests/labels/` (label map, per-record labels, audit tables),
 `manifests/splits/` (rotation and smoke manifests, `split_meta.json`), and
 `manifests/qa/qa_summary.md` (report-ready dataset status and split evidence). Code:

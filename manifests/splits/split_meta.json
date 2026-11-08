@@ -1,6 +1,6 @@
 {
   "label_map_version": "v1",
-  "label_map_sha256": "f13033f3e7fe14bea77b9953ac3035630e7471379bb2f67e0ac6789bc7bb2e50",
+  "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
   "record_labels_sha256": "bfcc0770a23af7aa587bb676f365aef84eee1755c1ded59ca945eaf7f6a2e02c",
   "label_columns": [
     "y_NSR",
@@ -32,7 +32,7 @@
     "src/data/splits.py": "015b6af2a8432dc8cf55bb1bd8bfa93c35b7cdbd11bd69f98a952613b1447fcc",
     "scripts/build_labels.py": "0cb945dcab4666555b9b378596977edfe1d676f8a6c4fac4707330d388e8dabc",
     "scripts/build_splits.py": "828cc1c63fc5e95893bd5d7db4ee3ba6442f6b3164215acce5714a40c2029cf2",
-    "configs/labels.json": "eaf4982cd14348f77085471067d29eb2d821d38b39e78fa81ea4900c5464aa16"
+    "configs/labels.json": "5950fb68a7178f85df43976131edf31611ff3d882a6a2023e2fba9be3187e105"
   },
   "included": 75653,
   "excluded_by_a": 1609,

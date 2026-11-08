@@ -3,7 +3,7 @@
 Run from the repository root after scripts.build_labels and scripts.build_splits:
     python -m scripts.qa_splits [--data-root "$ECG_DATA_ROOT"] [--skip-rebuild]
 
-Checks (plan Section 6): 1 held-out isolation, 2 disjointness, 3 coverage, 4 group
+Checks (rationale in doc/B_process.md): 1 held-out isolation, 2 disjointness, 3 coverage, 4 group
 integrity, 5 duplicates, 6 duplicate label conflicts (info), 7 label integrity,
 8 evaluability, 9 determinism (two fresh rebuilds == committed files), 10 upstream
 consistency with A, 11 loader smoke (needs raw data + torch), 12 smoke manifests,
@@ -395,7 +395,7 @@ def write_summary(qa: QA, ctx: dict, data_root_used: bool):
       + ', '.join(f'{c} {pct(ning_ex[c].astype(int).mean())}' for c in columns)
       + ' (compare the included column above). This is why splits are built after filtering.\n')
 
-    w('**NSR definition decision (team sign-off 2026-11-07: harmonized rule).** Code 426783006 is "sinus rhythm" in the '
+    w('**NSR definition decision (Person B, 2026-11-07: harmonized rule; rationale in `doc/B_process.md`).** Code 426783006 is "sinus rhythm" in the '
       'official mapping. In PTB-XL it co-occurs with SB/STach/AF/AFL (sinus rhythm at any rate); in the other datasets the '
       'rhythm labels are mutually exclusive. `y_NSR` therefore requires 426783006 and none of SB/STach/AF/AFL, in every dataset:\n')
     nsr = audit['nsr_definition']['counts']

@@ -1,7 +1,7 @@
 {
   "version": "v1",
   "frozen_at": "2026-11-07",
-  "decided_by": "Person B with team sign-off recorded in downloads/B_process.md (K=4 proposal labels, harmonized NSR, >=100 positives per dataset)",
+  "decided_by": "Person B, 2026-11-07 (K=4 proposal labels, harmonized NSR, >=100 positives per dataset); rationale and team sign-off status in doc/B_process.md",
   "upstream": {
     "a_branch": "person-a-data-pipeline",
     "a_commit": "1224d73470a6dece0d6863d0cf59da50fd95fba3",
