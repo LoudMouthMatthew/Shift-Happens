@@ -1,0 +1,281 @@
+{
+  "overall": "PASS",
+  "checks": [
+    {
+      "check": 1,
+      "name": "Held-out isolation",
+      "status": "PASS",
+      "detail": "in every rotation, split==test exactly for the held-out dataset"
+    },
+    {
+      "check": 2,
+      "name": "Disjointness",
+      "status": "PASS",
+      "detail": "each (dataset, record_id) appears once per rotation"
+    },
+    {
+      "check": 3,
+      "name": "Coverage",
+      "status": "PASS",
+      "detail": "every rotation has exactly the 75,653 included records"
+    },
+    {
+      "check": 4,
+      "name": "Group integrity",
+      "status": "PASS",
+      "detail": "no group, known patient or waveform hash in both train and val (any rotation)"
+    },
+    {
+      "check": 5,
+      "name": "Duplicates",
+      "status": "PASS",
+      "detail": "cross-dataset duplicate groups among included = 0; test/dev shared hashes per rotation = {'PTB-XL': 0, 'Georgia': 0, 'Chapman-Shaoxing': 0, 'Ningbo': 0}; within-dataset duplicate groups (kept together) = {'PTB-XL': 34, 'Georgia': 91, 'Chapman-Shaoxing': 13, 'Ningbo': 3}"
+    },
+    {
+      "check": 6,
+      "name": "Duplicate label conflicts",
+      "status": "INFO",
+      "detail": "within-dataset duplicate groups with different raw_diagnosis: {'PTB-XL': 14, 'Georgia': 0, 'Chapman-Shaoxing': 0, 'Ningbo': 1} (3 differ in the K labels); PTB-XL duplicate groups spanning >1 patient_id: 17 (grouped together)"
+    },
+    {
+      "check": 7,
+      "name": "Label integrity",
+      "status": "PASS",
+      "detail": "K=4 columns ['y_NSR', 'y_SB', 'y_STach', 'y_TAb'] binary, in label_map order, identical to record_labels"
+    },
+    {
+      "check": 8,
+      "name": "Evaluability",
+      "status": "PASS",
+      "detail": "every rotation x split x label has >= 30 positives and negatives (min positives 522)"
+    },
+    {
+      "check": 9,
+      "name": "Determinism",
+      "status": "PASS",
+      "detail": "two fresh rebuilds are byte-identical to each other and to the 15 files on disk"
+    },
+    {
+      "check": 10,
+      "name": "Upstream consistency with A",
+      "status": "PASS",
+      "detail": "all rows join to A (signal_eligible=1, identical path/dx/patient/hash); A manifest hash == pin; A reasons carried verbatim; B exclusions = 71 Ningbo copies; JS13118 excluded; S23074 kept"
+    },
+    {
+      "check": 11,
+      "name": "Loader smoke",
+      "status": "PASS",
+      "detail": "A ECGDataset+collate_ecg, one batch per rotation (train/val/test from every dataset): PTB-XL:[14, 12, 5000], Georgia:[14, 12, 5000], Chapman-Shaoxing:[14, 12, 5000], Ningbo:[14, 12, 5000]; labels [B,4] and record_key match the manifest"
+    },
+    {
+      "check": 12,
+      "name": "Smoke manifests",
+      "status": "PASS",
+      "detail": "4 smoke manifests are {'train': 700, 'val': 150, 'test': 150} subsets of their rotation, same roles, every label positive in val/test"
+    },
+    {
+      "check": 13,
+      "name": "split_meta freshness",
+      "status": "PASS",
+      "detail": "split_meta.json hashes match every manifest on disk"
+    }
+  ],
+  "duplicate_label_conflicts": [
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00140; HR01370",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00141; HR02509",
+      "y_differs": true
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR05817; HR09824",
+      "y_differs": true
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR07777; HR07778",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR11814; HR11815; HR11816",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR07779; HR07780",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR03800; HR03801; HR03802",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR01371; HR13796",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR07782; HR07783",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR09821; HR09822",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR03795; HR03796",
+      "y_differs": false
+    },
+    {
+      "dataset": "Ningbo",
+      "records": "JS19114; JS19115",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR03798; HR03799",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00142; HR13803",
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00458; HR03797",
+      "y_differs": true
+    }
+  ],
+  "ptbxl_cross_patient_duplicates": [
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00140; HR01370",
+      "patient_ids": "PTB-XL/patient_13446; PTB-XL/patient_13451",
+      "same_raw_diagnosis": false,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00141; HR02509",
+      "patient_ids": "PTB-XL/patient_16689; PTB-XL/patient_16722",
+      "same_raw_diagnosis": false,
+      "y_differs": true
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR05817; HR09824",
+      "patient_ids": "PTB-XL/patient_10666; PTB-XL/patient_10683",
+      "same_raw_diagnosis": false,
+      "y_differs": true
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR02511; HR07784",
+      "patient_ids": "PTB-XL/patient_12906; PTB-XL/patient_12908",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR11810; HR15741",
+      "patient_ids": "PTB-XL/patient_17265; PTB-XL/patient_17273",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR09825; HR11813",
+      "patient_ids": "PTB-XL/patient_20059; PTB-XL/patient_20071",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00146; HR11817",
+      "patient_ids": "PTB-XL/patient_13447; PTB-XL/patient_13452",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00462; HR13802",
+      "patient_ids": "PTB-XL/patient_19463; PTB-XL/patient_19466",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR03800; HR03801; HR03802",
+      "patient_ids": "PTB-XL/patient_20052; PTB-XL/patient_20054",
+      "same_raw_diagnosis": false,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR01371; HR13796",
+      "patient_ids": "PTB-XL/patient_15038; PTB-XL/patient_15063",
+      "same_raw_diagnosis": false,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00145; HR00463",
+      "patient_ids": "PTB-XL/patient_16690; PTB-XL/patient_16723",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00139; HR07781",
+      "patient_ids": "PTB-XL/patient_11119; PTB-XL/patient_11121",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00461; HR09823",
+      "patient_ids": "PTB-XL/patient_16921; PTB-XL/patient_16942",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00142; HR13803",
+      "patient_ids": "PTB-XL/patient_8122; PTB-XL/patient_8159",
+      "same_raw_diagnosis": false,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR00458; HR03797",
+      "patient_ids": "PTB-XL/patient_19497; PTB-XL/patient_19499",
+      "same_raw_diagnosis": false,
+      "y_differs": true
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR11809; HR15742",
+      "patient_ids": "PTB-XL/patient_10662; PTB-XL/patient_10664",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    },
+    {
+      "dataset": "PTB-XL",
+      "records": "HR09888; HR09889",
+      "patient_ids": "PTB-XL/patient_15503; PTB-XL/patient_8026",
+      "same_raw_diagnosis": true,
+      "y_differs": false
+    }
+  ]
+}

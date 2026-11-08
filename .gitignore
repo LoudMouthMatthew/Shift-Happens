@@ -39,3 +39,6 @@ __pycache__/
 data/raw/
 outputs/data/rebuild*/
 outputs/data/source_metadata/
+
+# local files
+downloads/*

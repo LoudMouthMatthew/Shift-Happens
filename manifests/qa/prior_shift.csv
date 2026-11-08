@@ -1,0 +1,17 @@
+held_out,label,dev_prevalence,val_prevalence,test_prevalence,gap_test_minus_dev
+PTB-XL,y_NSR,0.1786,0.1784,0.7996,0.6211
+PTB-XL,y_SB,0.337,0.3371,0.0291,-0.3078
+PTB-XL,y_STach,0.145,0.145,0.0378,-0.1071
+PTB-XL,y_TAb,0.1719,0.1723,0.1074,-0.0645
+Georgia,y_NSR,0.3876,0.3874,0.1693,-0.2183
+Georgia,y_SB,0.2617,0.2619,0.1622,-0.0995
+Georgia,y_STach,0.1128,0.1128,0.1218,0.009
+Georgia,y_TAb,0.1422,0.1425,0.2231,0.0808
+Chapman-Shaoxing,y_NSR,0.3859,0.3858,0.1784,-0.2075
+Chapman-Shaoxing,y_SB,0.2275,0.2277,0.3801,0.1526
+Chapman-Shaoxing,y_STach,0.108,0.1079,0.1529,0.0449
+Chapman-Shaoxing,y_TAb,0.1486,0.1488,0.1832,0.0347
+Ningbo,y_NSR,0.4961,0.4959,0.1815,-0.3146
+Ningbo,y_SB,0.1462,0.1466,0.378,0.2318
+Ningbo,y_STach,0.086,0.0862,0.1497,0.0637
+Ningbo,y_TAb,0.1539,0.1542,0.1525,-0.0014

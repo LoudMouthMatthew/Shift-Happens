@@ -1,0 +1,176 @@
+{
+  "a_manifest_gzip_sha256": "b77d368b9c4110d8dacaa2df1f94a27a913bb063983d506a13479d7d51415030",
+  "rows_indexed": 77333,
+  "rows_signal_eligible": 75724,
+  "rows_included": 75653,
+  "exclusions": [
+    {
+      "dataset": "PTB-XL",
+      "indexed": 21837,
+      "a_excluded": 1,
+      "a_flat_lead": 1,
+      "a_nonfinite_signal": 0,
+      "a_severe_adc_saturation": 0,
+      "a_header_checksum_mismatch": 0,
+      "a_other_reasons": "",
+      "b_duplicate_of_chapman_shaoxing": 0,
+      "included": 21836,
+      "has_patient_id": 21836
+    },
+    {
+      "dataset": "Georgia",
+      "indexed": 10344,
+      "a_excluded": 15,
+      "a_flat_lead": 9,
+      "a_nonfinite_signal": 6,
+      "a_severe_adc_saturation": 0,
+      "a_header_checksum_mismatch": 0,
+      "a_other_reasons": "",
+      "b_duplicate_of_chapman_shaoxing": 0,
+      "included": 10329,
+      "has_patient_id": 0
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "indexed": 10247,
+      "a_excluded": 15,
+      "a_flat_lead": 15,
+      "a_nonfinite_signal": 0,
+      "a_severe_adc_saturation": 0,
+      "a_header_checksum_mismatch": 0,
+      "a_other_reasons": "",
+      "b_duplicate_of_chapman_shaoxing": 0,
+      "included": 10232,
+      "has_patient_id": 0
+    },
+    {
+      "dataset": "Ningbo",
+      "indexed": 34905,
+      "a_excluded": 1578,
+      "a_flat_lead": 1480,
+      "a_nonfinite_signal": 97,
+      "a_severe_adc_saturation": 14,
+      "a_header_checksum_mismatch": 1,
+      "a_other_reasons": "",
+      "b_duplicate_of_chapman_shaoxing": 71,
+      "included": 33256,
+      "has_patient_id": 0
+    }
+  ],
+  "b_duplicate_copies": {
+    "count": 71,
+    "label_conflicting_pairs": 42
+  },
+  "codes_absent_from_mapping": {
+    "PTB-XL": [],
+    "Georgia": [],
+    "Chapman-Shaoxing": [],
+    "Ningbo": []
+  },
+  "known_quirks": {
+    "S23074": "ningbo/g13/S23074.hea names JS23074.mat; repaired by A (signal file read from header), kept as (Ningbo, S23074), never aliased to JS23074",
+    "JS13118": "A: signal_eligible=0, header_checksum_mismatch; also fails PhysioNet SHA256SUMS.txt; evidence outputs/data/integrity_exclusions.json",
+    "ptbxl_units": "PTB-XL headers write unit \"mv\"; A reads units case-insensitively"
+  },
+  "nsr_definition": {
+    "rule": "426783006 present AND none of SB 426177001, STach 427084000, AF 164889003, AFL 164890007; same rule in every dataset",
+    "counts": {
+      "PTB-XL": {
+        "raw_code_426783006": 18092,
+        "harmonized": 17461,
+        "n_included": 21836
+      },
+      "Georgia": {
+        "raw_code_426783006": 1749,
+        "harmonized": 1749,
+        "n_included": 10329
+      },
+      "Chapman-Shaoxing": {
+        "raw_code_426783006": 1825,
+        "harmonized": 1825,
+        "n_included": 10232
+      },
+      "Ningbo": {
+        "raw_code_426783006": 6060,
+        "harmonized": 6036,
+        "n_included": 33256
+      }
+    }
+  },
+  "label_counts_included": [
+    {
+      "dataset": "PTB-XL",
+      "n": 21836,
+      "y_NSR": 17461,
+      "y_SB": 636,
+      "y_STach": 826,
+      "y_TAb": 2345,
+      "none_of_K": 2481
+    },
+    {
+      "dataset": "Georgia",
+      "n": 10329,
+      "y_NSR": 1749,
+      "y_SB": 1675,
+      "y_STach": 1258,
+      "y_TAb": 2304,
+      "none_of_K": 3924
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "n": 10232,
+      "y_NSR": 1825,
+      "y_SB": 3889,
+      "y_STach": 1564,
+      "y_TAb": 1875,
+      "none_of_K": 2161
+    },
+    {
+      "dataset": "Ningbo",
+      "n": 33256,
+      "y_NSR": 6036,
+      "y_SB": 12571,
+      "y_STach": 4979,
+      "y_TAb": 5071,
+      "none_of_K": 7546
+    }
+  ],
+  "label_counts_indexed": [
+    {
+      "dataset": "PTB-XL",
+      "n": 21837,
+      "y_NSR": 17461,
+      "y_SB": 637,
+      "y_STach": 826,
+      "y_TAb": 2345,
+      "none_of_K": 2481
+    },
+    {
+      "dataset": "Georgia",
+      "n": 10344,
+      "y_NSR": 1752,
+      "y_SB": 1677,
+      "y_STach": 1261,
+      "y_TAb": 2306,
+      "none_of_K": 3930
+    },
+    {
+      "dataset": "Chapman-Shaoxing",
+      "n": 10247,
+      "y_NSR": 1826,
+      "y_SB": 3889,
+      "y_STach": 1568,
+      "y_TAb": 1876,
+      "none_of_K": 2170
+    },
+    {
+      "dataset": "Ningbo",
+      "n": 34905,
+      "y_NSR": 6273,
+      "y_SB": 12670,
+      "y_STach": 5687,
+      "y_TAb": 5167,
+      "none_of_K": 8128
+    }
+  ]
+}

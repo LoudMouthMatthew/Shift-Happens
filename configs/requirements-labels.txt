@@ -1,0 +1,5 @@
+# Person B (labels/splits/QA) on top of configs/requirements-data.txt (Python 3.12).
+# Versions from the environment the frozen v1 manifests were built and verified with.
+-r requirements-data.txt
+pandas==3.1.1
+scikit-learn==1.9.1

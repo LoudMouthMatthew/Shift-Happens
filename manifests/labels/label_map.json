@@ -1,0 +1,124 @@
+{
+  "version": "v1",
+  "frozen_at": "2026-11-07",
+  "K": 4,
+  "labels": [
+    {
+      "index": 0,
+      "abbrev": "NSR",
+      "column": "y_NSR",
+      "name": "normal sinus rhythm (harmonized)",
+      "snomed_codes": [
+        "426783006"
+      ],
+      "exclude_if_any": [
+        "426177001",
+        "427084000",
+        "164889003",
+        "164890007"
+      ],
+      "definition_rule": "426783006 present AND none of SB 426177001, STach 427084000, AF 164889003, AFL 164890007; same rule in every dataset"
+    },
+    {
+      "index": 1,
+      "abbrev": "SB",
+      "column": "y_SB",
+      "name": "sinus bradycardia",
+      "snomed_codes": [
+        "426177001"
+      ],
+      "exclude_if_any": [],
+      "definition_rule": "426177001 present"
+    },
+    {
+      "index": 2,
+      "abbrev": "STach",
+      "column": "y_STach",
+      "name": "sinus tachycardia",
+      "snomed_codes": [
+        "427084000"
+      ],
+      "exclude_if_any": [],
+      "definition_rule": "427084000 present"
+    },
+    {
+      "index": 3,
+      "abbrev": "TAb",
+      "column": "y_TAb",
+      "name": "T-wave abnormality",
+      "snomed_codes": [
+        "164934002"
+      ],
+      "exclude_if_any": [],
+      "definition_rule": "164934002 present"
+    }
+  ],
+  "equivalent_codes": {
+    "713427006": "59118001",
+    "284470004": "63593006",
+    "427172004": "17338001",
+    "733534002": "164909002"
+  },
+  "masked_datasets": {
+    "NSR": [],
+    "SB": [],
+    "STach": [],
+    "TAb": []
+  },
+  "mask_columns": [],
+  "negatives": "A record with none of the K labels is all-zero (a true negative), never missing.",
+  "support_rule": {
+    "min_positives_per_dataset": 100,
+    "population": "included set (A signal-eligible minus B exclusions)"
+  },
+  "support_included": {
+    "PTB-XL": {
+      "y_NSR": 17461,
+      "y_SB": 636,
+      "y_STach": 826,
+      "y_TAb": 2345,
+      "none_of_K": 2481,
+      "n_included": 21836
+    },
+    "Georgia": {
+      "y_NSR": 1749,
+      "y_SB": 1675,
+      "y_STach": 1258,
+      "y_TAb": 2304,
+      "none_of_K": 3924,
+      "n_included": 10329
+    },
+    "Chapman-Shaoxing": {
+      "y_NSR": 1825,
+      "y_SB": 3889,
+      "y_STach": 1564,
+      "y_TAb": 1875,
+      "none_of_K": 2161,
+      "n_included": 10232
+    },
+    "Ningbo": {
+      "y_NSR": 6036,
+      "y_SB": 12571,
+      "y_STach": 4979,
+      "y_TAb": 5071,
+      "none_of_K": 7546,
+      "n_included": 33256
+    }
+  },
+  "upstream": {
+    "a_branch": "person-a-data-pipeline",
+    "a_commit": "1224d73470a6dece0d6863d0cf59da50fd95fba3",
+    "a_manifest": "manifests/data/dataset_manifest.csv.gz",
+    "a_manifest_gzip_sha256": "b77d368b9c4110d8dacaa2df1f94a27a913bb063983d506a13479d7d51415030",
+    "verified_manifest_gzip_sha256": "b77d368b9c4110d8dacaa2df1f94a27a913bb063983d506a13479d7d51415030"
+  },
+  "reference": {
+    "source": "https://github.com/physionetchallenges/evaluation-2021",
+    "commit": "e2a75fc01f729cb74cc4e853e054ce81e28381fc",
+    "files": {
+      "dx_mapping_scored.csv": "fad13ad9f7ca230e7e6392ac8a264cb7cd157879525129f964c5f708eabb41d0",
+      "dx_mapping_unscored.csv": "ce53c9e35406e922f1634a38bb13c31e8cf7603291641a16c201d8e679f4fe94"
+    }
+  },
+  "decided_by": "Person B with team sign-off recorded in downloads/B_process.md (K=4 proposal labels, harmonized NSR, >=100 positives per dataset)"
+}
