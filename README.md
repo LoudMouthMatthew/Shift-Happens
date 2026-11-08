@@ -19,11 +19,17 @@ match the original preprocessing outputs.
 
 **Integrity update (2026-11-07):** Ningbo `JS13118` is excluded for a header
 checksum mismatch on all 12 leads. The index retains all 77,333 rows, with 75,724
-signal-eligible records. Person B should carry this exclusion into saved splits.
+signal-eligible records. Person B confirms their build pins this manifest version,
+including the exclusion.
 
-**Remaining coordination:** confirm Person B's label definitions/order, masks,
-and saved split manifests; verify a real labeled batch together; then integrate
-with Person E's training loop when it is ready.
+**Handoff status (2026-11-08):** A-to-B handoff complete. B confirmed K = 4,
+label order, no explicit label masks, and real labeled batches for every rotation
+(B's QA check 11). B pins A's manifest from commit `1224d73` (SHA-256 `b77d368b…`).
+The manifest and column names are unchanged by this documentation update.
+
+**Remaining integration:** designated-integrator review/merge, combined tests/QA,
+and Person E's training-loop integration when ready. Retain both A's runtime
+artifacts and B's `downloads/*` blocks if `.gitignore` conflicts during merging.
 
 See the [Person A loader guide](src/data/README.md) for dependencies, data paths,
 batch interfaces, test commands, a runnable preview example, and handoff details.

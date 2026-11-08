@@ -101,12 +101,12 @@ from src.data.loader import ECGDataset, collate_ecg
 
 # selected_rows: Person B's already selected training partition, joined to this
 # ingestion index on (dataset, record_id). No train/val/test split happens here.
-# label_columns and mask_columns: Person B's agreed ordered output columns.
+# label_columns: Person B's confirmed ordered output columns (K = 4).
+# The current task needs no explicit label-mask columns.
 dataset = ECGDataset(
     selected_rows,
     data_root="data/raw/challenge-2021/1.0.3/training",
     label_columns=label_columns,
-    label_mask_columns=mask_columns,
 )
 batch = next(iter(DataLoader(dataset, batch_size=16, collate_fn=collate_ecg)))
 # batch['waveform']: [16,12,5000]; batch['labels']: [16,K]
@@ -125,24 +125,29 @@ The group repository's original `src/data/labels.py`, `manifests/labels/`,
 changed. No old smoke scores or training checkpoints were copied into this role.
 No raw ECG files, local environment or full inspection notebook was transferred.
 
-Person A implementation and local verification are complete; the shared label/
-split handoff and training-loop integration remain pending. Coordinate in this
-order:
+**Status as of 2026-11-08: Person A implementation and A-to-B handoff complete.**
+Person B confirmed the following in their handoff:
 
-1. **A + B: confirm the data/label contract.** B confirms K, target definitions
-   and column order, unknown-label/mask handling, and saved training/validation/
-   held-out manifests. Join these to the ingestion index by `(dataset, record_id)`
-   and confirm that the team's raw-data copy matches the indexed records.
-2. **A + B: verify one real labeled batch.** Using B's selected rows and agreed
-   columns, check `[B,12,5000]` waveforms, `[B,K]` labels/masks, valid-time masks,
-   and matching record IDs/metadata. This can happen before E's trainer is ready.
-3. **B coordinates the combined handoff to E.** Pass the agreed data/label/split
-   interface to E, including the batch keys and mask semantics documented above.
-   A shares this README/example with E and remains available for loader fixes.
-4. **B/E + A as needed: complete integration when E's loop is ready.** Run a real
-   labeled batch through E's trainer and confirm the model's K outputs follow
-   B's label order and that time/label masks are handled correctly. This acceptance
-   check is pending; it does not block A/B's earlier handoff work.
+- K = 4, with target definitions and label order confirmed by B.
+- No explicit label masks are required for the current task. The loader returns
+  all-one `label_mask` tensors when label columns are provided without mask
+  columns. The padding `time_mask` remains necessary and is a separate concept.
+- A real labeled batch was checked for every held-out rotation in B's QA check 11.
+- B built on A's manifest from commit `1224d73`, SHA-256
+  `b77d368b9c4110d8dacaa2df1f94a27a913bb063983d506a13479d7d51415030`,
+  including the `JS13118` exclusion, and pins it in B's `configs/labels.json`.
 
-Follow the group's branch/PR policy when publishing. This local transfer does not
-create a branch, stage files, commit or push.
+The manifest and its column names remain frozen. B consumes `dataset`,
+`record_id`, `relative_header`, `raw_diagnosis`, `patient_id`,
+`patient_identity_status`, `signal_eligible`, `exclusion_reasons`, and
+`physical_sha256`. Do not rename these columns. Any later manifest change must
+be communicated to B before merging so B can review/update the pin, rebuild,
+and bump the label/split version.
+
+Remaining work is shared integration: the designated integrator reviews/merges
+the branches, preserving both A's runtime-artifact and B's `downloads/*`
+`.gitignore` blocks, then runs the combined tests/QA. B coordinates the combined
+data/label/split handoff to E. Training-loop integration is checked when E's
+trainer is ready; it is not claimed complete here. A remains available for
+loader-related fixes. Follow the group's branch/PR policy rather than pushing
+directly to main.
