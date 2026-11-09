@@ -118,7 +118,8 @@ def test_invalid_config(kwargs):
 def test_provided_batch_acceptance_path(tmp_path, monkeypatch, capsys):
     from scripts.check_rescnn import main
     path = tmp_path / 'synthetic_fixture.pt'
-    torch.save({'waveforms': torch.randn(1, 12, 65),
+    torch.save({'waveform': torch.randn(1, 12, 65),
+                'time_mask': torch.ones(1, 65, dtype=torch.bool),
                 'labels': torch.tensor([[0., 1., 0.]])}, path)
     monkeypatch.setattr('sys.argv', ['check_rescnn', '--num-classes', '3',
                                    '--batch', str(path)])
@@ -139,8 +140,95 @@ def test_acceptance_rejects_bad_batch(tmp_path, monkeypatch, invalid):
     else:
         y = torch.zeros(1, 2)
     path = tmp_path / 'bad.pt'
-    torch.save({'waveforms': x, 'labels': y}, path)
+    torch.save({'waveform': x, 'labels': y, 'time_mask': torch.ones(1, 65, dtype=torch.bool)}, path)
     monkeypatch.setattr('sys.argv', ['check_rescnn', '--num-classes', '3',
                                    '--batch', str(path)])
     with pytest.raises(ValueError):
         main()
+
+
+@pytest.mark.parametrize('length,valid', [(64, 1), (65, 33), (5000, 2500), (5001, 2501)])
+def test_time_mask_forward_backward(length, valid):
+    model = ResidualCNN(4)
+    x = torch.randn(1, 12, length, requires_grad=True)
+    mask = torch.arange(length)[None, :] < valid
+    output = model(x, time_mask=mask)
+    assert output.shape == (1, 4) and torch.isfinite(output).all()
+    output.square().mean().backward()
+    assert torch.isfinite(x.grad).all()
+    assert not x.grad[:, :, valid:].any()
+    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
+
+
+def test_full_mask_matches_original_call_and_checkpoint():
+    model = ResidualCNN(4).eval()
+    x = torch.randn(2, 12, 65)
+    mask = torch.ones(2, 65, dtype=torch.bool)
+    with torch.no_grad():
+        torch.testing.assert_close(model(x), model(x, mask), rtol=0, atol=0)
+    restored = ResidualCNN(4).eval()
+    restored.load_state_dict(model.state_dict(), strict=True)
+    mask[0, 33:] = False
+    with torch.no_grad():
+        torch.testing.assert_close(model(x, mask), restored(x, mask), rtol=0, atol=0)
+
+
+def test_padding_values_cannot_change_predictions():
+    model = ResidualCNN(3).eval()
+    x = torch.randn(2, 12, 129)
+    mask = torch.arange(129)[None, :] < torch.tensor([65, 100])[:, None]
+    contaminated = x.masked_fill(~mask[:, None, :], 10000)
+    with torch.no_grad():
+        torch.testing.assert_close(model(x, mask), model(contaminated, mask), rtol=0, atol=0)
+
+
+def test_pool_excludes_invalid_features_with_negative_valid_values():
+    model = ResidualCNN(1, dropout=0).eval()
+    # T=65 yields 3 features. Valid length=33 yields ceil(33/32)=2.
+    def replace_features(module, inputs, output):
+        features = torch.full_like(output, -3.)
+        features[:, :, 1] = -2.
+        features[:, :, 2] = 1000.
+        return features
+    handle = model.blocks.register_forward_hook(replace_features)
+    with torch.no_grad():
+        model.classifier.weight.fill_(1 / 256)
+        model.classifier.bias.zero_()
+        mask = torch.arange(65)[None, :] < 33
+        torch.testing.assert_close(model(torch.zeros(1, 12, 65), mask), torch.tensor([[-2.]]))
+    handle.remove()
+
+
+@pytest.mark.parametrize('kind', ['float', 'shape', 'empty', 'hole', 'left_padding'])
+def test_invalid_time_mask(kind):
+    mask = torch.ones(1, 65, dtype=torch.bool)
+    if kind == 'float':
+        mask = mask.float()
+    elif kind == 'shape':
+        mask = mask[:, :-1]
+    elif kind == 'empty':
+        mask[:] = False
+    elif kind == 'hole':
+        mask[:, 20] = False
+    else:
+        mask[:, 0] = False
+    with pytest.raises(ValueError, match='time_mask'):
+        ResidualCNN(2)(torch.randn(1, 12, 65), mask)
+
+
+@pytest.mark.parametrize('missing', ['waveform', 'time_mask', 'labels'])
+def test_batch_requires_shared_keys(missing):
+    from scripts.check_rescnn import check_batch
+    batch = dict(waveform=torch.randn(1, 12, 65), labels=torch.zeros(1, 2),
+                 time_mask=torch.ones(1, 65, dtype=torch.bool))
+    del batch[missing]
+    with pytest.raises(ValueError, match='Missing A batch key'):
+        check_batch(ResidualCNN(2), batch)
+
+
+def test_batch_rejects_future_masked_labels():
+    from scripts.check_rescnn import check_batch
+    batch = dict(waveform=torch.randn(1, 12, 65), labels=torch.zeros(1, 2),
+                 time_mask=torch.ones(1, 65, dtype=torch.bool), label_mask=torch.zeros(1, 2))
+    with pytest.raises(ValueError, match='all-one'):
+        check_batch(ResidualCNN(2), batch)

@@ -1,179 +1,184 @@
 # Person C: Residual CNN
 
-## Status and scope
+## Current status
 
-Implemented: one waveform-only residual CNN, model config, interface tests and a
-one-batch acceptance command. Real-data acceptance is **pending Person A's loader
-and a preprocessed development batch with Person B's label order**. Synthetic
-checks are engineering evidence, not diagnostic performance results.
+Implemented: single residual CNN, model config, optional padding-aware pooling,
+A batch adapter, a B train-smoke-manifest loader entry point, tests and a one-batch
+acceptance command. **Real ECG acceptance is still pending actual raw files or an
+exported development batch.** Generated WFDB fixtures are not clinical evidence.
 
-The existing repository filename `src/models/residual_cnn.py` is retained instead
-of adding a duplicate `model_rescnn.py`. Person E/Calvin can import:
+Reviewed upstream contracts: A `0757ec1`, B `5255a9c` (B includes A's implementation
+from `1224d73`). A supplies 500 Hz, 10-second `[B,12,5000]` inputs with right padding.
+B's v1 map has K=4 in order `y_NSR, y_SB, y_STach, y_TAb`, with no masked labels.
+Always read K/order from B's map instead of hard-coding them. B's README still
+requests team confirmation of the label definition before Gate 2.
+
+All C changes stay on `feature/residual-cnn`; A/B implementations and manifests
+are not copied into this branch. The integrator combines the branches. A temporary
+combined source snapshot was used to run actual A/B/C API tests locally.
+
+## 1. Model API
 
 ```python
 from src.models.residual_cnn import ResidualCNN, count_trainable_parameters
-model = ResidualCNN(num_classes=K)  # K from B's frozen mapping
-logits = model(waveforms)          # [B,12,T] -> [B,K], no sigmoid
+model = ResidualCNN(num_classes=K)
+logits = model(batch['waveform'], time_mask=batch['time_mask'])  # [B,K]
 ```
 
-## 1. Set up and verify
+The original `model(waveforms)` call remains supported and treats every time
+position as valid. E must pass `time_mask` for padded batches, and move both
+waveform and mask to the model's device. The model returns raw logits without
+sigmoid. Training uses BCEWithLogitsLoss externally; inference can apply sigmoid.
+Use `model.train()` for training and `model.eval()` plus inference/no-grad mode
+for validation so BatchNorm statistics are not updated by validation/test data.
 
-Run commands from the repository root. Python 3.10+ is required.
-Use an environment outside the repo so dependencies are not committed:
+Canonical channel order: I, II, III, aVR, aVL, aVF, V1-V6. Missing leads remain
+zero-filled channels; E owns all official 12/6/4/3/2-lead masks. `time_mask` is a
+padding mask, not a lead mask or label mask.
+
+## 2. Setup and synthetic checks
+
+Run from the repository root using Python 3.10+ for C-only tests:
 
 ```bash
 python3 -m venv ../shift-happens-cnn-venv
 source ../shift-happens-cnn-venv/bin/activate
 python -m pip install -r requirements-person-c.txt
-python -m pytest tests/test_residual_cnn.py -q
+python -m pytest tests/test_residual_cnn.py tests/test_rescnn_loader_integration.py -q
 python -m scripts.check_rescnn --num-classes 4
 ```
 
-The last command uses synthetic data; **4 is an example, not a frozen label count**.
-It checks finite logits/loss/gradients and a successful optimizer update. It is
-not Person E's trainer, does not select splits, and does not save experiment
-results. `--length 5000` is only a synthetic example (10 seconds at 500 Hz), not
-a preprocessing decision. Use `--batch-size 1` to exercise a single example.
+The integration test explicitly skips in a C-only checkout. In an integrated
+A/B/C checkout it requires A/B dependencies and B's label map; it uses generated
+WFDB files and a temporary fixture split, without touching committed manifests.
+Use the team's Python 3.12 dependency files in the integrated environment:
 
-## 2. Architecture and explicit design choices
+```bash
+python -m pip install -r configs/requirements-labels.txt -r requirements-person-c.txt
+python -m pytest tests/test_residual_cnn.py tests/test_rescnn_loader_integration.py -q
+```
+
+The one-batch command is not E's trainer and does not produce experiment results.
+Synthetic mode uses all-valid masks; tests separately cover padded examples.
+
+## 3. Architecture and mask semantics
 
 ```text
 [B,12,T] -> Conv1d(k=15,stride=2) / BatchNorm / LeakyReLU
          -> four residual blocks (64,128,256,256 channels)
-         -> adaptive temporal max pooling -> dropout -> linear -> [B,K]
+         -> masked temporal max pooling -> dropout -> linear -> [B,K]
 ```
 
-Each residual block uses Conv1d(k=9,stride=2), BatchNorm, LeakyReLU,
-Conv1d(k=9,stride=1), BatchNorm, then adds a shortcut and applies LeakyReLU.
-The shortcut uses average pooling with ceil rounding and a 1x1 projection.
-Both paths therefore agree for odd as well as even time lengths.
+Each block contains Conv1d(k=9,stride=2), BatchNorm, LeakyReLU,
+Conv1d(k=9,stride=1), BatchNorm, a residual sum and LeakyReLU. The shortcut
+uses average pooling with ceil rounding and a 1x1 projection, aligning both
+paths for odd and even lengths. Default minimum padded T is 64; with N blocks
+it is `2*2**(N+1)`, preserving two final time positions for B=1 BatchNorm.
 
 Reference: Nejedly et al. (2021), *Classification of ECG Using Ensemble of
-Residual CNNs With Attention Mechanism*, DOI 10.22489/CinC.2021.014, Methods
-and Figure 1. Large kernels (15 and 9), residual feature extraction, stride-2
-downsampling and adaptive max pooling are reference-informed. The four-block
-width schedule, stem width 32, dropout 0.2 and exact shortcut implementation
-are our compact engineering choices, not claimed as exact paper reproduction
-or tuned hyperparameters. No full ensemble, attention branch, lead-indicator
-concatenation, auxiliary head, demographic features or custom challenge loss.
+Residual CNNs With Attention Mechanism*, DOI 10.22489/CinC.2021.014. Large
+kernels, residual feature extraction, downsampling and max pooling are inspired
+by the paper. The widths, four blocks, dropout 0.2 and exact shortcut are project
+choices, not a full reproduction or tuned settings. No ensemble, attention,
+lead-indicator concatenation, auxiliary output head or demographic features.
 
-Default trainable parameters: **2,458,048 + 257*K**; for example K=4 gives
-**2,459,076**. Changing channels changes this count. Compute the actual count
-with `count_trainable_parameters(model)` after choosing the final config.
+`time_mask` must be bool `[B,T]` on the same device as the waveform, with a
+nonempty True prefix followed only by False right-padding. Empty masks, holes,
+left padding and shape/dtype mismatches raise errors. Masked input positions are
+zeroed before convolution. With total stride S (default 32), final position j
+is eligible when input anchor `j*S` is valid; a valid length L therefore retains
+`ceil(L/S)` feature positions. Invalid features are filled with negative infinity
+before max pooling, so even negative valid features cannot lose to padded zeros.
+The validation guarantees at least one eligible output position per record.
 
-## 3. Contract and configuration
+**Limits:** this masks final pooling, not internal BatchNorm statistics or the
+convolutional receptive fields at the valid/padded boundary. It does not promise
+identical predictions when total padded length changes. Keep A's common 5000
+samples and preprocessing policy. No new trainable parameters or state_dict keys
+were introduced; old checkpoints still load, but passing a mask can change
+predictions on short records. Log this behavior with experiment config/version.
 
-- Input: floating-point `[B,12,T]` (normally float32 matching model weights).
-- Canonical order: I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6.
-- Default minimum T is 64. With N residual blocks, minimum T is `2*2**(N+1)`.
-  This conservative bound keeps at least two temporal values for BatchNorm
-  when B=1. Each batch has a common T; different calls may use different T.
-- Outputs: raw logits `[B,K]`; use `BCEWithLogitsLoss` externally. Apply sigmoid
-  externally only when probabilities are needed. No softmax for this multi-label task.
-- E owns all official 12/6/4/3/2-lead masks. Keep input channels at 12 and fill
-  unavailable leads with zeros; do not change model input dimension.
-- A owns physical scaling, filtering, normalization, duration and padding.
-  This model neither assumes 8192 samples nor implements the paper's filtering.
-- B owns label order, K and saved splits. No data access or splitting occurs here.
-- Call `model.train()` for training; `model.eval()` for validation/inference.
-  Dropout and BatchNorm behave differently in these modes. Use `torch.no_grad()`
-  or `torch.inference_mode()` during inference. Validation/test must not update
-  BatchNorm statistics.
-- Inputs and labels must be finite. The acceptance script rejects NaN/Inf;
-  forward does not sanitize invalid values. Shared pipeline must enforce this.
-- Mask after preprocessing so masked channels remain zero. This is a pipeline
-  agreement to confirm with A/E, not implemented by the CNN.
+Default trainable count: **2,458,048 + 257*K**, or **2,459,076 at K=4**.
+`configs/rescnn.yaml` remains model-only. Its `num_classes: null` is resolved
+from B's mapping by the integrated command, not a request to redefine labels.
 
-`configs/rescnn.yaml` is a **model-only proposed config**, not a new global
-experiment schema. The null K intentionally prevents accidentally assuming the
-candidate label count is final. E can merge these model options into the shared
-schema when it is ready:
+## 4. Direct A/B loader integration (raw files required)
 
-```python
-import yaml
-from src.models.residual_cnn import ResidualCNN
-
-with open('configs/rescnn.yaml') as f:
-    config = yaml.safe_load(f)
-options = dict(config['model'])
-options['num_classes'] = len(frozen_label_names)  # supplied by B
-model = ResidualCNN(**options)
-```
-
-Save the exact model options with the checkpoint. Reconstruct with those same
-options before loading its state_dict. Tests cover deterministic CPU inference
-and an in-memory state_dict round trip; E still owns full checkpoint integration.
-
-## 4. Real mini-batch acceptance (pending)
-
-Ask A/B/E for:
-
-1. The shared loader call and a small **training/development** batch (2-8 records).
-2. Confirmed sampling rate, duration/padding policy, physical units and canonical
-   lead order. Do not use held-out records for debugging or architecture selection.
-3. Frozen ordered label names and K, with labels and record IDs aligned.
-
-A teammate can export tensors from the shared loader (no private preprocessing):
-
-```python
-import torch
-# waveforms: [B,12,T]; labels: [B,K], binary multi-label values.
-# Save record IDs/provenance alongside the batch for review with A/B.
-# These values come from the shared loader, not fabricated examples.
-torch.save({'waveforms': waveforms.cpu().float(),
-            'labels': labels.cpu().float()}, '/tmp/person_c_real_batch.pt')
-```
-
-Then run, substituting the actual label count:
+After the integrator makes A/B modules and manifests available:
 
 ```bash
-python -m scripts.check_rescnn --num-classes K --batch /tmp/person_c_real_batch.pt
+python -m scripts.check_rescnn --data-root /path/to/1.0.3/training --held-out Ningbo --batch-size 2
 ```
 
-`K` above is a placeholder to replace with a number. This command checks numerical
-compatibility, label range/shape, forward/backward and a weight update. It cannot
-prove lead order, physical units, record alignment or split isolation from tensor
-values alone. Confirm those with A/B and log batch provenance separately. A supplied
-file is not automatically proof of real data. The file-input test uses synthetic
-fixtures and does not satisfy the real-data gate.
+The command calls `load_split('Ningbo', 'train', smoke=True)` and A's
+`ECGDataset` / `collate_ecg`. It takes the first batch deterministically, without
+changing split membership or creating private preprocessing. It reads K, label
+order and mask columns from B. Held-out records are never loaded for the weight
+update; only the saved train rows are consumed. It verifies record-key order.
+The report includes IDs, valid lengths, label order, map version and split role.
+`--num-classes` is optional here; if supplied, it must agree with B's K.
 
-## 5. Tests and audit
+In a C-only checkout this mode raises an explicit missing-integration error.
+Use an exported batch instead; do not copy a private loader into C.
 
-Tests cover B=1 and B>1, configurable K, lengths 64/65/5000/5001, all parameter
-gradients, optimizer updates, exact raw logits, zero-channel/all-zero robustness,
-parameter count, custom widths, invalid config/shape/dtype, repeatable evaluation,
-checkpoint round trip, and the acceptance script including NaN/Inf guard behavior
-(NaN fixtures), incorrect label dimensions and nonbinary targets.
+## 5. Exported A batch (no A/B source integration required)
 
-Audit: model contains no data loading, dataset-specific paths, split generation,
-label selection, threshold tuning, or held-out access. The zero-channel unit test
-only checks compatibility; it does not validate E's official lead definitions.
-Global max pooling does not explicitly ignore padded regions, so padding policy
-must stay consistent across datasets and both architectures. No GPU performance,
-real-data accuracy, full epoch, official masking integration or full end-to-end
-pipeline has been validated by the synthetic tests.
+A/B can save a small batch from their **saved train split** with these keys:
 
-## 6. Handoff to E / Calvin / F
+```python
+# batch is the unmodified output of A's collate_ecg, on CPU.
+# These are real loader outputs, not fabricated waveforms or labels.
+export = {key: batch[key].cpu() for key in
+          ('waveform', 'labels', 'time_mask', 'label_mask')}
+export['record_key'] = batch['record_key']
+torch.save(export, '/tmp/person_c_real_batch.pt')
+```
 
-Files: `src/models/residual_cnn.py`, `configs/rescnn.yaml`,
-`tests/test_residual_cnn.py`, `scripts/check_rescnn.py`,
-`requirements-person-c.txt`, this guide, and its link in the root README.
+Also provide the source rotation/train-manifest version and ordered label names.
+Only load a trusted tensor export. This file format uses A's singular `waveform`
+key and requires `time_mask`; the old plural `waveforms` example is superseded.
 
-Suggested handoff message (send after confirming the current test results):
+```bash
+python -m scripts.check_rescnn --num-classes 4 --batch /tmp/person_c_real_batch.pt
+```
 
-> Person C's single residual CNN is implemented with configurable K and the
-> [B,12,T] -> [B,K] raw-logit contract. See doc/person_c.md for import/config,
-> parameter count, tests and a one-batch check. Synthetic interface checks pass;
-> real-data acceptance is pending A's preprocessed development batch and B's
-> frozen label mapping. Please confirm trainer/config integration details.
+The exported-file mode cannot prove waveform provenance, label meaning, physical
+units or split membership from tensors alone. Review those with A/B before
+calling it real-data acceptance. It verifies finite tensors, binary labels,
+shape, mask semantics, finite logits/loss/gradients and a weight update. A's
+optional `label_mask` must be all ones for this v1 check; future partially unknown
+labels need E's masked loss. The script rejects them rather than treating them
+as negative targets. It preserves record IDs in the output if supplied.
 
-Completion checklist:
+## 6. Verification and handoff
 
-- [x] Single residual CNN and compact config.
-- [x] Synthetic forward/backward, optimizer, interface and checkpoint checks.
-- [x] Parameter counting, usage example and scope audit.
-- [ ] A/B preprocessing and label contract confirmed on real development records.
-- [ ] Real mini-batch forward/backward acceptance passes and provenance recorded.
-- [ ] E/Calvin integrates trainer and official lead masks; F checks full pipeline.
+C tests cover original forward/backward and optimizer behavior, B=1/B>1,
+variable K/T, raw logits, count, checkpoint loading, finite zero-channel inputs,
+invalid inputs, mask validation, zero gradients in padded input positions,
+unchanged outputs under padding-value perturbation, all-valid-mask parity,
+and exclusion of artificially dominant padded features from max pooling.
 
-Do not mark Person C fully accepted until the real mini-batch gate passes.
+The integration fixture uses actual A/B APIs, B's label map, short/full-length
+WFDB records and a fixture train/test manifest. An absent held-out waveform
+ensures the command does not read it. It checks shapes, labels, IDs, valid-time
+lengths and forward/backward for batch sizes 1 and 2, plus the CLI entry point.
+It is **not** a real ECG acceptance test or a rebuild of B's frozen splits.
+
+Local integration verification uses Python 3.10, torch 2.14.1, numpy 2.2.6,
+wfdb 4.3.1, pandas 2.3.3, scipy 1.15.3 and scikit-learn 1.7.2. This is a
+compatibility test environment, not B's pinned Python 3.12 rebuild environment.
+Do not regenerate B's scientific artifacts using these alternate versions.
+
+No model data loading, scientific split changes, tuning, threshold selection or
+held-out optimization is introduced. A owns preprocessing; B owns label/split
+artifacts; E owns training, loss and lead masks. Full training, GPU behavior and
+clinical performance remain unverified.
+
+Completion:
+- [x] CNN, config, synthetic tests and parameter count.
+- [x] Optional `time_mask` and shared A batch keys.
+- [x] B train-smoke loader entry point and generated WFDB integration checks.
+- [ ] Real development batch forward/backward with provenance recorded.
+- [ ] E/Calvin trainer and official lead-mask integration.
+
+Handoff API: `model(batch['waveform'], time_mask=batch['time_mask'])`.

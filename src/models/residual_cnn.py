@@ -83,14 +83,34 @@ class ResidualCNN(nn.Module):
         self.dropout = nn.Dropout(dropout)
         self.classifier = nn.Linear(previous, num_classes)
 
-    def forward(self, waveforms: torch.Tensor) -> torch.Tensor:
+    def forward(self, waveforms: torch.Tensor,
+                time_mask: torch.Tensor | None = None) -> torch.Tensor:
+        """Optional bool [B,T] valid-prefix mask from A; omitted means all valid.
+
+        Padded input values are zeroed. At pooling, keep only feature positions
+        whose stride-aligned input anchor is valid (ceil(valid_length / stride)).
+        This excludes padded positions from max selection, but does not remove
+        padding effects from BatchNorm statistics or boundary receptive fields.
+        """
         if waveforms.ndim != 3 or waveforms.shape[1] != 12:
             raise ValueError("Expected waveforms with shape [B, 12, T]")
         if waveforms.shape[0] == 0 or waveforms.shape[2] < self.min_input_length:
             raise ValueError(f"Require B >= 1 and T >= {self.min_input_length}")
         if not waveforms.is_floating_point():
             raise TypeError("Waveforms must be floating point")
+        if time_mask is not None:
+            if time_mask.dtype != torch.bool or time_mask.shape != (waveforms.shape[0], waveforms.shape[2]):
+                raise ValueError("time_mask must be bool [B,T]")
+            if time_mask.device != waveforms.device:
+                raise ValueError("time_mask and waveforms must be on the same device")
+            if not time_mask[:, 0].all() or (time_mask[:, 1:] & ~time_mask[:, :-1]).any():
+                raise ValueError("time_mask must have a nonempty valid prefix followed by right padding")
+            waveforms = waveforms.masked_fill(~time_mask[:, None, :], 0)
         features = self.blocks(self.stem(waveforms))
+        if time_mask is not None:
+            stride = 2 ** (len(self.blocks) + 1)
+            feature_mask = time_mask[:, ::stride]
+            features = features.masked_fill(~feature_mask[:, None, :], float('-inf'))
         return self.classifier(self.dropout(self.pool(features).squeeze(-1)))
 
 
