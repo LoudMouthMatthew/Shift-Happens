@@ -11,7 +11,7 @@ training:
   monitor: macro_auroc
   monitor_mode: max
   early_stopping_patience: null
-  validation_lead_count: 12
+  validation_lead_count: null
 structured_lead_dropout:
   configurations: [12, 6, 4, 3, 2]
   probabilities: null
