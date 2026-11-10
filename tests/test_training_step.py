@@ -69,3 +69,19 @@ def test_predict_preserves_label_mask_and_validate_requires_mask_aware_metric():
     torch.testing.assert_close(seen["mask"],batch["label_mask"])
     torch.testing.assert_close(result["label_mask"],batch["label_mask"])
     assert result["dummy"]==1.0
+
+
+def test_mask_aware_metric_internal_typeerror_is_not_misclassified():
+    batch={
+        "waveform":torch.zeros(1,12,64),
+        "labels":torch.tensor([[1.,0.,1.]]),
+        "time_mask":torch.ones(1,64,dtype=torch.bool),
+        "label_mask":torch.tensor([[1.,0.,1.]]),
+    }
+    m=M(); opt=torch.optim.SGD(m.parameters(),lr=.1)
+    t=Trainer(model=m,optimizer=opt,criterion=build_multilabel_loss(),device="cpu")
+    def broken_metric(y_true,y_prob,label_mask):
+        raise TypeError("metric-internal")
+    t.metric_fn=broken_metric
+    with pytest.raises(TypeError,match="metric-internal"):
+        t.validate([batch],lead_count=12)
