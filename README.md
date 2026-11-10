@@ -21,9 +21,9 @@ match the original preprocessing outputs.
 checksum mismatch on all 12 leads. The index retains all 77,333 rows, with 75,724
 signal-eligible records. Person B should carry this exclusion into saved splits.
 
-**Remaining coordination:** confirm Person B's label definitions/order, masks,
-and saved split manifests; verify a real labeled batch together; then integrate
-with Person E's training loop when it is ready.
+**Current integration status:** Person B's frozen label order/splits and Person E's
+shared training loop are integrated on the audit repair branch. Remaining pre-merge
+gates are the real-data smoke test and CUDA smoke test described in PR #2.
 
 See the [Person A loader guide](src/data/README.md) for dependencies, data paths,
 batch interfaces, test commands, a runnable preview example, and handoff details.
@@ -71,8 +71,9 @@ and about 18% elsewhere). The per-rotation numbers are in the QA summary; Person
 for thresholds.
 
 Decisions, assumptions and deviations are logged in [`doc/B_process.md`](doc/B_process.md).
-The K = 4 label set and the NSR rule were chosen by Person B; the team should confirm them
-before Gate 2.
+The K = 4 label set is frozen for v1. On 2026-11-10 the project owner explicitly chose to
+preserve the existing harmonized NSR values without regenerating scientific artifacts; this
+project-specific rule must not be described as the official Challenge definition of NSR.
 
 Files: `manifests/labels/` (label map, per-record labels, audit tables),
 `manifests/splits/` (rotation and smoke manifests, `split_meta.json`), and
