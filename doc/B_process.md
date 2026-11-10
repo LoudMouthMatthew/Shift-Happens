@@ -53,19 +53,26 @@ tachycardia/bradycardia, and lower but still high T-wave-abnormality AUROC
 as a selection threshold; they only support that the candidate diagnoses have
 meaningful per-class reduced-lead behavior to analyze.
 
-## 4. Important NSR semantic caveat -- team sign-off pending
+## 4. Important NSR semantic caveat -- project decision recorded
 
 The Challenge mapping names SNOMED 426783006 "Sinus rhythm" with abbreviation
 `NSR`. The current project v1 target is more restrictive: it treats that code
 as positive only when SB, STach, AF, and AFL codes are absent.
 
 That harmonization changes some records, especially in PTB-XL, and is a project
-semantic decision rather than an official Challenge equivalence. The current
-artifacts retain the harmonized rule for continuity, but the rule remains
-**provisional pending explicit team approval**. No repair task may silently
-change it.
+semantic decision rather than an official Challenge equivalence. Audit-round-2
+quantified the difference against the direct Challenge-code interpretation:
+655 included records differ (631 PTB-XL and 24 Ningbo; Georgia and
+Chapman-Shaoxing are unchanged).
 
-If the team changes this rule, the label-map version must be bumped and all
+On 2026-11-10, after reviewing this evidence, the project owner chose the
+conservative no-regeneration path: **preserve the frozen v1 harmonized values**
+and describe them explicitly as a project-specific harmonized NSR / sinus-rhythm
+target. The project must not claim that this extra exclusion rule is the official
+PhysioNet/CinC Challenge definition of SNOMED 426783006.
+
+This decision does not change any label values, manifests, or split membership.
+If the team later changes the rule, the label-map version must be bumped and all
 dependent label/split artifacts must be deliberately rebuilt and re-audited.
 
 ## 5. Splitting decisions
@@ -106,8 +113,9 @@ Engineering status:
 - reduced-lead evidence review: documented;
 - duplicate-conflict semantics: corrected in audit-round-2 code.
 
-Scientific decision still requiring team approval:
-- the harmonized NSR target definition.
+Scientific decision recorded on 2026-11-10:
+- preserve the frozen v1 harmonized NSR target values;
+- describe the target explicitly as project-specific harmonization;
+- do not present the SB/STach/AF/AFL exclusion as an official Challenge rule.
 
-Until that decision is explicit, v1 artifacts remain unchanged and must be
-described as the current/provisional target map rather than silently redefined.
+No scientific artifact was regenerated or replaced for this sign-off.
