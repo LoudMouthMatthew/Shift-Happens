@@ -181,9 +181,16 @@ class Trainer:
         if self.metric_fn is not None:
             nontrivial=not bool((label_mask==1).all())
             if nontrivial:
-                try: metrics=self.metric_fn(y_true,y_prob,label_mask)
-                except TypeError as exc:
-                    raise TypeError("Nontrivial label_mask requires metric_fn(y_true, y_prob, label_mask)") from exc
+                try:
+                    params=inspect.signature(self.metric_fn).parameters.values()
+                except (TypeError,ValueError) as exc:
+                    raise TypeError("Cannot verify that metric_fn accepts label_mask") from exc
+                positional=sum(p.kind in (inspect.Parameter.POSITIONAL_ONLY,inspect.Parameter.POSITIONAL_OR_KEYWORD)
+                               for p in params)
+                variadic=any(p.kind==inspect.Parameter.VAR_POSITIONAL for p in params)
+                if positional<3 and not variadic:
+                    raise TypeError("Nontrivial label_mask requires metric_fn(y_true, y_prob, label_mask)")
+                metrics=self.metric_fn(y_true,y_prob,label_mask)
             else:
                 metrics=self.metric_fn(y_true,y_prob)
             if not isinstance(metrics,dict): raise TypeError("metric_fn must return dict")
