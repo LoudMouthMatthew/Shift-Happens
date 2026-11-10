@@ -1,9 +1,216 @@
-"""trainer module for the Shift-Happens project."""
+"""Architecture-agnostic shared trainer for Shift-Happens."""
+from __future__ import annotations
+import inspect
+from collections.abc import Callable, Iterable, Sequence
+from pathlib import Path
+from typing import Any, Literal
+import torch
+from torch import Tensor, nn
+from torch.optim import Optimizer
+from src.masking.lead_masks import DEFAULT_LEAD_CONFIGURATIONS, apply_lead_mask, sample_lead_configurations
+from src.training.checkpointing import load_checkpoint, save_checkpoint
 
-def hello() -> str:
-    """Return a simple placeholder message."""
-    return "Hello from trainer!"
+TrainingStrategy=Literal["standard","structured_lead_dropout"]
+MetricFn=Callable[[Tensor,Tensor],dict[str,float]]
 
+def resolve_device(device:str|torch.device="auto")->torch.device:
+    if isinstance(device,torch.device): return device
+    if device=="auto":
+        if torch.cuda.is_available(): return torch.device("cuda")
+        if hasattr(torch.backends,"mps") and torch.backends.mps.is_available(): return torch.device("mps")
+        return torch.device("cpu")
+    return torch.device(device)
 
-if __name__ == "__main__":
-    print(hello())
+class Trainer:
+    """Trainer for models returning raw logits [B,K].
+
+    Shared batch keys: waveform [B,12,T], labels [B,K], optional time_mask [B,T],
+    optional label_mask [B,K], record_key, and metadata.
+    """
+    def __init__(self, *, model:nn.Module, optimizer:Optimizer, criterion:nn.Module,
+                 device:str|torch.device="auto", training_strategy:TrainingStrategy="standard",
+                 lead_configurations:Sequence[int]=DEFAULT_LEAD_CONFIGURATIONS,
+                 lead_probabilities:Sequence[float]|None=None, metric_fn:MetricFn|None=None,
+                 gradient_clip_norm:float|None=None, lead_sampling_seed:int|None=None):
+        if training_strategy not in ("standard","structured_lead_dropout"):
+            raise ValueError("Unknown training strategy")
+        if gradient_clip_norm is not None and gradient_clip_norm<=0:
+            raise ValueError("gradient_clip_norm must be positive")
+        self.device=resolve_device(device)
+        self.model=model.to(self.device)
+        self.optimizer=optimizer
+        self._validate_optimizer_parameters()
+        self.criterion=criterion.to(self.device)
+        self.training_strategy=training_strategy
+        self.lead_configurations=tuple(int(x) for x in lead_configurations)
+        self.lead_probabilities=None if lead_probabilities is None else tuple(float(x) for x in lead_probabilities)
+        self.metric_fn=metric_fn
+        self.gradient_clip_norm=gradient_clip_norm
+        self._lead_generator=torch.Generator(device="cpu")
+        self._lead_generator.manual_seed(int(torch.initial_seed()) if lead_sampling_seed is None else int(lead_sampling_seed))
+        params=inspect.signature(self.model.forward).parameters.values()
+        signature=inspect.signature(self.model.forward).parameters
+        self._accepts_time_mask="time_mask" in signature or any(p.kind==inspect.Parameter.VAR_KEYWORD for p in params)
+
+    def _validate_optimizer_parameters(self)->None:
+        model_ids={id(p) for p in self.model.parameters() if p.requires_grad}
+        optimizer_ids={id(p) for g in self.optimizer.param_groups for p in g["params"]}
+        if model_ids != optimizer_ids:
+            raise ValueError("Optimizer parameters do not match the model after device placement. Move model to target device before constructing optimizer.")
+
+    def state_dict(self)->dict[str,Any]:
+        return {"format_version":1,"lead_generator_state":self._lead_generator.get_state()}
+
+    def load_state_dict(self,state:dict[str,Any])->None:
+        if not state: return
+        if state.get("format_version")!=1: raise ValueError("Unsupported trainer state")
+        self._lead_generator.set_state(state["lead_generator_state"])
+
+    @staticmethod
+    def _extract(batch:dict[str,Any])->tuple[Tensor,Tensor,Tensor|None,Tensor|None]:
+        if not isinstance(batch,dict): raise TypeError("Batch must be dict")
+        if "waveform" not in batch or "labels" not in batch: raise KeyError("Batch requires waveform and labels")
+        x,y=batch["waveform"],batch["labels"]
+        if not isinstance(x,Tensor) or not isinstance(y,Tensor): raise TypeError("waveform/labels must be tensors")
+        if x.ndim!=3 or x.shape[1]!=12: raise ValueError("waveform must be [B,12,T]")
+        if y.ndim!=2 or y.shape[0]!=x.shape[0]: raise ValueError("labels must be [B,K]")
+        tm=batch.get("time_mask")
+        if tm is not None:
+            if not isinstance(tm,Tensor) or tm.dtype!=torch.bool or tm.shape!=(x.shape[0],x.shape[2]):
+                raise ValueError("time_mask must be bool [B,T]")
+            if not tm[:,0].all() or (tm[:,1:] & ~tm[:,:-1]).any():
+                raise ValueError("time_mask must be a nonempty valid prefix")
+        lm=batch.get("label_mask")
+        if lm is not None:
+            if not isinstance(lm,Tensor) or lm.shape!=y.shape: raise ValueError("label_mask must be [B,K]")
+            if not torch.isfinite(lm).all() or not torch.all((lm==0)|(lm==1)): raise ValueError("label_mask must be binary")
+        return x,y,tm,lm
+
+    def _prepare(self,batch):
+        x,y,tm,lm=self._extract(batch)
+        x=x.to(self.device,dtype=torch.float32,non_blocking=True)
+        y=y.to(self.device,dtype=torch.float32,non_blocking=True)
+        if tm is not None: tm=tm.to(self.device,dtype=torch.bool,non_blocking=True)
+        if lm is not None: lm=lm.to(self.device,dtype=torch.float32,non_blocking=True)
+        return x,y,tm,lm
+
+    def _forward(self,x:Tensor,tm:Tensor|None)->Tensor:
+        if tm is None: return self.model(x)
+        if self._accepts_time_mask: return self.model(x,time_mask=tm)
+        if bool(tm.all()): return self.model(x)
+        raise TypeError("Padded batch requires model forward(waveform, time_mask=...)")
+
+    def _loss(self,logits,y,lm):
+        if lm is not None:
+            try: return self.criterion(logits,y,lm)
+            except TypeError as exc:
+                if not bool((lm==1).all()): raise TypeError("Criterion does not support nontrivial label_mask") from exc
+        return self.criterion(logits,y)
+
+    def _training_mask(self,x):
+        if self.training_strategy=="standard": return apply_lead_mask(x,12)
+        configs=sample_lead_configurations(x.shape[0],configurations=self.lead_configurations,
+                                           probabilities=self.lead_probabilities,generator=self._lead_generator)
+        return apply_lead_mask(x,configs)
+
+    def train_epoch(self,loader:Iterable[dict[str,Any]])->dict[str,float]:
+        self.model.train(); total=0.; n=0
+        for batch in loader:
+            x,y,tm,lm=self._prepare(batch); x=self._training_mask(x)
+            self.optimizer.zero_grad(set_to_none=True)
+            logits=self._forward(x,tm)
+            if logits.shape!=y.shape: raise ValueError("Model output must match labels [B,K]")
+            loss=self._loss(logits,y,lm)
+            if not torch.isfinite(loss): raise FloatingPointError("Non-finite training loss")
+            loss.backward()
+            if self.gradient_clip_norm is not None: torch.nn.utils.clip_grad_norm_(self.model.parameters(),self.gradient_clip_norm)
+            self.optimizer.step()
+            total+=float(loss.detach())*x.shape[0]; n+=x.shape[0]
+        if n==0: raise ValueError("Training loader produced zero examples")
+        return {"loss":total/n}
+
+    @staticmethod
+    def _identity(batch:dict[str,Any],n:int)->tuple[list[Any],list[Any],list[Any]]:
+        def values(key):
+            v=batch.get(key)
+            if v is None: return [None]*n
+            if isinstance(v,Tensor): return v.detach().cpu().tolist()
+            if isinstance(v,(list,tuple)) and len(v)==n: return list(v)
+            if n==1: return [v]
+            raise ValueError(f"Invalid batched metadata field {key}")
+        keys,ids,datasets=values("record_key"),values("record_id"),values("dataset_id")
+        metadata=batch.get("metadata")
+        if metadata is not None:
+            if isinstance(metadata,dict):
+                metadata=[{k:(v[i].item() if isinstance(v,Tensor) and v.ndim==1 else v[i] if isinstance(v,(Tensor,list,tuple)) else v)
+                           for k,v in metadata.items()} for i in range(n)]
+            if not isinstance(metadata,(list,tuple)) or len(metadata)!=n: raise ValueError("metadata must have one dict per example")
+            for i,item in enumerate(metadata):
+                if ids[i] is None: ids[i]=item.get("record_id")
+                if datasets[i] is None: datasets[i]=item.get("dataset_id")
+                if keys[i] is None and ids[i] is not None and datasets[i] is not None: keys[i]=f"{datasets[i]}/{ids[i]}"
+        return keys,ids,datasets
+
+    @torch.no_grad()
+    def predict(self,loader,*,lead_count:int)->dict[str,Any]:
+        self.model.eval(); ys=[]; ps=[]; keys=[]; ids=[]; datasets=[]
+        for batch in loader:
+            x,y,tm,_=self._prepare(batch); k,i,d=self._identity(batch,x.shape[0]); keys+=k; ids+=i; datasets+=d
+            logits=self._forward(apply_lead_mask(x,lead_count),tm)
+            if logits.shape!=y.shape: raise ValueError("Model output must match labels [B,K]")
+            p=torch.sigmoid(logits)
+            if not torch.isfinite(p).all(): raise FloatingPointError("Non-finite probabilities")
+            ys.append(y.cpu()); ps.append(p.cpu())
+        if not ys: raise ValueError("Prediction loader produced zero examples")
+        return {"y_true":torch.cat(ys),"y_prob":torch.cat(ps),"record_key":keys,"record_id":ids,"dataset_id":datasets,"lead_count":lead_count}
+
+    @torch.no_grad()
+    def validate(self,loader,*,lead_count:int=12)->dict[str,Any]:
+        self.model.eval(); total=0.; n=0; ys=[]; ps=[]
+        for batch in loader:
+            x,y,tm,lm=self._prepare(batch); logits=self._forward(apply_lead_mask(x,lead_count),tm)
+            if logits.shape!=y.shape: raise ValueError("Model output must match labels [B,K]")
+            loss=self._loss(logits,y,lm)
+            if not torch.isfinite(loss): raise FloatingPointError("Non-finite validation loss")
+            total+=float(loss)*x.shape[0]; n+=x.shape[0]; ys.append(y.cpu()); ps.append(torch.sigmoid(logits).cpu())
+        if n==0: raise ValueError("Validation loader produced zero examples")
+        y_true,y_prob=torch.cat(ys),torch.cat(ps)
+        out={"loss":total/n,"y_true":y_true,"y_prob":y_prob}
+        if self.metric_fn is not None:
+            metrics=self.metric_fn(y_true,y_prob)
+            if not isinstance(metrics,dict): raise TypeError("metric_fn must return dict")
+            out.update(metrics)
+        return out
+
+    def validate_lead_conditions(self,loader,*,lead_counts:Sequence[int]=DEFAULT_LEAD_CONFIGURATIONS):
+        return {int(c):self.validate(loader,lead_count=int(c)) for c in lead_counts}
+
+    def fit(self,train_loader,validation_loader,*,epochs:int,validation_lead_count:int=12,
+            monitor:str="loss",monitor_mode:Literal["min","max"]="min",patience:int|None=None,
+            checkpoint_path:str|Path|None=None,checkpoint_config=None,checkpoint_metadata=None,
+            restore_best_at_end:bool=True)->list[dict[str,Any]]:
+        if epochs<=0: raise ValueError("epochs must be positive")
+        if monitor_mode not in ("min","max"): raise ValueError("monitor_mode must be min/max")
+        if patience is not None and patience<0: raise ValueError("patience must be >=0 or None")
+        best=None; stale=0; history=[]
+        for epoch in range(1,epochs+1):
+            tr=self.train_epoch(train_loader); val=self.validate(validation_loader,lead_count=validation_lead_count)
+            if monitor not in val: raise KeyError(f"Missing monitored metric {monitor}")
+            current=float(val[monitor])
+            if not torch.isfinite(torch.tensor(current)): raise FloatingPointError("Non-finite monitored metric")
+            improved=best is None or (monitor_mode=="min" and current<best) or (monitor_mode=="max" and current>best)
+            history.append({"epoch":epoch,"train_loss":tr["loss"],"validation_loss":val["loss"],
+                            "validation_lead_count":validation_lead_count,"monitor":monitor,
+                            "monitor_value":current,"improved":improved})
+            if improved:
+                best=current; stale=0
+                if checkpoint_path is not None:
+                    save_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,epoch=epoch,best_metric=best,
+                                    config=checkpoint_config,metadata=checkpoint_metadata,trainer_state=self.state_dict())
+            else: stale+=1
+            # patience=0 means stop on the first non-improving epoch.
+            if patience is not None and not improved and stale>patience: break
+        if restore_best_at_end and checkpoint_path is not None and best is not None:
+            payload=load_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,map_location=self.device)
+            self.load_state_dict(payload.get("trainer_state",{}))
+        return history
