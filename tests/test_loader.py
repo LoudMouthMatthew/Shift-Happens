@@ -89,6 +89,12 @@ def test_exclusions_and_manifest_mismatch_fail_explicitly(tmp_path):
     assert ECGDataset([dict(row, physical_sha256=expected_hash)], tmp_path)[0]['record_key']
     with pytest.raises(ValueError, match='changed since audit'):
         ECGDataset([dict(row, physical_sha256='bad')], tmp_path)[0]
+    # Production training may explicitly skip the expensive per-sample rehash after
+    # the dataset snapshot has already been verified. Strict verification remains default.
+    assert ECGDataset([dict(row, physical_sha256='bad')], tmp_path,
+                      verify_waveform_hash=False)[0]['record_key']
+    with pytest.raises(TypeError, match='verify_waveform_hash'):
+        ECGDataset([row], tmp_path, verify_waveform_hash='no')
     with pytest.raises(ValueError, match='relative'):
         canonical_record('../outside.hea', tmp_path)
 
