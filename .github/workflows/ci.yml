@@ -53,5 +53,11 @@ jobs:
       - name: Audit all candidate validation folds
         run: python -m scripts.audit_validation_folds
 
+      - name: Audit duplicate semantics without rebuilding artifacts
+        run: python -m scripts.audit_duplicate_semantics
+
       - name: Residual CNN synthetic acceptance
         run: python -m scripts.check_rescnn --num-classes 4
+
+      - name: Integrated Person E verification
+        run: python scripts/verify_person_e.py
