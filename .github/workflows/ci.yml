@@ -43,9 +43,25 @@ jobs:
       - name: Compile source and scripts
         run: python -m compileall -q src scripts
 
-      - name: Run implemented A/B/C tests
-        run: |
-          python -m pytest -q             tests/test_loader.py             tests/test_data_preparation.py             tests/test_labels.py             tests/test_splits.py             tests/test_residual_cnn.py             tests/test_rescnn_loader_integration.py
+      - name: Run implemented A/B/C/E tests
+        run: >
+          python -m pytest -q
+          tests/test_loader.py
+          tests/test_data_preparation.py
+          tests/test_labels.py
+          tests/test_splits.py
+          tests/test_validation_fold_stability.py
+          tests/test_duplicate_semantics_audit.py
+          tests/test_residual_cnn.py
+          tests/test_rescnn_loader_integration.py
+          tests/test_lead_masks.py
+          tests/test_losses.py
+          tests/test_seed.py
+          tests/test_checkpointing.py
+          tests/test_config.py
+          tests/test_training_step.py
+          tests/test_training_rescnn_integration.py
+          tests/test_experiment_matrix.py
 
       - name: Verify committed label/split artifacts
         run: python -m scripts.qa_splits --skip-rebuild
