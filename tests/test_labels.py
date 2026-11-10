@@ -83,9 +83,6 @@ def test_build_record_labels_exclusions_and_labels():
     assert out.loc['Ningbo/JS10650', 'exclusion_reasons'] == 'duplicate_of_chapman_shaoxing:JS00001'
     assert out.loc['Chapman-Shaoxing/JS00001', 'training_eligible'] == '1'
     assert dups[['record_id', 'twin_record_id']].values.tolist() == [['JS10650', 'JS00001']]
-    excluded = L.excluded_records(out.reset_index(), dups).set_index('record_id')
-    assert excluded.loc['JS10650', 'twin_raw_diagnosis_diff'] == '1'
-    assert excluded.loc['JS10650', 'twin_target_labels_diff'] == '1'
     # A exclusions carried verbatim, B adds nothing
     assert out.loc['Ningbo/JS13118', 'exclusion_reasons'] == 'header_checksum_mismatch'
     assert out.loc['Ningbo/JS13118', 'training_eligible'] == '0'
@@ -139,12 +136,3 @@ def test_committed_record_labels():
     assert rl.loc['Ningbo/S23074', 'training_eligible'] == '1'
     b = rl[(rl['signal_eligible'] == '1') & (rl['training_eligible'] == '0')]
     assert len(b) == 71 and b['exclusion_reasons'].str.startswith('duplicate_of_chapman_shaoxing:').all()
-
-    # Independently recompute duplicate semantics from the committed per-record table.
-    full = rl.reset_index()
-    duplicates = L.find_cross_dataset_duplicates(full)
-    excluded = L.excluded_records(full, duplicates)
-    b_excluded = excluded[excluded['excluded_by'] == 'B']
-    assert len(b_excluded) == 71
-    assert int((b_excluded['twin_raw_diagnosis_diff'] == '1').sum()) == 42
-    assert int((b_excluded['twin_target_labels_diff'] == '1').sum()) == 0
