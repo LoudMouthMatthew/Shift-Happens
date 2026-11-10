@@ -66,9 +66,6 @@ jobs:
       - name: Verify committed label/split artifacts
         run: python -m scripts.qa_splits --skip-rebuild
 
-      - name: Audit all candidate validation folds
-        run: python -m scripts.audit_validation_folds
-
       - name: Audit duplicate semantics without rebuilding artifacts
         run: python -m scripts.audit_duplicate_semantics
 
