@@ -139,3 +139,12 @@ def test_committed_record_labels():
     assert rl.loc['Ningbo/S23074', 'training_eligible'] == '1'
     b = rl[(rl['signal_eligible'] == '1') & (rl['training_eligible'] == '0')]
     assert len(b) == 71 and b['exclusion_reasons'].str.startswith('duplicate_of_chapman_shaoxing:').all()
+
+    # Independently recompute duplicate semantics from the committed per-record table.
+    full = rl.reset_index()
+    duplicates = L.find_cross_dataset_duplicates(full)
+    excluded = L.excluded_records(full, duplicates)
+    b_excluded = excluded[excluded['excluded_by'] == 'B']
+    assert len(b_excluded) == 71
+    assert int((b_excluded['twin_raw_diagnosis_diff'] == '1').sum()) == 42
+    assert int((b_excluded['twin_target_labels_diff'] == '1').sum()) == 0
