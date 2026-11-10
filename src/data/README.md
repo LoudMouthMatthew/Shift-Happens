@@ -50,7 +50,11 @@ patient metadata, not a new full-cohort audit. Recovered patient IDs are passed
 through as metadata; this module neither recovers nor infers patient identity.
 
 The fixed output is median-centered physical mV, float32 `[12,5000]`, at 500 Hz
-and 10 seconds. Canonical order is I, II, III, aVR, aVL, aVF, V1–V6. Short signals
+and 10 seconds. `ECGDataset` verifies the audited physical waveform SHA-256 by
+default. For repeated production-training epochs, callers may set
+`verify_waveform_hash=False` only after a separate dataset-snapshot/preflight
+verification; this avoids recomputing the full waveform hash on every sample load.
+The run configuration must record when hash verification is disabled. Canonical order is I, II, III, aVR, aVL, aVF, V1–V6. Short signals
 are right-zero-padded with a bool valid-time mask; no filtering, resampling,
 variance scaling, imputation or lead masking is performed. The existing audit
 accepts 5–10-second records, rejects non-finite values, wholly flat leads
