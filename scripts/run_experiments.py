@@ -7,7 +7,7 @@ ARCHITECTURES={"rescnn":"configs/rescnn.yaml","waveform_transformer":"configs/tr
 STRATEGIES=("standard","structured_lead_dropout")
 HOLDOUTS=("PTB-XL","Georgia","Chapman-Shaoxing","Ningbo")
 def commands():
-    return [[sys.executable,str(ROOT/"scripts/train.py"),"--default-config",str(ROOT/"configs/default.yaml"),
+    return [[sys.executable,"-m","scripts.train","--default-config",str(ROOT/"configs/default.yaml"),
              "--architecture-config",str(ROOT/cfg),"--strategy",strategy,"--holdout",holdout]
             for (_,cfg),strategy,holdout in itertools.product(ARCHITECTURES.items(),STRATEGIES,HOLDOUTS)]
 def main():
