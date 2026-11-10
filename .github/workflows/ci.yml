@@ -69,6 +69,13 @@ jobs:
       - name: Audit duplicate semantics without rebuilding artifacts
         run: python -m scripts.audit_duplicate_semantics
 
+      - name: Dry-run held-out-safe real-data gate for all rotations
+        run: |
+          python -m scripts.real_smoke --held-out PTB-XL --dry-run
+          python -m scripts.real_smoke --held-out Georgia --dry-run
+          python -m scripts.real_smoke --held-out Chapman-Shaoxing --dry-run
+          python -m scripts.real_smoke --held-out Ningbo --dry-run
+
       - name: Residual CNN synthetic acceptance
         run: python -m scripts.check_rescnn --num-classes 4
 
