@@ -19,12 +19,16 @@ def read_manifest(path):
 
 
 class ECGDataset(Dataset):
-    def __init__(self, rows, data_root, config=None, label_columns=None, label_mask_columns=None):
+    def __init__(self, rows, data_root, config=None, label_columns=None, label_mask_columns=None,
+                 verify_waveform_hash=True):
         self.rows = [dict(row) for row in rows]
         self.data_root = data_root
         self.config = load_config() if config is None else config
         self.label_columns = list(label_columns or [])
         self.label_mask_columns = list(label_mask_columns or [])
+        if not isinstance(verify_waveform_hash, bool):
+            raise TypeError('verify_waveform_hash must be bool')
+        self.verify_waveform_hash = verify_waveform_hash
         if self.label_mask_columns and len(self.label_mask_columns) != len(self.label_columns):
             raise ValueError('Provide one mask column per label column')
         for row in self.rows:
@@ -39,7 +43,7 @@ class ECGDataset(Dataset):
     def __getitem__(self, index):
         row = self.rows[index]
         rec, signal = canonical_record(row['relative_header'], self.data_root)
-        if row.get('physical_sha256') and physical_sha256(signal, rec.fs) != row['physical_sha256']:
+        if self.verify_waveform_hash and row.get('physical_sha256') and physical_sha256(signal, rec.fs) != row['physical_sha256']:
             raise ValueError(f'Waveform changed since audit: {row["record_id"]}')
         for field, actual in [('sample_rate_hz', rec.fs), ('n_samples', rec.sig_len), ('duration_seconds', rec.sig_len / rec.fs)]:
             if row.get(field) and not np.isclose(float(row[field]), actual, rtol=0, atol=1e-9):
