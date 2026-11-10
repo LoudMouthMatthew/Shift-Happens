@@ -11,7 +11,7 @@ from src.masking.lead_masks import DEFAULT_LEAD_CONFIGURATIONS, apply_lead_mask,
 from src.training.checkpointing import load_checkpoint, save_checkpoint
 
 TrainingStrategy=Literal["standard","structured_lead_dropout"]
-MetricFn=Callable[[Tensor,Tensor],dict[str,float]]
+MetricFn=Callable[...,dict[str,float]]
 
 def resolve_device(device:str|torch.device="auto")->torch.device:
     if isinstance(device,torch.device): return device
@@ -153,31 +153,39 @@ class Trainer:
 
     @torch.no_grad()
     def predict(self,loader,*,lead_count:int)->dict[str,Any]:
-        self.model.eval(); ys=[]; ps=[]; keys=[]; ids=[]; datasets=[]
+        self.model.eval(); ys=[]; ps=[]; masks=[]; keys=[]; ids=[]; datasets=[]
         for batch in loader:
-            x,y,tm,_=self._prepare(batch); k,i,d=self._identity(batch,x.shape[0]); keys+=k; ids+=i; datasets+=d
+            x,y,tm,lm=self._prepare(batch); k,i,d=self._identity(batch,x.shape[0]); keys+=k; ids+=i; datasets+=d
             logits=self._forward(apply_lead_mask(x,lead_count),tm)
             if logits.shape!=y.shape: raise ValueError("Model output must match labels [B,K]")
             p=torch.sigmoid(logits)
             if not torch.isfinite(p).all(): raise FloatingPointError("Non-finite probabilities")
-            ys.append(y.cpu()); ps.append(p.cpu())
+            ys.append(y.cpu()); ps.append(p.cpu()); masks.append((torch.ones_like(y) if lm is None else lm).cpu())
         if not ys: raise ValueError("Prediction loader produced zero examples")
-        return {"y_true":torch.cat(ys),"y_prob":torch.cat(ps),"record_key":keys,"record_id":ids,"dataset_id":datasets,"lead_count":lead_count}
+        return {"y_true":torch.cat(ys),"y_prob":torch.cat(ps),"label_mask":torch.cat(masks),
+                "record_key":keys,"record_id":ids,"dataset_id":datasets,"lead_count":lead_count}
 
     @torch.no_grad()
     def validate(self,loader,*,lead_count:int=12)->dict[str,Any]:
-        self.model.eval(); total=0.; n=0; ys=[]; ps=[]
+        self.model.eval(); total=0.; n=0; ys=[]; ps=[]; masks=[]
         for batch in loader:
             x,y,tm,lm=self._prepare(batch); logits=self._forward(apply_lead_mask(x,lead_count),tm)
             if logits.shape!=y.shape: raise ValueError("Model output must match labels [B,K]")
             loss=self._loss(logits,y,lm)
             if not torch.isfinite(loss): raise FloatingPointError("Non-finite validation loss")
             total+=float(loss)*x.shape[0]; n+=x.shape[0]; ys.append(y.cpu()); ps.append(torch.sigmoid(logits).cpu())
+            masks.append((torch.ones_like(y) if lm is None else lm).cpu())
         if n==0: raise ValueError("Validation loader produced zero examples")
-        y_true,y_prob=torch.cat(ys),torch.cat(ps)
-        out={"loss":total/n,"y_true":y_true,"y_prob":y_prob}
+        y_true,y_prob,label_mask=torch.cat(ys),torch.cat(ps),torch.cat(masks)
+        out={"loss":total/n,"y_true":y_true,"y_prob":y_prob,"label_mask":label_mask}
         if self.metric_fn is not None:
-            metrics=self.metric_fn(y_true,y_prob)
+            nontrivial=not bool((label_mask==1).all())
+            if nontrivial:
+                try: metrics=self.metric_fn(y_true,y_prob,label_mask)
+                except TypeError as exc:
+                    raise TypeError("Nontrivial label_mask requires metric_fn(y_true, y_prob, label_mask)") from exc
+            else:
+                metrics=self.metric_fn(y_true,y_prob)
             if not isinstance(metrics,dict): raise TypeError("metric_fn must return dict")
             out.update(metrics)
         return out
