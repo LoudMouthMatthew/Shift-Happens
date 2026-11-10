@@ -37,3 +37,35 @@ def test_model_without_time_mask_rejects_padded():
     m=N(); t=Trainer(model=m,optimizer=torch.optim.SGD(m.parameters(),lr=.1),criterion=build_multilabel_loss(),device="cpu")
     with pytest.raises(TypeError,match="Padded batch"):
         t.train_epoch(DataLoader(D(),batch_size=4))
+
+
+def test_predict_preserves_label_mask_and_validate_requires_mask_aware_metric():
+    batch={
+        "waveform":torch.zeros(2,12,64),
+        "labels":torch.tensor([[1.,float("nan"),0.],[0.,1.,1.]]),
+        "time_mask":torch.ones(2,64,dtype=torch.bool),
+        "label_mask":torch.tensor([[1.,0.,1.],[1.,1.,1.]]),
+        "record_key":["PTB-XL/a","PTB-XL/b"],
+        "metadata":[
+            {"record_id":"a","dataset_id":"PTB-XL"},
+            {"record_id":"b","dataset_id":"PTB-XL"},
+        ],
+    }
+    m=M(); opt=torch.optim.SGD(m.parameters(),lr=.1)
+    t=Trainer(model=m,optimizer=opt,criterion=build_multilabel_loss(),device="cpu")
+    pred=t.predict([batch],lead_count=12)
+    torch.testing.assert_close(pred["label_mask"],batch["label_mask"])
+
+    t.metric_fn=lambda y_true,y_prob: {"dummy":0.0}
+    with pytest.raises(TypeError,match="Nontrivial label_mask requires"):
+        t.validate([batch],lead_count=12)
+
+    seen={}
+    def metric(y_true,y_prob,label_mask):
+        seen["mask"]=label_mask.clone()
+        return {"dummy":1.0}
+    t.metric_fn=metric
+    result=t.validate([batch],lead_count=12)
+    torch.testing.assert_close(seen["mask"],batch["label_mask"])
+    torch.testing.assert_close(result["label_mask"],batch["label_mask"])
+    assert result["dummy"]==1.0
