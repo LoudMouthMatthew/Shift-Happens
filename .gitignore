@@ -42,3 +42,16 @@ outputs/data/source_metadata/
 
 # local files
 downloads/*
+
+# Training outputs (tracked README placeholders remain in their directories).
+/outputs/checkpoints/*
+!/outputs/checkpoints/README.md
+/outputs/predictions/*
+!/outputs/predictions/README.md
+/outputs/metrics/*
+!/outputs/metrics/README.md
+/outputs/figures/*
+!/outputs/figures/README.md
+*.pt
+*.pth
+*.ckpt
