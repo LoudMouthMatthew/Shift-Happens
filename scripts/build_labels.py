@@ -87,8 +87,10 @@ def build_labels(manifest=L.A_MANIFEST, index_summary=L.A_INDEX_SUMMARY, config=
         rows_signal_eligible=int((record_labels['signal_eligible'] == '1').sum()),
         rows_included=int((record_labels['training_eligible'] == '1').sum()),
         exclusions=L.exclusion_counts(record_labels).to_dict('records'),
-        b_duplicate_copies=dict(count=len(b_excluded),
-                                label_conflicting_pairs=int((b_excluded['twin_labels_conflict'] == '1').sum())),
+        b_duplicate_copies=dict(
+            count=len(b_excluded),
+            raw_diagnosis_conflicting_pairs=int((b_excluded['twin_raw_diagnosis_diff'] == '1').sum()),
+            target_label_conflicting_pairs=int((b_excluded['twin_target_labels_diff'] == '1').sum())),
         codes_absent_from_mapping=L.unmapped_codes(record_labels, mapping),
         known_quirks=dict(
             S23074='ningbo/g13/S23074.hea names JS23074.mat; repaired by A (signal file read from header), '
