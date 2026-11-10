@@ -11,8 +11,8 @@ def main():
          "tests/test_lead_masks.py","tests/test_losses.py","tests/test_seed.py","tests/test_checkpointing.py",
          "tests/test_config.py","tests/test_training_step.py","tests/test_training_rescnn_integration.py",
          "tests/test_experiment_matrix.py"])
-    run([sys.executable,"scripts/smoke_test.py","--device","cpu"])
-    out=subprocess.run([sys.executable,"scripts/run_experiments.py"],cwd=ROOT,check=True,capture_output=True,text=True).stdout
+    run([sys.executable,"-m","scripts.smoke_test","--device","cpu"])
+    out=subprocess.run([sys.executable,"-m","scripts.run_experiments"],cwd=ROOT,check=True,capture_output=True,text=True).stdout
     if "Generated 16 canonical deep-training configurations." not in out: raise SystemExit("Matrix verification failed")
     print("PASS: integrated Person E verification")
 if __name__=="__main__": main()
