@@ -4,7 +4,11 @@ on:
   pull_request:
     branches: [STAG, main]
   push:
-    branches: [STAG, "fix/**"]
+    branches: [STAG]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
