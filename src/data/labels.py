@@ -348,22 +348,38 @@ def exclusion_counts(record_labels: pd.DataFrame) -> pd.DataFrame:
 
 
 def excluded_records(record_labels: pd.DataFrame, duplicates: pd.DataFrame) -> pd.DataFrame:
-    """Every excluded row (A's and B's), with the Chapman twin for B's Ningbo copies."""
+    """Every excluded row, separating raw-Dx disagreement from target-label disagreement."""
     excluded = record_labels[record_labels['training_eligible'] != '1'].copy()
     excluded['excluded_by'] = ['A' if ok != '1' else 'B' for ok in excluded['signal_eligible']]
     twins = duplicates.set_index('record_id')
+    target_columns = [column for column in record_labels.columns if column.startswith('y_')]
+    keyed = record_labels.set_index(['dataset', 'record_id'])
+
     excluded['twin_record_key'] = [
         f'Chapman-Shaoxing/{twins.loc[rid, "twin_record_id"]}' if by == 'B' else ''
         for rid, by in zip(excluded['record_id'], excluded['excluded_by'])]
     excluded['twin_raw_diagnosis'] = [
         twins.loc[rid, 'twin_raw_diagnosis'] if by == 'B' else ''
         for rid, by in zip(excluded['record_id'], excluded['excluded_by'])]
-    excluded['twin_labels_conflict'] = [
+    excluded['twin_raw_diagnosis_diff'] = [
         ('1' if code_set(raw, {}) != code_set(twin, {}) else '0') if by == 'B' else ''
         for raw, twin, by in zip(excluded['raw_diagnosis'], excluded['twin_raw_diagnosis'],
                                  excluded['excluded_by'])]
+
+    target_differences = []
+    for record_id, by in zip(excluded['record_id'], excluded['excluded_by']):
+        if by != 'B':
+            target_differences.append('')
+            continue
+        twin_id = twins.loc[record_id, 'twin_record_id']
+        current = keyed.loc[('Ningbo', record_id), target_columns].tolist()
+        twin = keyed.loc[('Chapman-Shaoxing', twin_id), target_columns].tolist()
+        target_differences.append('1' if current != twin else '0')
+    excluded['twin_target_labels_diff'] = target_differences
+
     columns = ['dataset', 'record_id', 'excluded_by', 'exclusion_reasons', 'raw_diagnosis',
-               'twin_record_key', 'twin_raw_diagnosis', 'twin_labels_conflict']
+               'twin_record_key', 'twin_raw_diagnosis', 'twin_raw_diagnosis_diff',
+               'twin_target_labels_diff']
     return excluded[columns].reset_index(drop=True)
 
 
