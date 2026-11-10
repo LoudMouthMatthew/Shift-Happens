@@ -1,2 +1,9 @@
-# Residual CNN experiment configuration placeholder.
+# Model-only config; E owns the shared experiment/trainer schema.
 architecture: residual_cnn
+model:
+  num_classes: null  # Required: populate from B's frozen label mapping.
+  stem_channels: 32
+  channels: [64, 128, 256, 256]  # One residual block per entry.
+  stem_kernel_size: 15
+  kernel_size: 9
+  dropout: 0.2
