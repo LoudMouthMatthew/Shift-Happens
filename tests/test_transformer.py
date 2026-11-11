@@ -266,3 +266,13 @@ def test_transformer_through_shared_trainer(strategy):
         assert prediction['y_prob'].shape == (4, 4)
         assert torch.isfinite(prediction['y_prob']).all()
         assert prediction['record_key'][0] == 'Georgia/E00000'
+
+
+def test_real_smoke_model_factory_uses_committed_architecture_configs():
+    from scripts.real_smoke import _build_smoke_model
+    from src.models.residual_cnn import ResidualCNN
+    cnn = _build_smoke_model("residual_cnn", 4)
+    transformer = _build_smoke_model("waveform_transformer", 4)
+    assert isinstance(cnn, ResidualCNN)
+    assert isinstance(transformer, WaveformTransformer)
+    assert cnn.num_classes == transformer.num_classes == 4
