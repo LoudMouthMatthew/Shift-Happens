@@ -7,6 +7,7 @@ from typing import Any, Literal
 import torch
 from torch import Tensor, nn
 from torch.optim import Optimizer
+from src.evaluation.contracts import validate_prediction_bundle
 from src.masking.lead_masks import DEFAULT_LEAD_CONFIGURATIONS, apply_lead_mask, sample_lead_configurations
 from src.training.checkpointing import load_checkpoint, save_checkpoint
 
@@ -162,8 +163,9 @@ class Trainer:
             if not torch.isfinite(p).all(): raise FloatingPointError("Non-finite probabilities")
             ys.append(y.cpu()); ps.append(p.cpu()); masks.append((torch.ones_like(y) if lm is None else lm).cpu())
         if not ys: raise ValueError("Prediction loader produced zero examples")
-        return {"y_true":torch.cat(ys),"y_prob":torch.cat(ps),"label_mask":torch.cat(masks),
+        bundle={"y_true":torch.cat(ys),"y_prob":torch.cat(ps),"label_mask":torch.cat(masks),
                 "record_key":keys,"record_id":ids,"dataset_id":datasets,"lead_count":lead_count}
+        return validate_prediction_bundle(bundle)
 
     @torch.no_grad()
     def validate(self,loader,*,lead_count:int=12)->dict[str,Any]:
