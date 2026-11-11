@@ -30,11 +30,12 @@ from src.training.seed import seed_everything
 from src.training.trainer import Trainer, resolve_device
 
 
+ROOT = Path(__file__).resolve().parents[1]
 SMOKE_STANDARD_CONFIGS = (12,)
 SMOKE_STRUCTURED_CONFIGS = (6, 4, 3, 2)
 ARCHITECTURE_CONFIGS = {
-    "residual_cnn": Path("configs/rescnn.yaml"),
-    "waveform_transformer": Path("configs/transformer.yaml"),
+    "residual_cnn": ROOT / "configs/rescnn.yaml",
+    "waveform_transformer": ROOT / "configs/transformer.yaml",
 }
 
 
