@@ -124,6 +124,6 @@ E's `Trainer` for both training strategies.
 - Training hyperparameters (learning rate, epochs, batch size, warm-up) are E's
   config. Transformers usually want a lower learning rate than CNNs (e.g. 1e-4 to
   3e-4 with AdamW) — worth checking in the pilot run.
-- Not verified yet: real data, GPU, accuracy. No tuning was done.
+- Real-data mini-batch acceptance was reported on the original D branch, but the integrated architecture-aware real-smoke matrix and CUDA execution are not yet verified on this audit branch. Accuracy has not been evaluated and no tuning was done.
 - No data loading, split changes, threshold selection or held-out data use is in
   this module.
