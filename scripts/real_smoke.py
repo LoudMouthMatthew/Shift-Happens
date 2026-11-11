@@ -22,14 +22,37 @@ from torch.utils.data import DataLoader
 from src.data.loader import ECGDataset, collate_ecg, read_manifest
 from src.data.splits import DATASETS, label_columns, load_label_map, load_split, mask_columns
 from src.models.residual_cnn import ResidualCNN
+from src.models.waveform_transformer import WaveformTransformer
 from src.training.checkpointing import load_checkpoint, save_checkpoint
 from src.training.losses import build_multilabel_loss
+from src.training.config import load_yaml
 from src.training.seed import seed_everything
 from src.training.trainer import Trainer, resolve_device
 
 
 SMOKE_STANDARD_CONFIGS = (12,)
 SMOKE_STRUCTURED_CONFIGS = (6, 4, 3, 2)
+ARCHITECTURE_CONFIGS = {
+    "residual_cnn": Path("configs/rescnn.yaml"),
+    "waveform_transformer": Path("configs/transformer.yaml"),
+}
+
+
+def _build_smoke_model(architecture: str, num_classes: int):
+    if architecture not in ARCHITECTURE_CONFIGS:
+        raise ValueError(f"Unknown architecture {architecture!r}")
+    config = load_yaml(ARCHITECTURE_CONFIGS[architecture])
+    if config.get("architecture") != architecture:
+        raise ValueError(f"Architecture config mismatch for {architecture!r}")
+    model_config = dict(config.get("model") or {})
+    configured_k = model_config.pop("num_classes", None)
+    if configured_k not in (None, num_classes):
+        raise ValueError("Architecture config num_classes disagrees with label map")
+    constructors = {
+        "residual_cnn": ResidualCNN,
+        "waveform_transformer": WaveformTransformer,
+    }
+    return constructors[architecture](num_classes=num_classes, **model_config)
 
 
 def _smoke_lead_configurations(strategy: str) -> tuple[int, ...]:
@@ -123,7 +146,7 @@ def _dry_run(held_out: str, max_rows: int):
 
 
 def run_real_smoke(data_root: str | Path, held_out: str, *, device="cpu",
-                   strategy="standard", max_rows: int = 4):
+                   strategy="standard", architecture="residual_cnn", max_rows: int = 4):
     seed_everything(42, deterministic=True)
     dev = resolve_device(device)
     label_map = load_label_map()
@@ -148,7 +171,7 @@ def run_real_smoke(data_root: str | Path, held_out: str, *, device="cpu",
     val_loader = loader(val_rows)
 
     # Critical GPU invariant: place the model before constructing the optimizer.
-    model = ResidualCNN(label_map["K"]).to(dev)
+    model = _build_smoke_model(architecture, label_map["K"]).to(dev)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
     smoke_lead_configs = _smoke_lead_configurations(strategy)
     trainer = Trainer(
@@ -175,12 +198,13 @@ def run_real_smoke(data_root: str | Path, held_out: str, *, device="cpu",
             metadata={
                 "purpose": "engineering real-data smoke only",
                 "held_out_dataset": held_out,
+                "architecture": architecture,
                 "strategy": strategy,
                 "test_rows_loaded": 0,
             },
             trainer_state=trainer.state_dict(),
         )
-        restored = ResidualCNN(label_map["K"]).to(dev)
+        restored = _build_smoke_model(architecture, label_map["K"]).to(dev)
         restored_optimizer = torch.optim.Adam(restored.parameters(), lr=1e-4)
         payload = load_checkpoint(
             checkpoint,
@@ -199,6 +223,7 @@ def run_real_smoke(data_root: str | Path, held_out: str, *, device="cpu",
     return {
         "mode": "real",
         "device": str(dev),
+        "architecture": architecture,
         "strategy": strategy,
         "held_out_dataset": held_out,
         "train_record_keys": [row["record_key"] for row in train_rows],
@@ -222,6 +247,8 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--strategy", choices=["standard", "structured_lead_dropout"],
                         default="standard")
+    parser.add_argument("--architecture", choices=tuple(ARCHITECTURE_CONFIGS),
+                        default="residual_cnn")
     parser.add_argument("--max-rows", type=int, default=4)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -231,7 +258,8 @@ def main():
         parser.error("--data-root is required unless --dry-run is used")
     result = (_dry_run(args.held_out, args.max_rows) if args.dry_run
               else run_real_smoke(args.data_root, args.held_out, device=args.device,
-                                  strategy=args.strategy, max_rows=args.max_rows))
+                                  strategy=args.strategy, architecture=args.architecture,
+                                  max_rows=args.max_rows))
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
