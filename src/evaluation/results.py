@@ -47,9 +47,10 @@ def experiment_metadata(*, architecture, training_strategy, held_out_dataset,
 
 
 def _check_experiment(meta):
-    if meta.get('architecture') not in ('rescnn', 'waveform_transformer'):
-        raise ValueError('architecture must be rescnn or waveform_transformer')
-    if meta.get('training_strategy') not in ('standard', 'structured_lead_dropout'):
+    if meta.get('architecture') not in ('rescnn', 'waveform_transformer', 'xgboost'):
+        raise ValueError('architecture must be rescnn, waveform_transformer or xgboost')
+    allowed = ('baseline',) if meta.get('architecture') == 'xgboost' else ('standard', 'structured_lead_dropout')
+    if meta.get('training_strategy') not in allowed:
         raise ValueError('Invalid training_strategy')
     rotation_filename(meta.get('held_out_dataset'))
     if type(meta.get('seed')) is not int or type(meta.get('smoke')) is not bool:
