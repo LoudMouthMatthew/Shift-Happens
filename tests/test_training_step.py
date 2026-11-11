@@ -85,3 +85,11 @@ def test_mask_aware_metric_internal_typeerror_is_not_misclassified():
     t.metric_fn=broken_metric
     with pytest.raises(TypeError,match="metric-internal"):
         t.validate([batch],lead_count=12)
+
+
+def test_real_smoke_structured_gate_excludes_full_lead_configuration():
+    from scripts.real_smoke import _smoke_lead_configurations
+    assert _smoke_lead_configurations("standard") == (12,)
+    structured = _smoke_lead_configurations("structured_lead_dropout")
+    assert structured == (6, 4, 3, 2)
+    assert 12 not in structured
