@@ -50,7 +50,11 @@ patient metadata, not a new full-cohort audit. Recovered patient IDs are passed
 through as metadata; this module neither recovers nor infers patient identity.
 
 The fixed output is median-centered physical mV, float32 `[12,5000]`, at 500 Hz
-and 10 seconds. Canonical order is I, II, III, aVR, aVL, aVF, V1–V6. Short signals
+and 10 seconds. `ECGDataset` verifies the audited physical waveform SHA-256 by
+default. For repeated production-training epochs, callers may set
+`verify_waveform_hash=False` only after a separate dataset-snapshot/preflight
+verification; this avoids recomputing the full waveform hash on every sample load.
+The run configuration must record when hash verification is disabled. Canonical order is I, II, III, aVR, aVL, aVF, V1–V6. Short signals
 are right-zero-padded with a bool valid-time mask; no filtering, resampling,
 variance scaling, imputation or lead masking is performed. The existing audit
 accepts 5–10-second records, rejects non-finite values, wholly flat leads
@@ -85,8 +89,8 @@ means unknown, not a distinct patient. Metadata is for traceability, not an
 instruction to use demographics or identifiers as model features.
 
 Person E and the model owners must account for `time_mask` during temporal
-pooling/attention. The current batch key names are a proposed adapter contract
-pending the integrator's review; change them together rather than independently.
+pooling/attention. On the audit-round-2 repair branch, these batch key names are
+the integrated A/B/E adapter contract; change them together rather than independently.
 
 ## Consuming Person B's labels and saved partitions
 
@@ -125,24 +129,18 @@ The group repository's original `src/data/labels.py`, `manifests/labels/`,
 changed. No old smoke scores or training checkpoints were copied into this role.
 No raw ECG files, local environment or full inspection notebook was transferred.
 
-Person A implementation and local verification are complete; the shared label/
-split handoff and training-loop integration remain pending. Coordinate in this
-order:
+Person A's loader, Person B's frozen label/split contract, Person C's
+ResidualCNN, and Person E's shared trainer are integrated on `fix/audit-round2`.
+Automated synthetic and saved-manifest checks are covered by CI. The remaining
+acceptance gates are deliberately environment-dependent:
 
-1. **A + B: confirm the data/label contract.** B confirms K, target definitions
-   and column order, unknown-label/mask handling, and saved training/validation/
-   held-out manifests. Join these to the ingestion index by `(dataset, record_id)`
-   and confirm that the team's raw-data copy matches the indexed records.
-2. **A + B: verify one real labeled batch.** Using B's selected rows and agreed
-   columns, check `[B,12,5000]` waveforms, `[B,K]` labels/masks, valid-time masks,
-   and matching record IDs/metadata. This can happen before E's trainer is ready.
-3. **B coordinates the combined handoff to E.** Pass the agreed data/label/split
-   interface to E, including the batch keys and mask semantics documented above.
-   A shares this README/example with E and remains available for loader fixes.
-4. **B/E + A as needed: complete integration when E's loop is ready.** Run a real
-   labeled batch through E's trainer and confirm the model's K outputs follow
-   B's label order and that time/label masks are handled correctly. This acceptance
-   check is pending; it does not block A/B's earlier handoff work.
+1. **Real ECG smoke:** run `scripts.real_smoke` against the validated Challenge
+   2021 v1.0.3 `training` directory and confirm waveform hashes, labels/masks,
+   record identities, checkpoint reload, and all reduced-lead validation passes.
+2. **CUDA smoke:** repeat the standard and structured-lead-dropout smoke paths on
+   a CUDA runtime to verify the device/optimizer invariant outside CPU CI.
+3. Keep the held-out dataset out of training, validation, early stopping,
+   threshold selection, and hyperparameter selection throughout these checks.
 
-Follow the group's branch/PR policy when publishing. This local transfer does not
-create a branch, stage files, commit or push.
+See draft PR #2 for the current audit status. Do not merge the repair branch until
+those manual gates and the final recursive audit are complete.

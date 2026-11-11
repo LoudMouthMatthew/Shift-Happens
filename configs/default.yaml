@@ -1,3 +1,21 @@
-# Shared default experiment configuration.
 project: shift-happens
+stage: development
 seed: 42
+device: auto
+training:
+  epochs: null
+  batch_size: null
+  learning_rate: null
+  weight_decay: null
+  gradient_clip_norm: null
+  monitor: macro_auroc
+  monitor_mode: max
+  early_stopping_patience: null
+  validation_lead_count: null
+structured_lead_dropout:
+  configurations: [12, 6, 4, 3, 2]
+  probabilities: null
+labels:
+  names: null
+split_manifest: null
+holdout_dataset: null

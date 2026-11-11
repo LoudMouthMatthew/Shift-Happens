@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [STAG, main]
+  push:
+    branches: [STAG]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-a-b-c:
+    name: Core A/B/C verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            configs/requirements-data.txt
+            configs/requirements-labels.txt
+            requirements-person-c.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r configs/requirements-data.txt
+          python -m pip install pandas==3.1.1 scikit-learn==1.9.1
+          python -m pip install "PyYAML>=6,<7"
+
+      - name: Compile source and scripts
+        run: python -m compileall -q src scripts
+
+      - name: Run implemented A/B/C/E tests
+        run: >
+          python -m pytest -q
+          tests/test_loader.py
+          tests/test_data_preparation.py
+          tests/test_labels.py
+          tests/test_splits.py
+          tests/test_validation_fold_stability.py
+          tests/test_duplicate_semantics_audit.py
+          tests/test_residual_cnn.py
+          tests/test_rescnn_loader_integration.py
+          tests/test_lead_masks.py
+          tests/test_losses.py
+          tests/test_seed.py
+          tests/test_checkpointing.py
+          tests/test_config.py
+          tests/test_training_step.py
+          tests/test_training_rescnn_integration.py
+          tests/test_experiment_matrix.py
+
+      - name: Verify committed label/split artifacts
+        run: python -m scripts.qa_splits --skip-rebuild
+
+      - name: Audit duplicate semantics without rebuilding artifacts
+        run: python -m scripts.audit_duplicate_semantics
+
+      - name: Dry-run held-out-safe real-data gate for all rotations
+        run: |
+          python -m scripts.real_smoke --held-out PTB-XL --dry-run
+          python -m scripts.real_smoke --held-out Georgia --dry-run
+          python -m scripts.real_smoke --held-out Chapman-Shaoxing --dry-run
+          python -m scripts.real_smoke --held-out Ningbo --dry-run
+
+      - name: Residual CNN synthetic acceptance
+        run: python -m scripts.check_rescnn --num-classes 4
+
+      - name: Integrated Person E verification
+        run: python scripts/verify_person_e.py

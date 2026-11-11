@@ -1,9 +1,95 @@
-"""training-step tests module for the Shift-Happens project."""
+import pytest,torch
+from torch import nn
+from torch.utils.data import DataLoader,Dataset
+from src.training.losses import build_multilabel_loss
+from src.training.trainer import Trainer
 
-def hello() -> str:
-    """Return a simple placeholder message."""
-    return "Hello from training-step tests!"
+class D(Dataset):
+    def __init__(self):
+        g=torch.Generator().manual_seed(1); self.x=torch.randn(12,12,64,generator=g); self.y=torch.randint(0,2,(12,3),generator=g).float()
+    def __len__(self): return len(self.x)
+    def __getitem__(self,i):
+        valid=40+i%20; tm=torch.arange(64)<valid; x=self.x[i].clone(); x[:,~tm]=0
+        return {"waveform":x,"labels":self.y[i],"time_mask":tm,"label_mask":torch.ones(3),
+                "record_key":f"PTB-XL/r{i}","metadata":{"record_id":f"r{i}","dataset_id":"PTB-XL"}}
+class M(nn.Module):
+    def __init__(self): super().__init__(); self.pool=nn.AdaptiveAvgPool1d(1); self.fc=nn.Linear(12,3)
+    def forward(self,x,time_mask=None):
+        if time_mask is not None: x=x.masked_fill(~time_mask[:,None,:],0)
+        return self.fc(self.pool(x).squeeze(-1))
+def make(strategy="standard"):
+    m=M(); opt=torch.optim.SGD(m.parameters(),lr=.1)
+    return Trainer(model=m,optimizer=opt,criterion=build_multilabel_loss(),device="cpu",training_strategy=strategy,lead_sampling_seed=7)
+@pytest.mark.parametrize("strategy",["standard","structured_lead_dropout"])
+def test_train_validate_predict(strategy):
+    loader=DataLoader(D(),batch_size=4,shuffle=False); t=make(strategy)
+    assert t.train_epoch(loader)["loss"]>0
+    pred=t.predict(loader,lead_count=2)
+    assert pred["y_prob"].shape==(12,3) and pred["record_key"]==[f"PTB-XL/r{i}" for i in range(12)]
+def test_stale_optimizer_rejected():
+    m,other=M(),M()
+    with pytest.raises(ValueError,match="Optimizer parameters do not match"):
+        Trainer(model=m,optimizer=torch.optim.SGD(other.parameters(),lr=.1),criterion=build_multilabel_loss(),device="cpu")
+def test_model_without_time_mask_rejects_padded():
+    class N(nn.Module):
+        def __init__(self): super().__init__(); self.p=nn.Parameter(torch.zeros(1))
+        def forward(self,x): return torch.zeros(x.shape[0],3)+self.p
+    m=N(); t=Trainer(model=m,optimizer=torch.optim.SGD(m.parameters(),lr=.1),criterion=build_multilabel_loss(),device="cpu")
+    with pytest.raises(TypeError,match="Padded batch"):
+        t.train_epoch(DataLoader(D(),batch_size=4))
 
 
-if __name__ == "__main__":
-    print(hello())
+def test_predict_preserves_label_mask_and_validate_requires_mask_aware_metric():
+    batch={
+        "waveform":torch.zeros(2,12,64),
+        "labels":torch.tensor([[1.,float("nan"),0.],[0.,1.,1.]]),
+        "time_mask":torch.ones(2,64,dtype=torch.bool),
+        "label_mask":torch.tensor([[1.,0.,1.],[1.,1.,1.]]),
+        "record_key":["PTB-XL/a","PTB-XL/b"],
+        "metadata":[
+            {"record_id":"a","dataset_id":"PTB-XL"},
+            {"record_id":"b","dataset_id":"PTB-XL"},
+        ],
+    }
+    m=M(); opt=torch.optim.SGD(m.parameters(),lr=.1)
+    t=Trainer(model=m,optimizer=opt,criterion=build_multilabel_loss(),device="cpu")
+    pred=t.predict([batch],lead_count=12)
+    torch.testing.assert_close(pred["label_mask"],batch["label_mask"])
+
+    t.metric_fn=lambda y_true,y_prob: {"dummy":0.0}
+    with pytest.raises(TypeError,match="Nontrivial label_mask requires"):
+        t.validate([batch],lead_count=12)
+
+    seen={}
+    def metric(y_true,y_prob,label_mask):
+        seen["mask"]=label_mask.clone()
+        return {"dummy":1.0}
+    t.metric_fn=metric
+    result=t.validate([batch],lead_count=12)
+    torch.testing.assert_close(seen["mask"],batch["label_mask"])
+    torch.testing.assert_close(result["label_mask"],batch["label_mask"])
+    assert result["dummy"]==1.0
+
+
+def test_mask_aware_metric_internal_typeerror_is_not_misclassified():
+    batch={
+        "waveform":torch.zeros(1,12,64),
+        "labels":torch.tensor([[1.,0.,1.]]),
+        "time_mask":torch.ones(1,64,dtype=torch.bool),
+        "label_mask":torch.tensor([[1.,0.,1.]]),
+    }
+    m=M(); opt=torch.optim.SGD(m.parameters(),lr=.1)
+    t=Trainer(model=m,optimizer=opt,criterion=build_multilabel_loss(),device="cpu")
+    def broken_metric(y_true,y_prob,label_mask):
+        raise TypeError("metric-internal")
+    t.metric_fn=broken_metric
+    with pytest.raises(TypeError,match="metric-internal"):
+        t.validate([batch],lead_count=12)
+
+
+def test_real_smoke_structured_gate_excludes_full_lead_configuration():
+    from scripts.real_smoke import _smoke_lead_configurations
+    assert _smoke_lead_configurations("standard") == (12,)
+    structured = _smoke_lead_configurations("structured_lead_dropout")
+    assert structured == (6, 4, 3, 2)
+    assert 12 not in structured
