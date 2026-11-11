@@ -1,6 +1,9 @@
 # Shift-Happens
 FA26 CSCI 566 Course Project
 
+Current integration/experiment readiness is tracked in
+[`doc/final_integration_checklist.md`](doc/final_integration_checklist.md).
+
 ## Person A: Data Ingestion and Preprocessing
 
 Implemented shared WFDB loading with physical mV scaling, canonical 12-lead
