@@ -93,7 +93,7 @@ def validate_prediction_bundle(
     return dict(bundle)
 
 
-def validate_threshold_fit_split(*, split: str, development_only: bool = True) -> None:
+def validate_threshold_fit_split(*, split: str) -> None:
     """Guard threshold fitting against held-out/test leakage.
 
     Project methodology requires F1 thresholds to be fit using development
@@ -103,5 +103,5 @@ def validate_threshold_fit_split(*, split: str, development_only: bool = True) -
     if not isinstance(split, str):
         raise TypeError("split must be a string")
     normalized = split.strip().lower()
-    if development_only and normalized != "val":
+    if normalized != "val":
         raise ValueError("threshold fitting is restricted to development validation split 'val'")
