@@ -6,7 +6,9 @@ Implemented: single residual CNN, model config, optional padding-aware pooling,
 A batch adapter, a B train-smoke-manifest loader entry point, tests and a one-batch
 acceptance command. **Real ECG mini-batch acceptance passed on 2026-11-09** for
 two PTB-XL training records (B=1 and B=2). See [acceptance evidence](person_c_real_acceptance.md).
-Full trainer/lead-mask integration remains pending; this is not accuracy evidence.
+Shared trainer and official lead-mask integration are now complete. CPU and CUDA
+engineering smoke gates have passed through the integrated training path; these
+checks are still engineering validation, not accuracy evidence.
 
 Reviewed upstream contracts: A `0757ec1`, B `5255a9c` (B includes A's implementation
 from `1224d73`). A supplies 500 Hz, 10-second `[B,12,5000]` inputs with right padding.
@@ -180,6 +182,6 @@ Completion:
 - [x] Optional `time_mask` and shared A batch keys.
 - [x] B train-smoke loader entry point and generated WFDB integration checks.
 - [x] Real development batch forward/backward with provenance recorded (2026-11-09).
-- [ ] E/Calvin trainer and official lead-mask integration.
+- [x] E/Calvin trainer and official lead-mask integration.
 
 Handoff API: `model(batch['waveform'], time_mask=batch['time_mask'])`.
