@@ -1,6 +1,9 @@
 # Shift-Happens
 FA26 CSCI 566 Course Project
 
+Current integration/experiment readiness is tracked in
+[`doc/final_integration_checklist.md`](doc/final_integration_checklist.md).
+
 ## Person A: Data Ingestion and Preprocessing
 
 Implemented shared WFDB loading with physical mV scaling, canonical 12-lead
@@ -21,9 +24,13 @@ match the original preprocessing outputs.
 checksum mismatch on all 12 leads. The index retains all 77,333 rows, with 75,724
 signal-eligible records. Person B should carry this exclusion into saved splits.
 
-**Current integration status:** Person B's frozen label order/splits and Person E's
-shared training loop are integrated on the audit repair branch. Remaining pre-merge
-gates are the real-data smoke test and CUDA smoke test described in PR #2.
+**Current integration status (2026-11-11):** Person A/B/C/E audit repairs and
+Person D's waveform Transformer are integrated into `STAG`. The shared trainer,
+masked loss, reduced-lead masking, checkpointing, architecture-aware real-data
+smoke gate, and evaluation prediction contract are integrated. Residual CNN and
+waveform Transformer engineering smoke tests have passed on CPU and CUDA. Person F's
+metrics/XGBoost handoff remains in progress, so production training and final
+experiment execution intentionally remain gated.
 
 See the [Person A loader guide](src/data/README.md) for dependencies, data paths,
 batch interfaces, test commands, a runnable preview example, and handoff details.
@@ -123,8 +130,9 @@ Rules for every consumer:
 - B reads these columns: `dataset`, `record_id`, `relative_header`, `raw_diagnosis`,
   `patient_id`, `patient_identity_status`, `signal_eligible`, `exclusion_reasons`,
   `physical_sha256`. Please don't rename them.
-- When the branches merge, expect a small `.gitignore` conflict. Keep both blocks: A's runtime
-  artifacts and B's `downloads/*`.
+- The integration branch now preserves both A's runtime-artifact rules and B's
+  `downloads/*` rule. The repository-root `/data/` directory is ignored to
+  prevent accidental tracking of local raw ECG data.
 
 **Person C (residual CNN) and Person D (waveform Transformer).**
 - Output `[B,K]` logits with `K = load_label_map()["K"]` (currently 4) and no sigmoid. Output

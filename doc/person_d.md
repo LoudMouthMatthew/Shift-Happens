@@ -124,10 +124,10 @@ E's `Trainer` for both training strategies.
 
 ## 5. Known limits / for the integrator
 
-- `scripts/real_smoke.py` and `scripts/train.py` still build `ResidualCNN` only.
-  To run the real smoke with the Transformer, they need an architecture switch,
-  e.g. `architecture: waveform_transformer` -> `WaveformTransformer(**config["model"], num_classes=K)`.
-  Left for E/the integrator, since those files are theirs.
+- `scripts/real_smoke.py` is now architecture-aware and supports both
+  `residual_cnn` and `waveform_transformer` from their committed model configs.
+  `scripts/train.py` remains intentionally gated until Person F integration and
+  pilot hyperparameters are frozen.
 - Training hyperparameters (learning rate, epochs, batch size, warm-up) are E's
   config. Transformers usually want a lower learning rate than CNNs (e.g. 1e-4 to
   3e-4 with AdamW) — worth checking in the pilot run.
