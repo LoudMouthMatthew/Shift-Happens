@@ -28,6 +28,24 @@ from src.training.seed import seed_everything
 from src.training.trainer import Trainer, resolve_device
 
 
+SMOKE_STANDARD_CONFIGS = (12,)
+SMOKE_STRUCTURED_CONFIGS = (6, 4, 3, 2)
+
+
+def _smoke_lead_configurations(strategy: str) -> tuple[int, ...]:
+    """Lead pool used by the engineering smoke gate.
+
+    Structured mode intentionally excludes 12 leads so the smoke test is
+    guaranteed to exercise reduced-lead masking even with a tiny batch.
+    Production Trainer defaults are unchanged.
+    """
+    if strategy == "standard":
+        return SMOKE_STANDARD_CONFIGS
+    if strategy == "structured_lead_dropout":
+        return SMOKE_STRUCTURED_CONFIGS
+    raise ValueError(f"Unknown training strategy {strategy!r}")
+
+
 def _select_rows(held_out: str, split: str, *, max_rows: int = 4,
                  ingestion_manifest: str | Path = "manifests/data/dataset_manifest.csv.gz"):
     """Choose a tiny deterministic subset from an already-saved development split.
@@ -132,12 +150,14 @@ def run_real_smoke(data_root: str | Path, held_out: str, *, device="cpu",
     # Critical GPU invariant: place the model before constructing the optimizer.
     model = ResidualCNN(label_map["K"]).to(dev)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
+    smoke_lead_configs = _smoke_lead_configurations(strategy)
     trainer = Trainer(
         model=model,
         optimizer=optimizer,
         criterion=build_multilabel_loss(),
         device=dev,
         training_strategy=strategy,
+        lead_configurations=smoke_lead_configs,
         lead_sampling_seed=42,
     )
 
@@ -185,6 +205,7 @@ def run_real_smoke(data_root: str | Path, held_out: str, *, device="cpu",
         "validation_record_keys": expected_keys,
         "test_rows_loaded": 0,
         "label_columns": columns,
+        "smoke_training_lead_pool": list(smoke_lead_configs),
         "train_loss": train_result["loss"],
         "validation_loss_by_lead": {
             str(lead): result["loss"] for lead, result in validations.items()
