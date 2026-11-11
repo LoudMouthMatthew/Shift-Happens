@@ -60,6 +60,7 @@ jobs:
           tests/test_checkpointing.py
           tests/test_config.py
           tests/test_training_step.py
+          tests/test_evaluation_contracts.py
           tests/test_training_rescnn_integration.py
           tests/test_transformer.py
           tests/test_experiment_matrix.py
