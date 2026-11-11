@@ -171,3 +171,26 @@ Rules for every consumer:
 - For the report, `manifests/qa/qa_summary.md` has the "Dataset status" and "Experimental
   split" evidence: counts after sanitization, frozen label counts, the four-rotation diagram,
   and proof that held-out data are excluded.
+
+## Person D: Waveform Transformer
+
+Convolution-free waveform Transformer informed by Natarajan et al. (2021), with the same
+interface as Person C's CNN: `WaveformTransformer(num_classes=K)` and
+`model(batch["waveform"], time_mask=batch["time_mask"])` -> `[B,K]` logits (no sigmoid).
+Each 100 ms window of all 12 leads becomes one token (100 tokens for 10 s), projected with
+one linear layer, plus a learned position embedding, then 4 pre-LayerNorm encoder layers
+and a mean over valid tokens. Padded tokens are hidden from attention and pooling.
+620,420 trainable parameters at K = 4.
+
+**Verification:** 48 tests pass, including one epoch and five-lead-count predictions through
+E's `Trainer` for both training strategies. Real ECG mini-batch acceptance passed on
+2026-11-10 on the same smoke train batch as the CNN (held-out Ningbo).
+
+```sh
+python -m pytest tests/test_transformer.py -q
+python -m scripts.check_transformer --num-classes 4
+python -m scripts.check_transformer --data-root "$ECG_DATA_ROOT" --held-out Ningbo --batch-size 2
+```
+
+See the [Person D handoff](doc/person_d.md) for token construction, mask semantics and
+known limits.

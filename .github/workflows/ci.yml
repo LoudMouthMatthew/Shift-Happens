@@ -62,6 +62,7 @@ jobs:
           tests/test_training_step.py
           tests/test_training_rescnn_integration.py
           tests/test_experiment_matrix.py
+          tests/test_transformer.py
 
       - name: Verify committed label/split artifacts
         run: python -m scripts.qa_splits --skip-rebuild
@@ -78,6 +79,9 @@ jobs:
 
       - name: Residual CNN synthetic acceptance
         run: python -m scripts.check_rescnn --num-classes 4
+
+      - name: Waveform Transformer synthetic acceptance
+        run: python -m scripts.check_transformer --num-classes 4
 
       - name: Integrated Person E verification
         run: python scripts/verify_person_e.py
