@@ -111,3 +111,13 @@ Remaining Person F tasks: verified prediction joins and persistence, long-form
 results schema, reduced-lead delta-AUROC, plots, XGBoost feature extraction and
 baseline, actual Trainer/real-data integration, and final handoff. E's existing
 production gate remains in place.
+
+## Stage 2 update
+
+Saved prediction verification, results tables, reduced-lead differences and
+figure regeneration are now implemented; see `doc/person_f_evaluation.md`.
+The Stage 1 metric implementation and tests are unchanged. The user reported
+all 15 Stage 1 tests passing on their Mac, including the actual Trainer callback
+test (synthetic inputs, not real ECG evaluation). The new prediction adapter
+still needs its own Trainer integration test on the Mac. XGBoost and real-data
+smoke/pilot evaluation remain outstanding.
