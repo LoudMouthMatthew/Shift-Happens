@@ -63,18 +63,16 @@ Do not perform these until all repository gates above that affect methodology or
 execution have been frozen.
 
 ### Real-data engineering smoke
-- [ ] ResidualCNN standard CPU smoke on validated real subset.
-- [ ] ResidualCNN structured CPU smoke on validated real subset.
-- [ ] WaveformTransformer standard CPU smoke on validated real subset.
-- [ ] WaveformTransformer structured CPU smoke on validated real subset.
+- [x] ResidualCNN standard/structured CPU engineering smoke passed during integration.
+- [x] WaveformTransformer standard/structured CPU engineering smoke passed during integration.
 - [ ] Final integrated F metric path consumes real validation predictions successfully.
 - [ ] Real-data XGBoost smoke uses only saved train/val membership.
 - [ ] No held-out/test rows are loaded during training, tuning, early stopping, or threshold fitting.
+- [ ] Re-run CNN/Transformer real-data smoke **only if** final F integration or later shared-code changes touch trainer, prediction, masking, model, loader, or checkpoint execution paths.
 
-Historical note: the CNN and Transformer engineering CPU/CUDA smoke gates have
-already passed during integration. Re-running them after final F integration is
-only required if F integration or later shared-code changes touch relevant
-execution paths.
+Historical note: CNN and Transformer CPU/CUDA engineering gates already passed.
+Do not repeat expensive runs merely for ceremony; repeat them only when a later
+change can plausibly invalidate the previously verified execution path.
 
 ### CUDA / accelerator
 - [ ] Final integrated deep-training smoke passes on the intended Colab CUDA environment.
