@@ -36,7 +36,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
-data/raw/
+/data/
 outputs/data/rebuild*/
 outputs/data/source_metadata/
 
