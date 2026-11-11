@@ -13,7 +13,14 @@ integration test, and a one-batch acceptance command.
   held-out Ningbo, B=2, train smoke records `PTB-XL/HR00091` and `PTB-XL/HR00224`,
   output `[2,4]`, loss 0.687, forward/backward/update passed. Person C's CNN passed on the
   same batch (loss 0.702). Also passed with held-out PTB-XL, B=64 (Georgia train records).
-- [ ] CUDA run.
+- [x] CUDA engineering smoke passed on 2026-11-11 using an NVIDIA A100-SXM4-80GB
+  in Colab for both `standard` and `structured_lead_dropout` strategies on the
+  validated Ningbo-held-out real-ECG subset. Both runs reported
+  `checkpoint_reload = passed`, `prediction_identity_check = passed`, and
+  `test_rows_loaded = 0`. Structured mode used reduced-lead pool `[6,4,3,2]`.
+  PyTorch warned that memory-efficient attention backward is nondeterministic on
+  this CUDA path; this gate establishes correct CUDA execution/device behavior,
+  not bit-for-bit CPU/GPU reproducibility.
 
 Branch: `feature/waveform-transformer`, based on `fix/audit-round2`. No A/B/C/E
 source files were changed.
@@ -124,6 +131,6 @@ E's `Trainer` for both training strategies.
 - Training hyperparameters (learning rate, epochs, batch size, warm-up) are E's
   config. Transformers usually want a lower learning rate than CNNs (e.g. 1e-4 to
   3e-4 with AdamW) — worth checking in the pilot run.
-- Real-data mini-batch acceptance was reported on the original D branch, but the integrated architecture-aware real-smoke matrix and CUDA execution are not yet verified on this audit branch. Accuracy has not been evaluated and no tuning was done.
+- Integrated architecture-aware real-data smoke passed on CPU for both standard and structured lead-dropout using the validated Ningbo-held-out subset, and CUDA engineering smoke passed for both strategies on an NVIDIA A100. Accuracy has not been evaluated and no tuning was done.
 - No data loading, split changes, threshold selection or held-out data use is in
   this module.
