@@ -202,6 +202,66 @@ class Trainer:
     def validate_lead_conditions(self,loader,*,lead_counts:Sequence[int]=DEFAULT_LEAD_CONFIGURATIONS):
         return {int(c):self.validate(loader,lead_count=int(c)) for c in lead_counts}
 
+    def fit_lead_conditions(self,train_loader,validation_loader,*,epochs:int,
+                            validation_lead_counts:Sequence[int]=DEFAULT_LEAD_CONFIGURATIONS,
+                            monitor:str="macro_auroc",aggregate_monitor_name:str|None=None,
+                            monitor_mode:Literal["min","max"]="max",patience:int|None=None,
+                            checkpoint_path:str|Path|None=None,
+                            checkpoint_config=None,checkpoint_metadata=None,
+                            restore_best_at_end:bool=True)->list[dict[str,Any]]:
+        """Train with one checkpoint objective averaged across lead conditions.
+
+        Each per-lead monitored value must be finite. This supports the frozen
+        project rule selecting both deep strategies by mean validation macro
+        AUROC across 12/6/4/3/2 leads.
+        """
+        if epochs<=0: raise ValueError("epochs must be positive")
+        if monitor_mode not in ("min","max"): raise ValueError("monitor_mode must be min/max")
+        if patience is not None and patience<0: raise ValueError("patience must be >=0 or None")
+        leads=tuple(int(x) for x in validation_lead_counts)
+        if not leads or len(set(leads))!=len(leads):
+            raise ValueError("validation_lead_counts must be nonempty and unique")
+        if any(lead not in DEFAULT_LEAD_CONFIGURATIONS for lead in leads):
+            raise ValueError("validation_lead_counts contains unsupported lead count")
+        aggregate_name=aggregate_monitor_name or f"mean_{monitor}"
+        if not isinstance(aggregate_name,str) or not aggregate_name:
+            raise ValueError("aggregate_monitor_name must be a nonempty string")
+        best=None; stale=0; history=[]
+        for epoch in range(1,epochs+1):
+            tr=self.train_epoch(train_loader)
+            by_lead=self.validate_lead_conditions(validation_loader,lead_counts=leads)
+            values=[]; summaries={}
+            for lead in leads:
+                val=by_lead[lead]
+                if monitor not in val: raise KeyError(f"Missing monitored metric {monitor} at {lead} leads")
+                current=float(val[monitor])
+                if not torch.isfinite(torch.tensor(current)):
+                    raise FloatingPointError(f"Non-finite monitored metric at {lead} leads")
+                values.append(current)
+                summaries[str(lead)]={"loss":float(val["loss"]),monitor:current}
+            aggregate=float(sum(values)/len(values))
+            improved=best is None or (monitor_mode=="min" and aggregate<best) or (monitor_mode=="max" and aggregate>best)
+            history.append({"epoch":epoch,"train_loss":tr["loss"],
+                            "validation_lead_counts":list(leads),"validation":summaries,
+                            "monitor":aggregate_name,"monitor_value":aggregate,
+                            "improved":improved})
+            if improved:
+                best=aggregate; stale=0
+                if checkpoint_path is not None:
+                    metadata=dict(checkpoint_metadata or {})
+                    metadata.update({"selection_monitor":aggregate_name,
+                                     "selection_lead_counts":list(leads)})
+                    save_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
+                                    epoch=epoch,best_metric=best,config=checkpoint_config,
+                                    metadata=metadata,trainer_state=self.state_dict())
+            else: stale+=1
+            if patience is not None and not improved and stale>patience: break
+        if restore_best_at_end and checkpoint_path is not None and best is not None:
+            payload=load_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
+                                    map_location=self.device)
+            self.load_state_dict(payload.get("trainer_state",{}))
+        return history
+
     def fit(self,train_loader,validation_loader,*,epochs:int,validation_lead_count:int=12,
             monitor:str="loss",monitor_mode:Literal["min","max"]="min",patience:int|None=None,
             checkpoint_path:str|Path|None=None,checkpoint_config=None,checkpoint_metadata=None,

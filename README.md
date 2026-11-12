@@ -30,8 +30,10 @@ checkpointing, prediction/evaluation contracts, metrics, and XGBoost baseline ar
 integrated. On the exact integrated STAG head, the full local test suite passed,
 all 16 real-data CPU deep-model engineering smokes passed, and the integrated
 Ningbo XGBoost smoke completed with verified prediction identity/provenance.
-Production training and final experiment execution intentionally remain gated
-until the remaining methodology and pilot hyperparameters are frozen.
+Final methodology is frozen and the guarded deep pilot/production runner is
+implemented. Production execution remains mechanically gated until development-only
+pilots freeze the per-architecture/per-rotation learning rates; the committed
+production-hyperparameter file remains explicitly `unfrozen` until that step is complete.
 
 See the [Person A loader guide](src/data/README.md) for dependencies, data paths,
 batch interfaces, test commands, a runnable preview example, and handoff details.

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "status": "unfrozen",
+  "learning_rates": {},
+  "note": "Populate only after development-only pilot selection is complete for all architecture/rotation pairs."
+}
