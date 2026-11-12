@@ -2,11 +2,11 @@
 
 ## Status and scope
 
-This patch implements the bounded classical baseline and connects it to the
-existing F prediction/evaluation pipeline. It does not establish real ECG
-performance or complete the raw-data smoke gate. XGBoost and the waveform loader
-are unavailable in the authoring runtime; actual dependency integration remains
-to be checked on the Mac and then on real raw ECG data.
+This implementation provides the bounded classical baseline and connects it to
+the F prediction/evaluation pipeline. The final F source reports dependency-enabled
+Mac verification and a real Ningbo-held-out 1,000-record smoke run. Those smoke
+scores are preliminary engineering/scientific sanity evidence, not final project
+results or a substitute for all four full rotations.
 
 Stage 1/2 verification reported by the user: all 15 metrics tests passed, and
 all 14 evaluation tests passed twice with the four thread limits below. Native
@@ -155,7 +155,7 @@ are not supplied to fit or any model-selection procedure.
 Outputs: model/ native JSONs + bundle, resolved config.json, ten record-level
 prediction NPZs, evaluation/results.csv, evaluation/evaluation.json and the
 AUROC-vs-leads figure. Results use architecture=xgboost and strategy=baseline,
-with the required eight-column F schema. Keep JSON provenance with CSVs.
+with the integrated self-describing F result schema. Keep JSON provenance with CSVs.
 A completed run removes its INCOMPLETE marker; interrupted runs remain marked.
 
 All example outputs are under outputs/checkpoints, which the existing repository
@@ -256,3 +256,19 @@ Artifacts: outputs/checkpoints/xgb_Ningbo_smoke/
 Keep generated features, models and record-level predictions out of Git.
 These are preliminary single-seed, single-rotation smoke results.
 Full baseline experiments and real CNN/Transformer evaluation remain pending.
+
+
+## Integration audit note
+
+The controlled integration adds explicit `record_id` and `dataset_id`
+provenance to prediction files and baseline feature caches so they match the
+shared evaluation contract and authoritative split manifests end to end. It also
+adds explicit evaluation-split / threshold / checkpoint / config provenance to
+each result row.
+
+Because this changes the cache/archive schema relative to F's source branch,
+feature caches and saved predictions generated before this integration should be
+regenerated rather than bypassing validation. The numerical Ningbo smoke results
+above remain historical evidence from Person F's frozen source SHA; the exact
+integrated head requires its own code/CI verification before merge and real-data
+re-execution only where the final integration changes affect runtime artifacts.
