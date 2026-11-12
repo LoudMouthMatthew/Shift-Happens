@@ -204,8 +204,9 @@ class Trainer:
 
     def fit_lead_conditions(self,train_loader,validation_loader,*,epochs:int,
                             validation_lead_counts:Sequence[int]=DEFAULT_LEAD_CONFIGURATIONS,
-                            monitor:str="macro_auroc",monitor_mode:Literal["min","max"]="max",
-                            patience:int|None=None,checkpoint_path:str|Path|None=None,
+                            monitor:str="macro_auroc",aggregate_monitor_name:str|None=None,
+                            monitor_mode:Literal["min","max"]="max",patience:int|None=None,
+                            checkpoint_path:str|Path|None=None,
                             checkpoint_config=None,checkpoint_metadata=None,
                             restore_best_at_end:bool=True)->list[dict[str,Any]]:
         """Train with one checkpoint objective averaged across lead conditions.
@@ -222,6 +223,9 @@ class Trainer:
             raise ValueError("validation_lead_counts must be nonempty and unique")
         if any(lead not in DEFAULT_LEAD_CONFIGURATIONS for lead in leads):
             raise ValueError("validation_lead_counts contains unsupported lead count")
+        aggregate_name=aggregate_monitor_name or f"mean_{monitor}"
+        if not isinstance(aggregate_name,str) or not aggregate_name:
+            raise ValueError("aggregate_monitor_name must be a nonempty string")
         best=None; stale=0; history=[]
         for epoch in range(1,epochs+1):
             tr=self.train_epoch(train_loader)
@@ -239,13 +243,13 @@ class Trainer:
             improved=best is None or (monitor_mode=="min" and aggregate<best) or (monitor_mode=="max" and aggregate>best)
             history.append({"epoch":epoch,"train_loss":tr["loss"],
                             "validation_lead_counts":list(leads),"validation":summaries,
-                            "monitor":f"mean_{monitor}","monitor_value":aggregate,
+                            "monitor":aggregate_name,"monitor_value":aggregate,
                             "improved":improved})
             if improved:
                 best=aggregate; stale=0
                 if checkpoint_path is not None:
                     metadata=dict(checkpoint_metadata or {})
-                    metadata.update({"selection_monitor":f"mean_{monitor}",
+                    metadata.update({"selection_monitor":aggregate_name,
                                      "selection_lead_counts":list(leads)})
                     save_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
                                     epoch=epoch,best_metric=best,config=checkpoint_config,
