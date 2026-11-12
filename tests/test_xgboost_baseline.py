@@ -114,18 +114,18 @@ class BaselineTests(unittest.TestCase):
         rng = np.random.default_rng(7)
         for split in ('train', 'val', 'test'):
             rows = self.rotation[self.rotation.split == split]
-            for lead in ((12,) if split == 'train' else LEAD_COUNTS):
+            for lead in LEAD_COUNTS:
                 # Mark split identity in synthetic feature 0 to detect leakage.
                 x = rng.normal(size=(len(rows), 120)).astype(np.float32)
                 x[:, 0] = {'train': -1., 'val': 0., 'test': 1.}[split]
-                if split == 'train': self.train_x = x.copy()
+                if split == 'train' and lead == 12: self.train_x = x.copy()
                 _save_features(self.cache/f'{split}_{lead}.npz', x, rows,
                                dict(self.meta, split=split, lead_count=lead))
         (self.cache/'cache.json').write_text(json.dumps(self.meta))
 
     def run_stub(self):
         return run_baseline(held_out_dataset='Ningbo', smoke=True, seed=42,
-                            feature_dir=self.cache, output_dir=self.root/'run', threshold_policy='shared-12')
+                            feature_dir=self.cache, output_dir=self.root/'run', threshold_policy='per-lead')
 
     def test_exact_cache_alignment_and_wrong_provenance(self):
         x, aligned = read_features(self.cache/'train_12.npz', self.rotation, self.meta, split='train', lead_count=12)
@@ -164,7 +164,7 @@ class BaselineTests(unittest.TestCase):
         StubClassifier.fit_calls = []
         with patch('src.baselines.xgboost_baseline._xgb_classifier', return_value=StubClassifier):
             rows = self.run_stub()
-        self.assertEqual(len(StubClassifier.fit_calls), 4)
+        self.assertEqual(len(StubClassifier.fit_calls), 4 * len(LEAD_COUNTS))
         for x, y, params in StubClassifier.fit_calls:
             self.assertTrue((x[:, 0] == -1).all())
             self.assertEqual(len(x), 700)
@@ -177,6 +177,9 @@ class BaselineTests(unittest.TestCase):
         metadata = json.loads((self.root/'run/evaluation/evaluation.json').read_text())
         self.assertEqual(metadata['n_test'], 150)
         self.assertEqual(len(metadata['prediction_files']), 10)
+        config = json.loads((self.root/'run/config.json').read_text())
+        self.assertEqual([item['lead_count'] for item in config['lead_models']], list(LEAD_COUNTS))
+        self.assertEqual(config['baseline_interpretation'], 'separate model per lead configuration')
 
     def test_observed_training_labels_only(self):
         x = np.ones((6, 120))
@@ -265,11 +268,13 @@ class BaselineTests(unittest.TestCase):
         if self.run_dependency_test_in_fresh_process('actual_xgboost_fit_reload', 'PERSON_F_XGB_TEST_CHILD'):
             return
         self.run_stub()  # Despite helper name, no patch: uses the actual XGBClassifier.
-        info = json.loads((self.root/'run/model/bundle.json').read_text())
+        index = json.loads((self.root/'run/models/index.json').read_text())
+        self.assertEqual([item['lead_count'] for item in index['lead_models']], list(LEAD_COUNTS))
+        info = json.loads((self.root/'run/models/lead_12/bundle.json').read_text())
         self.assertTrue(info['xgboost_version'])
         for entry in info['models']:
             self.assertIn('sha256', entry)
-        model = XGBoostBaseline.load(self.root/'run/model')
+        model = XGBoostBaseline.load(self.root/'run/models/lead_12')
         scores = model.predict_proba(self.train_x)
         self.assertEqual(scores.shape, (700, 4))
         self.assertTrue(np.isfinite(scores).all())
@@ -305,7 +310,7 @@ class BaselineTests(unittest.TestCase):
         self.assertGreater(x[0, 0], 0)
         self.assertGreater(x[0, 10], 0)
         np.testing.assert_array_equal(x[:, 20:], np.zeros_like(x[:, 20:]))
-        self.assertEqual(len(list((self.root/'adapter').glob('*.npz'))), 11)
+        self.assertEqual(len(list((self.root/'adapter').glob('*.npz'))), 15)
 
 
 if __name__ == '__main__':
