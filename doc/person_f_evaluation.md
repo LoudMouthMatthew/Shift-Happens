@@ -15,7 +15,8 @@ that full training/pilot experiments have been completed.
   checks, plus an actual Trainer.predict adapter test when PyTorch is available.
 - Handoff documentation; Stage 1 metrics and tests are preserved.
 
-Extract the patch ZIP inside the repository root on `person-f-metrics-baseline`.
+The final implementation is integrated through the controlled Person F audit
+branch rather than by extracting a patch or merging F's stale branch wholesale.
 Dependencies are the existing NumPy/pandas/scikit-learn environment, plus
 matplotlib for figures. If matplotlib is missing, install it in that environment:
 `python -m pip install matplotlib`. Tests use unittest, not pytest.
@@ -120,8 +121,11 @@ python -m scripts.evaluate --plot-only outputs/my_run/evaluation_shared12
 
 Each results directory represents one experiment/policy/coverage level. Do not
 concatenate smoke and full tables or multiple policies into an unlabeled report.
-The eight-column required schema has no scope/policy columns; retain the adjacent
-JSON provenance whenever sharing CSVs. plot_results accepts rows from multiple
+The integrated CSV schema is self-describing for core provenance: architecture,
+training strategy, held-out dataset, evaluation split, lead count, diagnosis,
+metric, value, seed, threshold policy/source, checkpoint hash, and config hash.
+Retain the adjacent JSON provenance as well; it contains label/split/prediction
+hashes, thresholds, support counts, and the full experiment metadata. plot_results accepts rows from multiple
 architectures/strategies/seeds for ONE held-out dataset, but callers must verify
 matching scope/policy before comparisons. It does not pool seeds or rotations.
 
@@ -147,10 +151,11 @@ No real ECG inference, real model performance, GPU check, full training gate or
 full-repository test pass is claimed. Run both unittest commands on the Mac;
 resolve any skipped Trainer tests before declaring adapter integration verified.
 
-Remaining work: XGBoost features/baseline, E's real checkpoint inference through
-this adapter, matching config/checkpoint/history evidence, real smoke/pilot
-verification for both architectures/strategies, report comparisons and full F
-handoff. The two optional later upstream smoke-gate fixes remain excluded.
+XGBoost features/baseline were completed in the later F stage. Remaining work
+after code integration is the deferred real-data path: deep-model checkpoint
+inference through this adapter, pilot/final experiment execution, and report
+comparisons. Any later shared-code change that touches prediction or evaluation
+must re-run the relevant engineering smoke gates.
 
 ## Mac verification update
 
