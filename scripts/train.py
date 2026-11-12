@@ -87,6 +87,8 @@ def _validate_frozen_methodology(config: dict) -> None:
 
 def _load_production_learning_rate(path: Path, *, architecture: str, holdout: str) -> float:
     info = json.loads(path.read_text())
+    if info.get("version") != 1:
+        raise RuntimeError("Unsupported production hyperparameter schema")
     if info.get("status") != "frozen":
         raise RuntimeError("Production hyperparameters are not frozen; run pilots only")
     rates = info.get("learning_rates", {})
