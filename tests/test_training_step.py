@@ -133,3 +133,55 @@ def test_fit_patience_zero_stops_on_first_non_improvement():
                   restore_best_at_end=False)
     assert len(history)==2
     assert [row["improved"] for row in history]==[True,False]
+
+
+def test_fit_lead_conditions_aggregates_monitor_and_restores_best_checkpoint(tmp_path):
+    t=make("standard")
+    epoch={"n":0}
+    per_epoch=[
+        {12:0.60,6:0.50,4:0.40,3:0.30,2:0.20},
+        {12:0.70,6:0.60,4:0.50,3:0.40,2:0.30},
+        {12:0.65,6:0.55,4:0.45,3:0.35,2:0.25},
+    ]
+
+    def fake_train(_loader):
+        epoch["n"]+=1
+        with torch.no_grad():
+            t.model.fc.weight.fill_(float(epoch["n"]))
+            t.model.fc.bias.fill_(float(epoch["n"]))
+        return {"loss":float(epoch["n"])}
+
+    def fake_validate(_loader,*,lead_count=12):
+        return {"loss":1.0, "macro_auroc":per_epoch[epoch["n"]-1][lead_count]}
+
+    t.train_epoch=fake_train
+    t.validate=fake_validate
+    checkpoint=tmp_path/"best5.pt"
+
+    history=t.fit_lead_conditions(
+        [],[],epochs=3,validation_lead_counts=(12,6,4,3,2),
+        monitor="macro_auroc",monitor_mode="max",patience=None,
+        checkpoint_path=checkpoint,
+    )
+
+    assert [round(row["monitor_value"],6) for row in history] == [0.4,0.5,0.45]
+    assert [row["improved"] for row in history] == [True,True,False]
+    assert all(row["validation_lead_counts"] == [12,6,4,3,2] for row in history)
+    assert history[1]["validation"]["6"]["macro_auroc"] == 0.60
+    torch.testing.assert_close(t.model.fc.weight,torch.full_like(t.model.fc.weight,2.0))
+    torch.testing.assert_close(t.model.fc.bias,torch.full_like(t.model.fc.bias,2.0))
+
+    payload=torch.load(checkpoint,map_location="cpu",weights_only=False)
+    assert payload["best_metric"] == pytest.approx(0.5)
+    assert payload["metadata"]["selection_monitor"] == "mean_macro_auroc"
+    assert payload["metadata"]["selection_lead_counts"] == [12,6,4,3,2]
+
+
+def test_fit_lead_conditions_rejects_nonfinite_or_duplicate_leads():
+    t=make("standard")
+    t.train_epoch=lambda _loader: {"loss":1.0}
+    t.validate=lambda _loader,lead_count=12: {"loss":1.0,"macro_auroc":float("nan")}
+    with pytest.raises(FloatingPointError,match="Non-finite monitored metric"):
+        t.fit_lead_conditions([],[],epochs=1)
+    with pytest.raises(ValueError,match="nonempty and unique"):
+        t.fit_lead_conditions([],[],epochs=1,validation_lead_counts=(12,12))
