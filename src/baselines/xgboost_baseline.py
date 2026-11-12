@@ -209,10 +209,11 @@ def read_features(path, rotation, expected_metadata, *, split, lead_count):
 
 
 def extract_cache(*, held_out_dataset, smoke, data_root, output_dir):
-    """Load each raw record ONCE using A; use E's official masks for all five leads.
+    """Load each raw record ONCE using A; cache all five fixed lead conditions.
 
     Every manifest row must succeed. Errors abort; records are never skipped.
-    Training cache contains only 12 leads. Val/test each contain all five leads.
+    Train/val/test each contain 12/6/4/3/2-lead feature caches so the final
+    proposal-matched baseline can fit one independent model per lead condition.
     A's audited raw waveform hash verification remains enabled.
     """
     from src.data.loader import ECGDataset
@@ -231,18 +232,17 @@ def extract_cache(*, held_out_dataset, smoke, data_root, output_dir):
         dataset = ECGDataset(rows.to_dict('records'), data_root=data_root, config=config,
                              label_columns=label_columns(), label_mask_columns=mask_columns(),
                              verify_waveform_hash=True)
-        leads = (12,) if split == 'train' else LEAD_COUNTS
-        features = {lead: [] for lead in leads}
+        features = {lead: [] for lead in LEAD_COUNTS}
         for i in range(len(dataset)):
             item = dataset[i]
             if item['record_key'] != rows.record_key.iloc[i]:
                 raise ValueError('Loader record identity differs from manifest')
-            for lead in leads:
+            for lead in LEAD_COUNTS:
                 features[lead].append(extract_features(apply_lead_mask(item['waveform'], lead),
                                       item['time_mask'], sample_rate_hz=config['sample_rate_hz']))
             if (i+1) % 100 == 0 or i+1 == len(dataset):
                 print(f'{split}: {i+1}/{len(dataset)} records', flush=True)
-        for lead in leads:
+        for lead in LEAD_COUNTS:
             _save_features(directory/f'{split}_{lead}.npz', np.stack(features[lead]), rows,
                            dict(metadata, split=split, lead_count=lead))
     (directory/'cache.json').write_text(json.dumps(metadata, indent=2)+'\n')
@@ -251,7 +251,7 @@ def extract_cache(*, held_out_dataset, smoke, data_root, output_dir):
 
 
 def run_baseline(*, held_out_dataset, smoke, seed, feature_dir, output_dir, threshold_policy):
-    """Fixed train-only fitting -> reload -> val/test predictions -> F evaluator."""
+    """Fit one fixed XGBoost baseline per lead -> reload -> matched-lead evaluation."""
     from src.evaluation.results import THRESHOLD_POLICIES
     if threshold_policy not in THRESHOLD_POLICIES:
         raise ValueError('Choose explicit F1 threshold policy')
@@ -260,41 +260,70 @@ def run_baseline(*, held_out_dataset, smoke, seed, feature_dir, output_dir, thre
     cache = Path(feature_dir)
     if (cache/'INCOMPLETE').exists() or json.loads((cache/'cache.json').read_text()) != metadata:
         raise ValueError('Feature extraction incomplete or cache provenance changed')
-    train_x, train = read_features(cache/'train_12.npz', rotation, metadata, split='train', lead_count=12)
-    # Load/validate every evaluation cache BEFORE fitting. None is used for fit/tuning.
-    pending = {}
-    paths = [cache/'train_12.npz']
-    for split in ('val', 'test'):
+
+    # Validate all 15 train/val/test caches before fitting anything. Only matching
+    # train_L features are supplied to the lead-L model fit.
+    cached = {}
+    paths = []
+    for split in ('train', 'val', 'test'):
         for lead in LEAD_COUNTS:
             path = cache/f'{split}_{lead}.npz'
-            pending[split, lead] = read_features(path, rotation, metadata, split=split, lead_count=lead)
+            cached[split, lead] = read_features(path, rotation, metadata, split=split, lead_count=lead)
             paths.append(path)
-    model = XGBoostBaseline(seed=seed).fit(train_x, train['y_true'], train['label_mask'])
+
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=False)
     (output/'INCOMPLETE').write_text('Baseline run incomplete.\n')
-    bundle = model.save(output/'model')
-    reloaded = XGBoostBaseline.load(output/'model')
-    # Check reload on training features without selecting settings on held-out scores.
-    reload_error = check_reload_predictions(model.predict_proba(train_x), reloaded.predict_proba(train_x))
+
+    models = {}
+    model_index = []
+    for lead in LEAD_COUNTS:
+        train_x, train = cached['train', lead]
+        model = XGBoostBaseline(seed=seed).fit(train_x, train['y_true'], train['label_mask'])
+        model_dir = output/'models'/f'lead_{lead}'
+        bundle = model.save(model_dir)
+        reloaded = XGBoostBaseline.load(model_dir)
+        reload_error = check_reload_predictions(model.predict_proba(train_x), reloaded.predict_proba(train_x))
+        models[lead] = reloaded
+        model_index.append(dict(
+            lead_count=lead,
+            bundle=str(bundle.relative_to(output)),
+            bundle_sha256=sha256_file(bundle),
+            training_support=model.support,
+            reload_max_abs_error=reload_error,
+        ))
+
+    # One aggregate checkpoint index transitively pins all five independent
+    # lead-specific model bundles while keeping one evaluation experiment identity.
+    index_path = output/'models'/'index.json'
+    index_path.write_text(json.dumps(dict(
+        version=1,
+        interpretation='separate model per held-out rotation and lead configuration',
+        lead_models=model_index,
+    ), indent=2, allow_nan=False)+'\n')
+
     resolved = dict(architecture='xgboost', training_strategy='baseline', seed=seed,
                     held_out_dataset=held_out_dataset, smoke=smoke, parameters=PARAMETERS,
-                    features=metadata, training_support=model.support,
+                    baseline_interpretation='separate model per lead configuration',
+                    features=metadata, lead_models=model_index,
                     feature_files=[dict(name=p.name, sha256=sha256_file(p)) for p in paths],
                     threshold_policy=threshold_policy, reload_atol=RELOAD_ATOL,
-                    reload_max_abs_error=reload_error,
                     data_config=json.loads((ROOT/'configs/data.json').read_text()))
     config = output/'config.json'
     config.write_text(json.dumps(resolved, indent=2, allow_nan=False)+'\n')
     experiment = experiment_metadata(architecture='xgboost', training_strategy='baseline',
                                     held_out_dataset=held_out_dataset, seed=seed, smoke=smoke,
-                                    checkpoint=bundle, config=config)
+                                    checkpoint=index_path, config=config)
+
     prediction_paths = []
-    for (split, lead), (features, aligned) in pending.items():
-        path = output/'predictions'/f'{split}_{lead}.npz'
-        prediction = dict(aligned, y_prob=reloaded.predict_proba(features), lead_count=lead)
-        save_predictions(path, prediction, split=split, experiment=experiment)
-        prediction_paths.append(path)
+    for split in ('val', 'test'):
+        for lead in LEAD_COUNTS:
+            features, aligned = cached[split, lead]
+            path = output/'predictions'/f'{split}_{lead}.npz'
+            prediction = dict(aligned, y_prob=models[lead].predict_proba(features), lead_count=lead)
+            save_predictions(path, prediction, split=split, experiment=experiment)
+            prediction_paths.append(path)
+
     rows = evaluate_files(prediction_paths, output/'evaluation', threshold_policy=threshold_policy)
     from src.evaluation.plots import plot_results
     plot_results(rows, output/'evaluation/auroc_vs_leads.png',
