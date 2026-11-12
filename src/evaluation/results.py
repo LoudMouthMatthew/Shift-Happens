@@ -15,12 +15,15 @@ import numpy as np
 
 from src.data.splits import (label_columns, load_rotation,
                              mask_columns, rotation_filename, SPLITS_DIR)
+from src.evaluation.contracts import validate_threshold_fit_split
 from src.evaluation.metrics import compute_metrics, select_f1_thresholds, _inputs
 
 # Counts only, matching E's public evaluation contract. No private lead masks.
 LEAD_COUNTS = (12, 6, 4, 3, 2)
 RESULT_COLUMNS = ('architecture', 'training_strategy', 'held_out_dataset',
-                  'lead_count', 'diagnosis', 'metric', 'value', 'seed')
+                  'evaluation_split', 'lead_count', 'diagnosis', 'metric', 'value',
+                  'seed', 'threshold_policy', 'threshold_source',
+                  'checkpoint_sha256', 'config_sha256')
 THRESHOLD_POLICIES = ('shared-12', 'per-lead')
 
 
@@ -88,6 +91,10 @@ def save_predictions(path, prediction, *, split, experiment):
     if type(lead) is not int or lead not in LEAD_COUNTS:
         raise ValueError('Invalid lead_count')
     keys = _keys(prediction['record_key'])
+    record_ids = _keys(prediction['record_id'])
+    dataset_ids = _keys(prediction['dataset_id'])
+    if len(record_ids) != len(keys) or len(dataset_ids) != len(keys):
+        raise ValueError('record_id and dataset_id must have one entry per prediction')
     y, p, mask = _inputs(prediction['y_true'], prediction['y_prob'], prediction.get('label_mask'))
     labels = label_columns()
     if y.shape != (len(keys), len(labels)):
@@ -99,17 +106,23 @@ def save_predictions(path, prediction, *, split, experiment):
         raise ValueError('Prediction filename must end in .npz')
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('xb') as stream:
-        np.savez_compressed(stream, record_key=keys, y_true=y, y_prob=p,
+        np.savez_compressed(stream, record_key=keys, record_id=record_ids,
+                            dataset_id=dataset_ids, y_true=y, y_prob=p,
                             label_mask=mask.astype(np.uint8), metadata=json.dumps(metadata, allow_nan=False))
 
 
 def load_predictions(path):
     """Read safe NPZ; alignment against authoritative manifests follows separately."""
     with np.load(path, allow_pickle=False) as saved:
-        if set(saved.files) != {'record_key', 'y_true', 'y_prob', 'label_mask', 'metadata'}:
+        if set(saved.files) != {'record_key', 'record_id', 'dataset_id',
+                               'y_true', 'y_prob', 'label_mask', 'metadata'}:
             raise ValueError('Unexpected prediction archive fields')
         meta = json.loads(str(saved['metadata'].item()))
         keys = _keys(saved['record_key'])
+        record_ids = _keys(saved['record_id'])
+        dataset_ids = _keys(saved['dataset_id'])
+        if len(record_ids) != len(keys) or len(dataset_ids) != len(keys):
+            raise ValueError('Prediction identity vectors must have matching lengths')
         y, p, mask = _inputs(saved['y_true'], saved['y_prob'], saved['label_mask'])
     if meta.get('version') != 1 or meta.get('split') not in ('val', 'test'):
         raise ValueError('Unsupported prediction metadata')
@@ -118,7 +131,8 @@ def load_predictions(path):
     _check_experiment(meta['experiment'])
     if meta.get('label_names') != label_columns() or y.shape != (len(keys), len(label_columns())):
         raise ValueError('Prediction labels/shape differ from frozen B label order')
-    return dict(record_key=keys, y_true=y, y_prob=p, label_mask=mask, metadata=meta)
+    return dict(record_key=keys, record_id=record_ids, dataset_id=dataset_ids,
+                y_true=y, y_prob=p, label_mask=mask, metadata=meta)
 
 
 def _rotation(experiment):
@@ -164,14 +178,21 @@ def align_predictions(prediction, rotation):
     y = rows[label_columns()].to_numpy(dtype=float)
     masks = mask_columns()
     mask = rows[masks].to_numpy(dtype=bool) if masks else np.ones_like(y, dtype=bool)
+    expected_ids = rows.record_id.to_numpy(dtype=str)
+    expected_datasets = rows.dataset.to_numpy(dtype=str)
+    if not np.array_equal(prediction['record_id'][order], expected_ids):
+        raise ValueError('Prediction record_id differs from authoritative manifest')
+    if not np.array_equal(prediction['dataset_id'][order], expected_datasets):
+        raise ValueError('Prediction dataset_id differs from authoritative manifest')
     if not np.array_equal(prediction['label_mask'][order], mask):
         raise ValueError('Prediction masks differ from authoritative manifest masks')
     if not np.array_equal(prediction['y_true'][order][mask], y[mask]):
         raise ValueError('Prediction labels differ from authoritative manifest labels')
-    return dict(record_key=expected, y_true=y, y_prob=prediction['y_prob'][order], label_mask=mask)
+    return dict(record_key=expected, record_id=expected_ids, dataset_id=expected_datasets,
+                y_true=y, y_prob=prediction['y_prob'][order], label_mask=mask)
 
 
-def _metric_rows(scores, experiment, lead):
+def _metric_rows(scores, experiment, lead, *, threshold_policy):
     rows = []
     for name, value in scores.items():
         if '/' in name:
@@ -182,8 +203,13 @@ def _metric_rows(scores, experiment, lead):
             diagnosis, metric = 'macro', name
         rows.append(dict(architecture=experiment['architecture'],
                          training_strategy=experiment['training_strategy'],
-                         held_out_dataset=experiment['held_out_dataset'], lead_count=lead,
-                         diagnosis=diagnosis, metric=metric, value=value, seed=experiment['seed']))
+                         held_out_dataset=experiment['held_out_dataset'],
+                         evaluation_split='test', lead_count=lead,
+                         diagnosis=diagnosis, metric=metric, value=value, seed=experiment['seed'],
+                         threshold_policy=threshold_policy,
+                         threshold_source='val' if metric == 'f1' else '',
+                         checkpoint_sha256=experiment['checkpoint_sha256'],
+                         config_sha256=experiment['config_sha256']))
     return rows
 
 
@@ -217,6 +243,7 @@ def evaluate_files(paths, output_dir, *, threshold_policy):
     thresholds, rows, support, validation_support = {}, [], {}, {}
     for lead in LEAD_COUNTS:
         val = aligned['val', 12 if threshold_policy == 'shared-12' else lead]
+        validate_threshold_fit_split(split='val')
         cutoffs = select_f1_thresholds(val['y_true'], val['y_prob'], val['label_mask'])
         thresholds[str(lead)] = cutoffs.tolist()
         validation_support[str(lead)] = []
@@ -229,7 +256,7 @@ def evaluate_files(paths, output_dir, *, threshold_policy):
         test = aligned['test', lead]
         scores = compute_metrics(test['y_true'], test['y_prob'], test['label_mask'],
                                  thresholds=cutoffs, label_names=label_columns())
-        rows.extend(_metric_rows(scores, experiment, lead))
+        rows.extend(_metric_rows(scores, experiment, lead, threshold_policy=threshold_policy))
         support[str(lead)] = {k: v for k, v in scores.items() if 'n_' in k or 'valid_classes' in k}
     from src.evaluation.robustness import delta_auroc
     rows.extend(delta_auroc(rows))
