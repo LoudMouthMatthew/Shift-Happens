@@ -232,3 +232,27 @@ Tests used OMP_NUM_THREADS=1, MKL_NUM_THREADS=1,
 OPENBLAS_NUM_THREADS=1 and VECLIB_MAXIMUM_THREADS=1.
 Actual XGBoost fit/reload and the synthetic loader/mask adapter passed.
 Real raw-ECG extraction and pilot evaluation remain pending.
+
+## Real-data smoke verification: Ningbo held out
+
+Completed feature extraction with waveform-hash verification for B's frozen
+1,000-record smoke split: 700 train, 150 validation, 150 held-out test.
+XGBoost trained on 12-lead training features only, seed 42.
+Model reload and evaluation completed at 12/6/4/3/2 leads.
+F1 policy: shared-12, using thresholds selected on validation data only.
+
+| Leads | Macro AUROC | Macro AUPRC | Macro F1 | Delta AUROC |
+|---:|---:|---:|---:|---:|
+| 12 | 0.7619 | 0.4797 | 0.4367 | 0.0000 |
+| 6 | 0.6944 | 0.3612 | 0.2848 | -0.0675 |
+| 4 | 0.6997 | 0.4255 | 0.2939 | -0.0621 |
+| 3 | 0.6796 | 0.4274 | 0.2322 | -0.0822 |
+| 2 | 0.6215 | 0.3487 | 0.2713 | -0.1404 |
+
+All four AUROC classes were valid. Test positives:
+NSR=27, SB=56, STach=23, TAb=23; 150 observations per diagnosis.
+
+Artifacts: outputs/checkpoints/xgb_Ningbo_smoke/
+Keep generated features, models and record-level predictions out of Git.
+These are preliminary single-seed, single-rotation smoke results.
+Full baseline experiments and real CNN/Transformer evaluation remain pending.
