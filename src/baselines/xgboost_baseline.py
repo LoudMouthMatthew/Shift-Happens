@@ -173,24 +173,33 @@ def _save_features(path, features, rows, metadata):
     if len(x) != len(rows):
         raise ValueError('Feature/manifest row count mismatch')
     with Path(path).open('xb') as stream:
-        np.savez_compressed(stream, features=x, record_key=keys, y_true=y, label_mask=m,
+        np.savez_compressed(stream, features=x, record_key=keys,
+                            record_id=rows.record_id.to_numpy(dtype=str),
+                            dataset_id=rows.dataset.to_numpy(dtype=str),
+                            y_true=y, label_mask=m,
                             metadata=json.dumps(metadata, allow_nan=False))
 
 
 def read_features(path, rotation, expected_metadata, *, split, lead_count):
     """Exact coverage and authoritative labels/masks; reorder cached features by ID."""
     with np.load(path, allow_pickle=False) as saved:
-        if set(saved.files) != {'features', 'record_key', 'y_true', 'label_mask', 'metadata'}:
+        if set(saved.files) != {'features', 'record_key', 'record_id', 'dataset_id',
+                               'y_true', 'label_mask', 'metadata'}:
             raise ValueError('Unexpected feature archive fields')
         meta = json.loads(str(saved['metadata'].item()))
         if meta != dict(expected_metadata, split=split, lead_count=lead_count):
             raise ValueError('Stale/wrong feature cache provenance, split or lead count')
         x = _x(saved['features'])
         keys = _keys(saved['record_key'])
+        record_ids = _keys(saved['record_id'])
+        dataset_ids = _keys(saved['dataset_id'])
+        if len(record_ids) != len(keys) or len(dataset_ids) != len(keys):
+            raise ValueError('Feature identity vectors must have matching lengths')
         y, _, mask = _inputs(saved['y_true'], np.zeros_like(saved['y_true']), saved['label_mask'])
     if y.shape != (len(keys), len(label_columns())) or len(x) != len(keys):
         raise ValueError('Invalid feature archive dimensions')
-    pred = dict(record_key=keys, y_true=y, label_mask=mask, y_prob=np.zeros_like(y), metadata=dict(split=split))
+    pred = dict(record_key=keys, record_id=record_ids, dataset_id=dataset_ids,
+                y_true=y, label_mask=mask, y_prob=np.zeros_like(y), metadata=dict(split=split))
     aligned = align_predictions(pred, rotation)
     index = {key: i for i, key in enumerate(keys)}
     order = [index[key] for key in aligned['record_key']]
