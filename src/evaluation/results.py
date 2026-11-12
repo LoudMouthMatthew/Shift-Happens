@@ -67,15 +67,21 @@ def _check_experiment(meta):
         raise ValueError('config_text does not match config_sha256 (use UTF-8 config)')
 
 
+def _strings(value, *, field, require_unique=False):
+    values = np.asarray(value)
+    if (values.ndim != 1 or not len(values)
+            or not all(isinstance(item, (str, np.str_)) for item in values)):
+        raise ValueError(f'{field} must be a nonempty string vector; missing IDs are invalid')
+    values = values.astype(str)
+    if any(not item or item != item.strip() for item in values):
+        raise ValueError(f'{field} must contain nonempty, unpadded strings')
+    if require_unique and len(set(values)) != len(values):
+        raise ValueError(f'{field} must be unique within one prediction bundle')
+    return values
+
+
 def _keys(value):
-    keys = np.asarray(value)
-    if (keys.ndim != 1 or not len(keys)
-            or not all(isinstance(key, (str, np.str_)) for key in keys)):
-        raise ValueError('record_key must be a nonempty string vector; missing IDs are invalid')
-    keys = keys.astype(str)
-    if any(not x or x != x.strip() for x in keys) or len(set(keys)) != len(keys):
-        raise ValueError('record_key must contain unique nonempty, unpadded strings')
-    return keys
+    return _strings(value, field='record_key', require_unique=True)
 
 
 def save_predictions(path, prediction, *, split, experiment):
@@ -91,8 +97,8 @@ def save_predictions(path, prediction, *, split, experiment):
     if type(lead) is not int or lead not in LEAD_COUNTS:
         raise ValueError('Invalid lead_count')
     keys = _keys(prediction['record_key'])
-    record_ids = _keys(prediction['record_id'])
-    dataset_ids = _keys(prediction['dataset_id'])
+    record_ids = _strings(prediction['record_id'], field='record_id')
+    dataset_ids = _strings(prediction['dataset_id'], field='dataset_id')
     if len(record_ids) != len(keys) or len(dataset_ids) != len(keys):
         raise ValueError('record_id and dataset_id must have one entry per prediction')
     y, p, mask = _inputs(prediction['y_true'], prediction['y_prob'], prediction.get('label_mask'))
@@ -119,8 +125,8 @@ def load_predictions(path):
             raise ValueError('Unexpected prediction archive fields')
         meta = json.loads(str(saved['metadata'].item()))
         keys = _keys(saved['record_key'])
-        record_ids = _keys(saved['record_id'])
-        dataset_ids = _keys(saved['dataset_id'])
+        record_ids = _strings(saved['record_id'], field='record_id')
+        dataset_ids = _strings(saved['dataset_id'], field='dataset_id')
         if len(record_ids) != len(keys) or len(dataset_ids) != len(keys):
             raise ValueError('Prediction identity vectors must have matching lengths')
         y, p, mask = _inputs(saved['y_true'], saved['y_prob'], saved['label_mask'])
