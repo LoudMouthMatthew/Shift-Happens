@@ -12,19 +12,19 @@ that expensive runs happen only after the methodology and interfaces are frozen.
 - [x] Person C residual CNN integrated and audited.
 - [x] Person D waveform Transformer integrated and audited.
 - [x] Person E shared trainer/loss/lead masking/checkpointing integrated and audited.
-- [ ] Person F final metrics/XGBoost/evaluation handoff complete.
-- [ ] Person F final branch SHA frozen before integration.
-- [ ] Person F work transplanted onto current STAG rather than merging its stale base wholesale.
+- [x] Person F final metrics/XGBoost/evaluation handoff complete.
+- [x] Person F final branch SHA frozen before integration (`af2c046fc83214d12afed83bd8881eef79fee8e5`).
+- [x] Person F work transplanted onto current STAG rather than merging its stale base wholesale.
 
 ### Evaluation methodology
 - [x] Shared prediction-bundle contract exists and is enforced by Trainer.predict.
 - [x] Label masks survive prediction/evaluation boundaries.
 - [x] F1 threshold fitting is restricted to development validation data.
-- [ ] Final metric implementation defines AUROC, AUPRC, F1, and macro aggregation precisely.
-- [ ] Undefined/single-class per-label metric behavior is explicit and tested.
-- [ ] F1 threshold search/tie-breaking behavior is explicit and tested.
-- [ ] Held-out/test evaluation applies fixed validation-derived thresholds only.
-- [ ] XGBoost uses train for fitting, val for tuning/threshold selection, and test only for final evaluation.
+- [x] Final metric implementation defines AUROC, AUPRC, F1, and macro aggregation precisely.
+- [x] Undefined/single-class per-label metric behavior is explicit and tested.
+- [x] F1 threshold search/tie-breaking behavior is explicit and tested.
+- [x] Held-out/test evaluation path applies validation-derived thresholds only; final shared-12 vs per-lead policy remains to be frozen.
+- [x] Integrated XGBoost path fits on train only, derives F1 thresholds from validation only, and uses test only for evaluation. Final per-lead training interpretation remains to be frozen.
 
 ### Experiment configuration
 - [x] Canonical 16 deep-training configurations are enumerated.
@@ -39,8 +39,8 @@ that expensive runs happen only after the methodology and interfaces are frozen.
 - [x] Repository-root /data/ ignored by Git.
 - [x] Checkpoint, prediction, metric, and figure output contracts documented.
 - [ ] Production checkpoint metadata records run/config, architecture, strategy, held-out rotation, label/split provenance.
-- [ ] Prediction artifacts preserve record identity and ordered label probabilities/masks.
-- [ ] Metric artifacts preserve architecture/baseline, strategy, rotation, split, lead count, metric scope/name/value, and threshold provenance.
+- [x] Prediction artifacts preserve `record_key`, `record_id`, `dataset_id`, and ordered label probabilities/masks.
+- [x] Metric artifacts preserve architecture/baseline, strategy, rotation, split, lead count, metric scope/name/value, and threshold provenance.
 - [ ] Experiment outputs are generated locally and not committed except intentionally small report artifacts.
 
 ### Frozen scientific artifacts
@@ -52,7 +52,7 @@ that expensive runs happen only after the methodology and interfaces are frozen.
 
 ### CI / integration
 - [x] Current A/B/C/D/E and evaluation-contract CI passes.
-- [ ] Final Person F integration CI passes on the exact head.
+- [x] Final Person F integration CI passed on exact pre-merge head `d0ff8dad62e3467323cf0d9a4b2c60a6ef8b4111`; post-merge STAG CI also passed.
 - [ ] Final STAG integration branch is 0 commits behind before merge.
 - [ ] Final changed-file diff is recursively reviewed.
 - [ ] Main remains untouched until the team explicitly decides STAG is release-ready.
@@ -65,9 +65,9 @@ execution have been frozen.
 ### Real-data engineering smoke
 - [x] ResidualCNN standard/structured CPU engineering smoke passed during integration.
 - [x] WaveformTransformer standard/structured CPU engineering smoke passed during integration.
-- [ ] Final integrated F metric path consumes real validation predictions successfully.
-- [ ] Real-data XGBoost smoke uses only saved train/val membership.
-- [ ] No held-out/test rows are loaded during training, tuning, early stopping, or threshold fitting.
+- [x] Final integrated F metric path consumes verified validation/test prediction bundles successfully in the Ningbo real-data smoke.
+- [x] Real-data XGBoost smoke uses frozen saved memberships: fit uses train only; threshold selection uses validation only; held-out test is evaluation-only.
+- [x] Deep-model real smokes load zero test rows; XGBoost fit/threshold logic excludes held-out/test from fitting and threshold selection.
 - [ ] Re-run CNN/Transformer real-data smoke **only if** final F integration or later shared-code changes touch trainer, prediction, masking, model, loader, or checkpoint execution paths.
 
 Historical note: CNN and Transformer CPU/CUDA engineering gates already passed.
@@ -105,3 +105,23 @@ change can plausibly invalidate the previously verified execution path.
 - [ ] Confirm result counts match committed split manifests.
 - [ ] Document limitations, including NSR harmonization and any CUDA nondeterminism warnings.
 - [ ] Archive exact commit/config identifiers used for final reported results.
+
+
+## C. Verified post-integration baseline (2026-11-12)
+
+These checks were completed on integrated `STAG` commit
+`b86427aeafd2bb78ab0b2b470778cd88fbe65838` before final-glue refinement:
+
+- Local full suite: 239 passed, 33 subtests passed.
+- Frozen split/data QA: all substantive checks passed; running
+  `scripts.qa_splits --skip-rebuild` exposed a write-side-effect that is fixed
+  on the refinement branch by making that mode read-only.
+- Real CPU engineering matrix: all 16 combinations of two deep architectures,
+  two training strategies, and four held-out datasets passed checkpoint reload,
+  prediction identity, and zero-test-row loading.
+- Integrated Ningbo XGBoost smoke: real feature extraction, train-only fitting,
+  model reload, ten prediction bundles, identity/provenance, and evaluation all
+  passed. This is engineering evidence only; it does not freeze the final
+  XGBoost per-lead training interpretation or F1 threshold policy.
+- Repository tracked state was clean after verification. Frozen scientific
+  artifacts were restored unchanged after discovering the QA write-side-effect.
