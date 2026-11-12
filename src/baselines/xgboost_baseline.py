@@ -13,7 +13,7 @@ import numpy as np
 from src.baselines.features import FEATURE_VERSION, extract_features, feature_names
 from src.data.splits import (SPLITS_DIR, label_columns, mask_columns, rotation_filename)
 from src.evaluation.metrics import _inputs
-from src.evaluation.results import (_keys, _rotation, align_predictions, evaluate_files,
+from src.evaluation.results import (_keys, _strings, _rotation, align_predictions, evaluate_files,
                                     experiment_metadata, save_predictions, sha256_file, LEAD_COUNTS)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -191,8 +191,8 @@ def read_features(path, rotation, expected_metadata, *, split, lead_count):
             raise ValueError('Stale/wrong feature cache provenance, split or lead count')
         x = _x(saved['features'])
         keys = _keys(saved['record_key'])
-        record_ids = _keys(saved['record_id'])
-        dataset_ids = _keys(saved['dataset_id'])
+        record_ids = _strings(saved['record_id'], field='record_id')
+        dataset_ids = _strings(saved['dataset_id'], field='dataset_id')
         if len(record_ids) != len(keys) or len(dataset_ids) != len(keys):
             raise ValueError('Feature identity vectors must have matching lengths')
         y, _, mask = _inputs(saved['y_true'], np.zeros_like(saved['y_true']), saved['label_mask'])
