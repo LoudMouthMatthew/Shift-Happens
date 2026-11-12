@@ -38,6 +38,8 @@ class EvaluationTests(unittest.TestCase):
                 # Reversed IDs exercise alignment rather than relying on loader order.
                 p = .1 + .3 * y if lead == 12 else np.full_like(y, .5)
                 prediction = dict(record_key=rows.record_key.to_numpy()[::-1],
+                                  record_id=rows.record_id.to_numpy(dtype=str)[::-1],
+                                  dataset_id=rows.dataset.to_numpy(dtype=str)[::-1],
                                   y_true=y[::-1], y_prob=p[::-1],
                                   label_mask=np.ones_like(y)[::-1], lead_count=lead)
                 path = self.root / f'{split}_{lead}.npz'
@@ -199,7 +201,9 @@ class EvaluationTests(unittest.TestCase):
             rows = self.rotation[self.rotation.split == split]
             batch = dict(waveform=torch.randn(len(rows), 12, 32),
                          labels=torch.tensor(rows[label_columns()].to_numpy(dtype=float), dtype=torch.float32),
-                         record_key=rows.record_key.tolist())
+                         record_key=rows.record_key.tolist(),
+                         record_id=rows.record_id.tolist(),
+                         dataset_id=rows.dataset.tolist())
             for lead in LEAD_COUNTS:
                 prediction = trainer.predict([batch], lead_count=lead)
                 path = self.root / f'trainer_{split}_{lead}.npz'
