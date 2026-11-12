@@ -31,14 +31,14 @@ that expensive runs happen only after the methodology and interfaces are frozen.
 - [ ] Production hyperparameters frozen separately for ResidualCNN and WaveformTransformer.
 - [x] Structured lead-dropout probabilities frozen uniformly at 0.20 for each of 12/6/4/3/2 leads.
 - [x] Checkpoint/early-stopping monitor frozen to mean validation macro AUROC across 12/6/4/3/2 leads for both deep strategies.
-- [ ] Batch size, learning rate, optimizer, weight decay, epochs/patience frozen.
+- [x] Optimizer, batch size, weight decay, gradient clipping, epochs, and patience frozen; learning rate intentionally remains per-architecture/rotation pilot-selected.
 - [ ] Pilot decisions documented without consulting held-out/test performance.
-- [ ] Production training gate in scripts/train.py deliberately unlocked only after the above are complete.
+- [x] `scripts/train.py` implements pilot/production orchestration with production mechanically locked by `configs/production_hparams.json` until pilot-selected learning rates are committed as frozen.
 
 ### Provenance / outputs
 - [x] Repository-root /data/ ignored by Git.
 - [x] Checkpoint, prediction, metric, and figure output contracts documented.
-- [ ] Production checkpoint metadata records run/config, architecture, strategy, held-out rotation, label/split provenance.
+- [x] Deep-run checkpoint/config path records architecture, strategy, held-out rotation, exact Git commit, manifest/label hashes, five-lead selection objective, and run mode.
 - [x] Prediction artifacts preserve `record_key`, `record_id`, `dataset_id`, and ordered label probabilities/masks.
 - [x] Metric artifacts preserve architecture/baseline, strategy, rotation, split, lead count, metric scope/name/value, and threshold provenance.
 - [ ] Experiment outputs are generated locally and not committed except intentionally small report artifacts.
@@ -68,7 +68,7 @@ execution have been frozen.
 - [x] Final integrated F metric path consumes verified validation/test prediction bundles successfully in the Ningbo real-data smoke.
 - [x] Real-data XGBoost smoke uses frozen saved memberships: fit uses train only; threshold selection uses validation only; held-out test is evaluation-only.
 - [x] Deep-model real smokes load zero test rows; XGBoost fit/threshold logic excludes held-out/test from fitting and threshold selection.
-- [ ] Re-run CNN/Transformer real-data smoke **only if** final F integration or later shared-code changes touch trainer, prediction, masking, model, loader, or checkpoint execution paths.
+- [ ] Re-run CNN/Transformer real-data smoke: **required now** because the guarded production-orchestration PR extends the shared Trainer checkpoint-selection execution path.
 
 Historical note: CNN and Transformer CPU/CUDA engineering gates already passed.
 Do not repeat expensive runs merely for ceremony; repeat them only when a later
@@ -134,3 +134,23 @@ These checks were completed on integrated `STAG` commit
 The authoritative final experiment choices are recorded in
 `doc/final_methodology.md`. They were frozen before production runs and before
 using held-out/test results for model-selection decisions.
+
+
+## E. Guarded deep orchestration
+
+The deep runner now separates pilot and production behavior in code:
+
+- pilot mode is standard-training only, accepts only the predeclared learning-rate
+  candidates, and never loads the held-out/test split;
+- checkpoint selection/early stopping uses mean validation macro AUROC over
+  12/6/4/3/2 leads;
+- production mode cannot accept an ad-hoc CLI learning rate and refuses to run
+  while `configs/production_hparams.json` is marked `unfrozen`;
+- production constructs the held-out/test dataset only after the selected
+  development checkpoint is restored, then emits five validation + five test
+  prediction bundles and runs the frozen per-lead threshold evaluator;
+- CI regression tests enforce the pilot no-test invariant and production
+  test-after-selection ordering.
+
+Real-data and CUDA verification of this new orchestration remains required before
+development-only pilots begin.
