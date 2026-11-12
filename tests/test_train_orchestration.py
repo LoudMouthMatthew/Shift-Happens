@@ -190,3 +190,118 @@ def test_pilot_main_never_loads_test_rows(monkeypatch, tmp_path):
     assert events == ["load_train", "load_val", "fit"]
     assert (out / "pilot_summary.json").is_file()
     assert not (out / "INCOMPLETE").exists()
+
+
+def test_production_loads_test_only_after_checkpoint_selection(monkeypatch, tmp_path):
+    import scripts.train as train
+
+    events = []
+    config = merged("residual_cnn")
+    config["training_strategy"] = "structured_lead_dropout"
+    config["holdout_dataset"] = "Ningbo"
+    config["smoke"] = True
+    config["training"]["learning_rate"] = 3e-4
+    config["training"]["epochs"] = 1
+
+    monkeypatch.setattr(train, "_prepare_config", lambda args: (config, 3e-4))
+    monkeypatch.setattr(train, "_git_commit", lambda: "b" * 40)
+    monkeypatch.setattr(train, "sha256_file", lambda path: "1" * 64)
+    monkeypatch.setattr(train, "label_columns", lambda: ["y0", "y1", "y2", "y3"])
+    monkeypatch.setattr(train, "mask_columns", lambda: [])
+
+    def fake_load_split(holdout, split, smoke=False):
+        events.append(f"load_{split}")
+        if split == "test":
+            assert "fit" in events
+            dataset = "Ningbo"
+        else:
+            dataset = "PTB-XL"
+        return pd.DataFrame({
+            "dataset": [dataset],
+            "record_id": ["r1"],
+            "record_key": [f"{dataset}/r1"],
+        })
+
+    monkeypatch.setattr(train, "load_split", fake_load_split)
+    monkeypatch.setattr(train, "_make_loader", lambda *args, **kwargs: ["loader"])
+
+    class FakeModel:
+        def to(self, device):
+            return self
+        def parameters(self):
+            return [torch.nn.Parameter(torch.zeros(1))]
+
+    monkeypatch.setattr(train, "_build_model", lambda config, num_classes: FakeModel())
+    monkeypatch.setattr(train, "AdamW", lambda *args, **kwargs: object())
+    monkeypatch.setattr(train, "build_multilabel_loss", lambda device=None: object())
+
+    class FakeTrainer:
+        def __init__(self, **kwargs):
+            pass
+        def fit_lead_conditions(self, *args, **kwargs):
+            events.append("fit")
+            checkpoint = kwargs["checkpoint_path"]
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+            checkpoint.write_bytes(b"checkpoint")
+            return [{
+                "epoch": 1,
+                "train_loss": 1.0,
+                "validation_lead_counts": [12, 6, 4, 3, 2],
+                "validation": {},
+                "monitor": "mean_macro_auroc_5lead",
+                "monitor_value": 0.5,
+                "improved": True,
+            }]
+        def validate_lead_conditions(self, loader, lead_counts):
+            return {
+                lead: {"loss": 1.0, "macro_auroc": 0.5}
+                for lead in lead_counts
+            }
+        def predict(self, loader, *, lead_count):
+            return {"lead_count": lead_count}
+
+    monkeypatch.setattr(train, "Trainer", FakeTrainer)
+    monkeypatch.setattr(
+        train,
+        "experiment_metadata",
+        lambda **kwargs: {
+            "architecture": "rescnn",
+            "training_strategy": "structured_lead_dropout",
+            "held_out_dataset": "Ningbo",
+            "seed": 42,
+            "smoke": True,
+            "checkpoint_sha256": "2" * 64,
+            "config_sha256": "3" * 64,
+            "config_text": "{}",
+        },
+    )
+
+    def fake_save(path, prediction, *, split, experiment):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"prediction")
+
+    monkeypatch.setattr(train, "save_predictions", fake_save)
+    monkeypatch.setattr(train, "evaluate_files", lambda paths, output, threshold_policy: [])
+    monkeypatch.setattr(train, "plot_results", lambda *args, **kwargs: None)
+
+    out = tmp_path / "production"
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "train.py",
+            "--architecture-config", "configs/rescnn.yaml",
+            "--strategy", "structured_lead_dropout",
+            "--holdout", "Ningbo",
+            "--mode", "production",
+            "--data-root", str(tmp_path),
+            "--output-dir", str(out),
+            "--smoke",
+        ],
+    )
+
+    train.main()
+
+    assert events[:3] == ["load_train", "load_val", "fit"]
+    assert events[3] == "load_test"
+    assert (out / "run_summary.json").is_file()
+    assert not (out / "INCOMPLETE").exists()
