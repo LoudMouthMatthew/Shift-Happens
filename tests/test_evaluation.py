@@ -70,6 +70,13 @@ class EvaluationTests(unittest.TestCase):
         with (self.root / 'results/results.csv').open(newline='') as stream:
             saved = list(csv.DictReader(stream))
         self.assertEqual(len(saved), len(rows))
+        self.assertEqual(saved[0]['evaluation_split'], 'test')
+        self.assertEqual(saved[0]['threshold_policy'], 'shared-12')
+        self.assertEqual(saved[0]['checkpoint_sha256'], self.meta['checkpoint_sha256'])
+        self.assertEqual(saved[0]['config_sha256'], self.meta['config_sha256'])
+        f1_rows = [row for row in saved if row['metric'] == 'f1']
+        self.assertTrue(f1_rows)
+        self.assertTrue(all(row['threshold_source'] == 'val' for row in f1_rows))
         meta = json.loads((self.root / 'results/evaluation.json').read_text())
         self.assertEqual(meta['n_test'], 150)
         self.assertEqual(meta['n_validation'], 150)
@@ -112,6 +119,8 @@ class EvaluationTests(unittest.TestCase):
     def test_wrong_labels_masks_and_scores_rejected(self):
         original = self.paths[0].read_bytes()
         for mutate in [lambda v: v['y_true'].__setitem__((0, 0), 1-v['y_true'][0, 0]),
+                       lambda v: v['record_id'].__setitem__(0, 'wrong_record'),
+                       lambda v: v['dataset_id'].__setitem__(0, 'wrong_dataset'),
                        lambda v: v['label_mask'].__setitem__((0, 0), 0),
                        lambda v: v['y_prob'].__setitem__((0, 0), np.nan),
                        lambda v: v['y_prob'].__setitem__((0, 0), 2.)]:
