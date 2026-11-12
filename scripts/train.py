@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import pprint
-import random
 import subprocess
 from pathlib import Path
 
@@ -29,6 +28,7 @@ from src.models.residual_cnn import ResidualCNN
 from src.models.waveform_transformer import WaveformTransformer
 from src.training.config import load_merged_config
 from src.training.losses import build_multilabel_loss
+from src.training.reproducibility import seed_everything, seed_worker
 from src.training.trainer import Trainer, resolve_device
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,14 +45,6 @@ def _git_commit() -> str:
         ).strip()
     except (OSError, subprocess.CalledProcessError) as exc:
         raise RuntimeError("Cannot resolve exact Git commit for provenance") from exc
-
-
-def _seed_everything(seed: int) -> None:
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
 
 
 def _build_model(config: dict, num_classes: int) -> torch.nn.Module:
@@ -158,6 +150,7 @@ def _make_loader(rows, *, data_root: Path, batch_size: int, shuffle: bool,
         generator=generator if shuffle else None,
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
+        worker_init_fn=seed_worker if num_workers else None,
         collate_fn=collate_ecg,
     )
 
@@ -214,7 +207,7 @@ def main():
         raise ValueError("--data-root and --output-dir are required for execution")
 
     seed = int(config["seed"])
-    _seed_everything(seed)
+    seed_everything(seed)
     device = resolve_device(config.get("device", "auto"))
     labels = label_columns()
     training = config["training"]
