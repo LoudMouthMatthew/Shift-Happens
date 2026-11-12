@@ -1,4 +1,4 @@
-# Person F: metrics handoff (first implementation stage)
+# Person F: metrics handoff
 
 ## Scope and files
 
@@ -6,12 +6,13 @@
   validation threshold-fitting function.
 - `tests/test_metrics.py`: known-answer, malformed-input, masking, deterministic
   threshold-search, and actual Trainer integration checks.
-- This document: API, conventions, checks and remaining work.
+- This document: API, conventions, checks and integration history.
 
-This change does not modify A/B manifests, preprocessing, either model, E's
-trainer, lead masks or training settings. It is based on the uploaded
-`feature/waveform-transformer` snapshot. The two later reduced-lead smoke-gate
-fixes are not included. It is not a completed Person F handoff for the sprint.
+The final Person F source was frozen at `af2c046fc83214d12afed83bd8881eef79fee8e5`
+and transplanted onto the current `STAG` lineage for audit. Stale Person D,
+README and CI overlap from F's older branch base was not copied. This module
+does not modify A/B manifests, preprocessing, either model, E's trainer, lead
+masks or training settings.
 
 ## APIs
 
@@ -99,7 +100,7 @@ was attempted but unavailable from the runtime's package sources. Tested with
 Python 3.12.14, NumPy 2.3.5 and scikit-learn 1.8.0.
 No real ECGs, model training, CUDA checks or full-repository tests were run.
 
-## Audit and remaining work
+## Audit history and integration state
 
 The separate review checked score conventions, masked NaN handling, label order,
 finite/shape validation, macro denominators, threshold tie behavior, input
@@ -107,10 +108,10 @@ mutation and compatibility with Trainer's positional optional-mask callback.
 Threshold search was checked against brute-force F1 over randomized tied scores.
 No data, split, architecture or shared-interface changes were introduced.
 
-Remaining Person F tasks: verified prediction joins and persistence, long-form
-results schema, reduced-lead delta-AUROC, plots, XGBoost feature extraction and
-baseline, actual Trainer/real-data integration, and final handoff. E's existing
-production gate remains in place.
+Those tasks were completed in later Person F stages: verified prediction joins
+and persistence, long-form results, reduced-lead delta-AUROC, plots, and the
+XGBoost baseline are now present. E's production training gate remains in place
+until final integration, pilot methodology, and hyperparameters are frozen.
 
 ## Stage 2 update
 
@@ -118,6 +119,7 @@ Saved prediction verification, results tables, reduced-lead differences and
 figure regeneration are now implemented; see `doc/person_f_evaluation.md`.
 The Stage 1 metric implementation and tests are unchanged. The user reported
 all 15 Stage 1 tests passing on their Mac, including the actual Trainer callback
-test (synthetic inputs, not real ECG evaluation). The new prediction adapter
-still needs its own Trainer integration test on the Mac. XGBoost and real-data
-smoke/pilot evaluation remain outstanding.
+test (synthetic inputs, not real ECG evaluation). The later evaluation and baseline stages added the prediction adapter, XGBoost,
+and a real Ningbo-held-out XGBoost smoke. Current integration testing is tracked
+on the Person F audit branch; historical stage-specific verification notes below
+should not be read as the status of the final integrated head.
