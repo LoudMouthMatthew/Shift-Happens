@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Production entry-point gate.
 
-The shared training subsystem is integrated, but full experiment execution remains
-intentionally disabled until D/F handoffs and production hyperparameters are frozen.
+The shared training/evaluation subsystem is integrated, but full experiment
+execution remains intentionally disabled until methodology and production
+hyperparameters are frozen.
 """
 import argparse,pprint
 from pathlib import Path
@@ -21,5 +22,5 @@ def main():
     cfg=load_merged_config(default,arch); cfg["training_strategy"]=a.strategy; cfg["holdout_dataset"]=a.holdout
     if a.show_config: pprint.pp(cfg)
     if a.validate_only: print("PASS: configuration loaded and merged"); return
-    raise SystemExit("Production training remains gated until D/F integration and pilot hyperparameters are frozen.")
+    raise SystemExit("Production training remains gated until methodology and pilot hyperparameters are frozen.")
 if __name__=="__main__": main()
