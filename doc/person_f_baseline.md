@@ -55,10 +55,12 @@ record-length feature enters the predictor. Feature choices are fixed before
 held-out evaluation. There is no learned scaler/imputer or cross-record feature
 normalization. Feature extraction is deterministic and per-record.
 
-All 12 leads are used for TRAINING. For val/test only, E's official shared
-12/6/4/3/2 mask function zeros unavailable channels before feature extraction.
-The feature dimension stays 120. Dropped channels contribute zero feature blocks.
-There is no baseline lead-dropout training or privately redefined lead mask.
+The final proposal-matched baseline fits a separate model for each standardized
+12/6/4/3/2 lead condition. E's official shared mask is applied before feature
+extraction for train, validation, and test at the matching lead count. The feature
+dimension stays 120 and dropped channels contribute zero feature blocks. There is
+no baseline lead-dropout training or privately redefined lead mask: each XGBoost
+model is trained and evaluated at one fixed lead configuration.
 
 ## Fitting and single-class handling
 
@@ -126,8 +128,8 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
 
 This is the raw-data-dependent step and must be verified with A/B's data access.
 Each record loads once through A's ECGDataset, with raw hash verification enabled.
-No malformed record is silently skipped. Extraction writes 11 safe NPZ caches:
-train_12 plus val/test at five leads. Every cache pins B's split/labels, A's
+No malformed record is silently skipped. Extraction writes 15 safe NPZ caches:
+train/val/test at each of the five lead configurations. Every cache pins B's split/labels, A's
 config and loader/preprocessor code, feature recipe/code, split, lead count and
 record IDs. Exact membership/labels/masks are revalidated before training.
 Incomplete directories keep an INCOMPLETE marker and cannot be used for fitting.
@@ -237,9 +239,10 @@ Real raw-ECG extraction and pilot evaluation remain pending.
 
 Completed feature extraction with waveform-hash verification for B's frozen
 1,000-record smoke split: 700 train, 150 validation, 150 held-out test.
-XGBoost trained on 12-lead training features only, seed 42.
-Model reload and evaluation completed at 12/6/4/3/2 leads.
-F1 policy: shared-12, using thresholds selected on validation data only.
+Historical pre-freeze smoke: XGBoost trained on 12-lead training features only,
+seed 42, then evaluated at 12/6/4/3/2 leads with shared-12 thresholds. This smoke
+predates the final methodology freeze and is retained only as engineering history;
+it is not the final proposal-matched baseline design.
 
 | Leads | Macro AUROC | Macro AUPRC | Macro F1 | Delta AUROC |
 |---:|---:|---:|---:|---:|
@@ -272,3 +275,13 @@ regenerated rather than bypassing validation. The numerical Ningbo smoke results
 above remain historical evidence from Person F's frozen source SHA; the exact
 integrated head requires its own code/CI verification before merge and real-data
 re-execution only where the final integration changes affect runtime artifacts.
+
+
+## Final methodology freeze (2026-11-12)
+
+The project proposal explicitly specifies a feature-based XGBoost baseline
+separately for each held-out-dataset rotation and lead configuration. Production
+therefore uses 20 independently fitted baselines (4 rotations x 5 lead counts).
+Each lead-L model fits only train_L features and is evaluated with matching-L
+validation/test features. Primary F1 thresholds are per-lead and selected from
+matching development validation only. See `doc/final_methodology.md`.
