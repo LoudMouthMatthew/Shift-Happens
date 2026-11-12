@@ -292,6 +292,7 @@ def main():
         epochs=epochs,
         validation_lead_counts=LEAD_COUNTS,
         monitor="macro_auroc",
+        aggregate_monitor_name="mean_macro_auroc_5lead",
         monitor_mode="max",
         patience=patience,
         checkpoint_path=checkpoint,
