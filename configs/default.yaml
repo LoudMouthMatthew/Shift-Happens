@@ -8,13 +8,18 @@ training:
   learning_rate: null
   weight_decay: null
   gradient_clip_norm: null
-  monitor: macro_auroc
+  monitor: mean_macro_auroc_5lead
   monitor_mode: max
-  early_stopping_patience: null
-  validation_lead_count: null
+  early_stopping_patience: 5
+  validation_lead_counts: [12, 6, 4, 3, 2]
+  optimizer: adamw
+  batch_size: 64
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  max_epochs: 30
 structured_lead_dropout:
   configurations: [12, 6, 4, 3, 2]
-  probabilities: null
+  probabilities: [0.2, 0.2, 0.2, 0.2, 0.2]
 labels:
   names: null
 split_manifest: null
