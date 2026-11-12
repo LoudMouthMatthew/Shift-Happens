@@ -28,7 +28,7 @@ from src.models.residual_cnn import ResidualCNN
 from src.models.waveform_transformer import WaveformTransformer
 from src.training.config import load_merged_config
 from src.training.losses import build_multilabel_loss
-from src.training.reproducibility import seed_everything, seed_worker
+from src.training.seed import seed_everything, seed_worker
 from src.training.trainer import Trainer, resolve_device
 
 ROOT = Path(__file__).resolve().parents[1]
