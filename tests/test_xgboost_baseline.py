@@ -118,6 +118,7 @@ class BaselineTests(unittest.TestCase):
                 # Mark split identity in synthetic feature 0 to detect leakage.
                 x = rng.normal(size=(len(rows), 120)).astype(np.float32)
                 x[:, 0] = {'train': -1., 'val': 0., 'test': 1.}[split]
+                x[:, 1] = float(lead)  # prove each lead-specific model fits its matching train cache
                 if split == 'train' and lead == 12: self.train_x = x.copy()
                 _save_features(self.cache/f'{split}_{lead}.npz', x, rows,
                                dict(self.meta, split=split, lead_count=lead))
@@ -165,11 +166,16 @@ class BaselineTests(unittest.TestCase):
         with patch('src.baselines.xgboost_baseline._xgb_classifier', return_value=StubClassifier):
             rows = self.run_stub()
         self.assertEqual(len(StubClassifier.fit_calls), 4 * len(LEAD_COUNTS))
+        seen_leads = []
         for x, y, params in StubClassifier.fit_calls:
             self.assertTrue((x[:, 0] == -1).all())
             self.assertEqual(len(x), 700)
             self.assertEqual(params['n_jobs'], 1)
             self.assertNotIn('eval_set', params)
+            self.assertTrue((x[:, 1] == x[0, 1]).all())
+            seen_leads.append(int(x[0, 1]))
+        self.assertEqual({lead: seen_leads.count(lead) for lead in LEAD_COUNTS},
+                         {lead: 4 for lead in LEAD_COUNTS})
         self.assertTrue(all(row['architecture'] == 'xgboost' and row['training_strategy'] == 'baseline' for row in rows))
         self.assertEqual({row['lead_count'] for row in rows}, set(LEAD_COUNTS))
         self.assertTrue((self.root/'run/evaluation/auroc_vs_leads.png').is_file())
