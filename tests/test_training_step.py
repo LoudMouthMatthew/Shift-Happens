@@ -93,3 +93,43 @@ def test_real_smoke_structured_gate_excludes_full_lead_configuration():
     structured = _smoke_lead_configurations("structured_lead_dropout")
     assert structured == (6, 4, 3, 2)
     assert 12 not in structured
+
+
+def test_fit_early_stopping_restores_best_checkpoint(tmp_path):
+    t=make("standard")
+    values=iter([0.5,0.4,0.45,0.46])
+    epoch={"n":0}
+
+    def fake_train(_loader):
+        epoch["n"]+=1
+        with torch.no_grad():
+            t.model.fc.weight.fill_(float(epoch["n"]))
+            t.model.fc.bias.fill_(float(epoch["n"]))
+        return {"loss":float(epoch["n"])}
+
+    def fake_validate(_loader,*,lead_count=12):
+        return {"loss":next(values)}
+
+    t.train_epoch=fake_train
+    t.validate=fake_validate
+    checkpoint=tmp_path/"best.pt"
+    history=t.fit([],[],epochs=10,validation_lead_count=6,monitor="loss",
+                  monitor_mode="min",patience=1,checkpoint_path=checkpoint)
+
+    assert [row["monitor_value"] for row in history]==[0.5,0.4,0.45,0.46]
+    assert [row["improved"] for row in history]==[True,True,False,False]
+    assert all(row["validation_lead_count"]==6 for row in history)
+    assert checkpoint.is_file()
+    torch.testing.assert_close(t.model.fc.weight,torch.full_like(t.model.fc.weight,2.0))
+    torch.testing.assert_close(t.model.fc.bias,torch.full_like(t.model.fc.bias,2.0))
+
+
+def test_fit_patience_zero_stops_on_first_non_improvement():
+    t=make("standard")
+    values=iter([0.4,0.5,0.3])
+    t.train_epoch=lambda _loader: {"loss":1.0}
+    t.validate=lambda _loader,lead_count=12: {"loss":next(values)}
+    history=t.fit([],[],epochs=3,monitor="loss",monitor_mode="min",patience=0,
+                  restore_best_at_end=False)
+    assert len(history)==2
+    assert [row["improved"] for row in history]==[True,False]
