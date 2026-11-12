@@ -236,6 +236,17 @@ class BaselineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'hash'):
                 XGBoostBaseline.load(self.root/'model')
 
+    def test_model_parameter_metadata_tampering_rejected(self):
+        with patch('src.baselines.xgboost_baseline._xgb_classifier', return_value=StubClassifier):
+            model = XGBoostBaseline().fit(self.train_x[:6], np.tile([[0,1,0,1],[1,0,1,0]],(3,1)))
+            model.save(self.root/'model_params')
+        bundle = self.root/'model_params/bundle.json'
+        info = json.loads(bundle.read_text())
+        info['parameters']['max_depth'] = 99
+        bundle.write_text(json.dumps(info))
+        with self.assertRaisesRegex(ValueError, 'schema'):
+            XGBoostBaseline.load(self.root/'model_params')
+
     def run_dependency_test_in_fresh_process(self, name, flag):
         # Production extraction and fitting are separate CLI processes, too.
         # Capture native crashes as a test failure instead of killing the suite.
