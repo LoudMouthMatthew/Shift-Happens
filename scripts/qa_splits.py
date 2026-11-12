@@ -3,6 +3,9 @@
 Run from the repository root after scripts.build_labels and scripts.build_splits:
     python -m scripts.qa_splits [--data-root "$ECG_DATA_ROOT"] [--skip-rebuild]
 
+`--skip-rebuild` is verification/read-only mode: check 9 is skipped and committed
+QA artifacts are not rewritten. Run without it when intentionally regenerating QA outputs.
+
 Checks (rationale in doc/B_process.md): 1 held-out isolation, 2 disjointness, 3 coverage, 4 group
 integrity, 5 duplicates, 6 duplicate label conflicts (info), 7 label integrity,
 8 evaluability, 9 determinism (two fresh rebuilds == committed files), 10 upstream
@@ -490,11 +493,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--data-root', default=os.environ.get('ECG_DATA_ROOT'),
                         help='Challenge training/ directory for the loader smoke check (default $ECG_DATA_ROOT)')
-    parser.add_argument('--skip-rebuild', action='store_true', help='skip check 9 (two full rebuilds, ~1.5 min)')
+    parser.add_argument('--skip-rebuild', action='store_true',
+                        help='verification/read-only mode: skip check 9 and do not rewrite committed QA artifacts')
     args = parser.parse_args()
     qa, ctx = run_checks(args)
-    write_summary(qa, ctx, bool(args.data_root and Path(args.data_root).is_dir()))
-    print(f'\nOverall: {"FAIL" if qa.failed else "PASS"} -> manifests/qa/qa_summary.md')
+    if args.skip_rebuild:
+        print(f'\nOverall: {"FAIL" if qa.failed else "PASS"} (read-only; QA artifacts not rewritten)')
+    else:
+        write_summary(qa, ctx, bool(args.data_root and Path(args.data_root).is_dir()))
+        print(f'\nOverall: {"FAIL" if qa.failed else "PASS"} -> manifests/qa/qa_summary.md')
     raise SystemExit(1 if qa.failed else 0)
 
 
