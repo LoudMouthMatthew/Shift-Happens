@@ -129,6 +129,7 @@ class XGBoostBaseline:
         if (info.get('version') != 1 or info.get('feature_version') != FEATURE_VERSION
                 or info.get('feature_code_sha256') != sha256_file(ROOT/'src/baselines/features.py')
                 or info.get('feature_names') != feature_names()
+                or info.get('parameters') != PARAMETERS
                 or info.get('label_names') != label_columns() or len(info.get('models', [])) != len(label_columns())):
             raise ValueError('Baseline bundle schema/features/labels mismatch')
         result = cls(seed=info['seed'])
@@ -160,6 +161,7 @@ def cache_metadata(held_out_dataset, smoke):
                 data_config_sha256=sha256_file(ROOT/'configs/data.json'),
                 preprocessing_sha256=sha256_file(ROOT/'src/data/preprocessing.py'),
                 loader_sha256=sha256_file(ROOT/'src/data/loader.py'),
+                lead_masks_sha256=sha256_file(ROOT/'src/masking/lead_masks.py'),
                 feature_code_sha256=sha256_file(ROOT/'src/baselines/features.py'))
 
 
