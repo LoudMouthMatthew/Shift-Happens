@@ -3,20 +3,17 @@ stage: development
 seed: 42
 device: auto
 training:
-  epochs: null
-  batch_size: null
-  learning_rate: null
-  weight_decay: null
-  gradient_clip_norm: null
+  epochs: 30
+  batch_size: 64
+  learning_rate: null  # Chosen per architecture/rotation from the frozen two-candidate pilot budget.
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  optimizer: adamw
   monitor: mean_macro_auroc_5lead
   monitor_mode: max
   early_stopping_patience: 5
+  validation_lead_count: null  # Legacy single-lead field; production uses validation_lead_counts.
   validation_lead_counts: [12, 6, 4, 3, 2]
-  optimizer: adamw
-  batch_size: 64
-  weight_decay: 0.0001
-  gradient_clip_norm: 1.0
-  max_epochs: 30
 structured_lead_dropout:
   configurations: [12, 6, 4, 3, 2]
   probabilities: [0.2, 0.2, 0.2, 0.2, 0.2]
