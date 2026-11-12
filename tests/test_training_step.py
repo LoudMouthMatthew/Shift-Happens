@@ -160,12 +160,14 @@ def test_fit_lead_conditions_aggregates_monitor_and_restores_best_checkpoint(tmp
 
     history=t.fit_lead_conditions(
         [],[],epochs=3,validation_lead_counts=(12,6,4,3,2),
-        monitor="macro_auroc",monitor_mode="max",patience=None,
+        monitor="macro_auroc",aggregate_monitor_name="mean_macro_auroc_5lead",
+        monitor_mode="max",patience=None,
         checkpoint_path=checkpoint,
     )
 
     assert [round(row["monitor_value"],6) for row in history] == [0.4,0.5,0.45]
     assert [row["improved"] for row in history] == [True,True,False]
+    assert all(row["monitor"] == "mean_macro_auroc_5lead" for row in history)
     assert all(row["validation_lead_counts"] == [12,6,4,3,2] for row in history)
     assert history[1]["validation"]["6"]["macro_auroc"] == 0.60
     torch.testing.assert_close(t.model.fc.weight,torch.full_like(t.model.fc.weight,2.0))
@@ -173,7 +175,7 @@ def test_fit_lead_conditions_aggregates_monitor_and_restores_best_checkpoint(tmp
 
     payload=torch.load(checkpoint,map_location="cpu",weights_only=False)
     assert payload["best_metric"] == pytest.approx(0.5)
-    assert payload["metadata"]["selection_monitor"] == "mean_macro_auroc"
+    assert payload["metadata"]["selection_monitor"] == "mean_macro_auroc_5lead"
     assert payload["metadata"]["selection_lead_counts"] == [12,6,4,3,2]
 
 
