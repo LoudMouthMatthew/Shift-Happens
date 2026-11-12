@@ -156,7 +156,7 @@ class BaselineTests(unittest.TestCase):
                 read_features(path, self.rotation, self.meta, split='train', lead_count=12)
 
     def test_shuffled_feature_rows_align(self):
-        self.rewrite('train_12.npz', lambda v: v.update({key:v[key][::-1] for key in ('features','record_key','y_true','label_mask')}))
+        self.rewrite('train_12.npz', lambda v: v.update({key:v[key][::-1] for key in ('features','record_key','record_id','dataset_id','y_true','label_mask')}))
         x, _ = read_features(self.cache/'train_12.npz', self.rotation, self.meta, split='train', lead_count=12)
         np.testing.assert_array_equal(x, self.train_x)
 
