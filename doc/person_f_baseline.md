@@ -138,15 +138,16 @@ a new output directory. Raw hash checks can be slower but are retained here.
 
 ## Step 3: fixed baseline fit and verified evaluation
 
-The example policy is illustrative; agree the F1 policy before final experiments,
-and do not select it after inspecting test scores.
+The primary policy is frozen to per-lead validation thresholds. `shared-12` may be
+run only as an explicitly labeled sensitivity analysis and must not replace the
+primary result.
 
 ```bash
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -X faulthandler -m scripts.run_xgboost run \
   --holdout Ningbo --smoke --seed 42 \
   --feature-dir outputs/checkpoints/xgb_features_Ningbo_smoke \
   --output-dir outputs/checkpoints/xgb_Ningbo_smoke \
-  --threshold-policy shared-12
+  --threshold-policy per-lead
 ```
 
 Extraction and fitting are separate processes. The fitting command imports
