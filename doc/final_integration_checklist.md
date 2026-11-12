@@ -23,14 +23,14 @@ that expensive runs happen only after the methodology and interfaces are frozen.
 - [x] Final metric implementation defines AUROC, AUPRC, F1, and macro aggregation precisely.
 - [x] Undefined/single-class per-label metric behavior is explicit and tested.
 - [x] F1 threshold search/tie-breaking behavior is explicit and tested.
-- [x] Held-out/test evaluation path applies validation-derived thresholds only; final shared-12 vs per-lead policy remains to be frozen.
-- [x] Integrated XGBoost path fits on train only, derives F1 thresholds from validation only, and uses test only for evaluation. Final per-lead training interpretation remains to be frozen.
+- [x] Held-out/test evaluation uses per-lead validation-derived F1 thresholds as the primary policy; shared-12 is sensitivity-only.
+- [x] XGBoost methodology frozen to 20 lead-specific fits (4 rotations x 5 lead counts), with matching-lead train/val/test features.
 
 ### Experiment configuration
 - [x] Canonical 16 deep-training configurations are enumerated.
 - [ ] Production hyperparameters frozen separately for ResidualCNN and WaveformTransformer.
-- [ ] Structured lead-dropout probabilities frozen.
-- [ ] Validation lead count / early-stopping monitor frozen.
+- [x] Structured lead-dropout probabilities frozen uniformly at 0.20 for each of 12/6/4/3/2 leads.
+- [x] Checkpoint/early-stopping monitor frozen to mean validation macro AUROC across 12/6/4/3/2 leads for both deep strategies.
 - [ ] Batch size, learning rate, optimizer, weight decay, epochs/patience frozen.
 - [ ] Pilot decisions documented without consulting held-out/test performance.
 - [ ] Production training gate in scripts/train.py deliberately unlocked only after the above are complete.
@@ -83,8 +83,8 @@ change can plausibly invalidate the previously verified execution path.
 
 ### Pilot hyperparameter stage
 - [ ] Pilots use development train/val only.
-- [ ] Pilot search budget is defined in advance.
-- [ ] No held-out/test labels or metrics are inspected for model/hyperparameter decisions.
+- [x] Pilot search budget is defined in advance in `doc/final_methodology.md`: two learning-rate candidates per architecture/rotation, standard-training pilots only.
+- [x] Pilot protocol forbids held-out/test labels or metrics for model/hyperparameter decisions.
 - [ ] Final hyperparameters are frozen before production rotations.
 
 ### Production experiments
@@ -122,6 +122,13 @@ These checks were completed on integrated `STAG` commit
 - Integrated Ningbo XGBoost smoke: real feature extraction, train-only fitting,
   model reload, ten prediction bundles, identity/provenance, and evaluation all
   passed. This is engineering evidence only; it does not freeze the final
-  XGBoost per-lead training interpretation or F1 threshold policy.
+  historical XGBoost smoke design. Final production uses lead-specific fits and per-lead F1 thresholds as frozen in `doc/final_methodology.md`.
 - Repository tracked state was clean after verification. Frozen scientific
   artifacts were restored unchanged after discovering the QA write-side-effect.
+
+
+## D. Frozen methodology
+
+The authoritative final experiment choices are recorded in
+`doc/final_methodology.md`. They were frozen before production runs and before
+using held-out/test results for model-selection decisions.
