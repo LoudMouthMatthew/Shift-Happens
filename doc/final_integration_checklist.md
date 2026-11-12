@@ -121,8 +121,10 @@ These checks were completed on integrated `STAG` commit
   prediction identity, and zero-test-row loading.
 - Integrated Ningbo XGBoost smoke: real feature extraction, train-only fitting,
   model reload, ten prediction bundles, identity/provenance, and evaluation all
-  passed. This is engineering evidence only; it does not freeze the final
-  historical XGBoost smoke design. Final production uses lead-specific fits and per-lead F1 thresholds as frozen in `doc/final_methodology.md`.
+  passed under the pre-freeze 12-lead-trained engineering design. Those scores
+  remain historical engineering evidence only. Final production instead uses
+  lead-specific fits and per-lead F1 thresholds as frozen in
+  `doc/final_methodology.md`.
 - Repository tracked state was clean after verification. Frozen scientific
   artifacts were restored unchanged after discovering the QA write-side-effect.
 
