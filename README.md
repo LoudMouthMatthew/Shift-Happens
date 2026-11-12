@@ -24,13 +24,14 @@ match the original preprocessing outputs.
 checksum mismatch on all 12 leads. The index retains all 77,333 rows, with 75,724
 signal-eligible records. Person B should carry this exclusion into saved splits.
 
-**Current integration status (2026-11-11):** Person A/B/C/E audit repairs and
-Person D's waveform Transformer are integrated into `STAG`. The shared trainer,
-masked loss, reduced-lead masking, checkpointing, architecture-aware real-data
-smoke gate, and evaluation prediction contract are integrated. Residual CNN and
-waveform Transformer engineering smoke tests have passed on CPU and CUDA. Person F's
-metrics/XGBoost handoff remains in progress, so production training and final
-experiment execution intentionally remain gated.
+**Current integration status (2026-11-12):** Person A/B/C/D/E/F integration is
+complete on `STAG`. The shared trainer, masked loss, reduced-lead masking,
+checkpointing, prediction/evaluation contracts, metrics, and XGBoost baseline are
+integrated. On the exact integrated STAG head, the full local test suite passed,
+all 16 real-data CPU deep-model engineering smokes passed, and the integrated
+Ningbo XGBoost smoke completed with verified prediction identity/provenance.
+Production training and final experiment execution intentionally remain gated
+until the remaining methodology and pilot hyperparameters are frozen.
 
 See the [Person A loader guide](src/data/README.md) for dependencies, data paths,
 batch interfaces, test commands, a runnable preview example, and handoff details.
