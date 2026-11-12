@@ -38,7 +38,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r configs/requirements-data.txt
           python -m pip install pandas==3.1.1 scikit-learn==1.9.1
-          python -m pip install "PyYAML>=6,<7"
+          python -m pip install "PyYAML>=6,<7" "matplotlib>=3.8,<4" "xgboost>=1.7,<4"
 
       - name: Compile source and scripts
         run: python -m compileall -q src scripts
@@ -64,6 +64,18 @@ jobs:
           tests/test_training_rescnn_integration.py
           tests/test_transformer.py
           tests/test_experiment_matrix.py
+
+      - name: Run Person F metrics, evaluation, and baseline tests
+        env:
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          VECLIB_MAXIMUM_THREADS: "1"
+        run: >
+          python -m pytest -q
+          tests/test_metrics.py
+          tests/test_evaluation.py
+          tests/test_xgboost_baseline.py
 
       - name: Verify committed label/split artifacts
         run: python -m scripts.qa_splits --skip-rebuild
