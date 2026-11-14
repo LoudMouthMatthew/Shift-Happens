@@ -187,3 +187,28 @@ def test_fit_lead_conditions_rejects_nonfinite_or_duplicate_leads():
         t.fit_lead_conditions([],[],epochs=1)
     with pytest.raises(ValueError,match="nonempty and unique"):
         t.fit_lead_conditions([],[],epochs=1,validation_lead_counts=(12,12))
+
+
+def test_trainer_state_restore_normalizes_generator_state_to_cpu():
+    t=make("structured_lead_dropout")
+    state=t.state_dict()
+
+    class CapturingGenerator:
+        def __init__(self):
+            self.state=None
+        def set_state(self,value):
+            self.state=value
+
+    capture=CapturingGenerator()
+    t._lead_generator=capture
+    t.load_state_dict(state)
+
+    assert capture.state.device.type=="cpu"
+    assert capture.state.dtype==torch.uint8
+    torch.testing.assert_close(capture.state,state["lead_generator_state"])
+
+
+def test_trainer_state_restore_rejects_invalid_generator_state():
+    t=make("structured_lead_dropout")
+    with pytest.raises(TypeError,match="lead_generator_state"):
+        t.load_state_dict({"format_version":1,"lead_generator_state":[1,2,3]})
