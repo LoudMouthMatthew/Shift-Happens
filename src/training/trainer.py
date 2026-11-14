@@ -65,7 +65,13 @@ class Trainer:
     def load_state_dict(self,state:dict[str,Any])->None:
         if not state: return
         if state.get("format_version")!=1: raise ValueError("Unsupported trainer state")
-        self._lead_generator.set_state(state["lead_generator_state"])
+        generator_state=state.get("lead_generator_state")
+        if not isinstance(generator_state,Tensor) or generator_state.dtype!=torch.uint8:
+            raise TypeError("lead_generator_state must be a torch.uint8 Tensor")
+        # Checkpoint loading with map_location=self.device moves every tensor in the
+        # payload, including this CPU-generator RNG state, onto CUDA/MPS. A CPU
+        # torch.Generator requires its state to be a CPU ByteTensor.
+        self._lead_generator.set_state(generator_state.detach().cpu())
 
     @staticmethod
     def _extract(batch:dict[str,Any])->tuple[Tensor,Tensor,Tensor|None,Tensor|None]:
