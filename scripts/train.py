@@ -27,6 +27,7 @@ from src.evaluation.results import (
 from src.models.residual_cnn import ResidualCNN
 from src.models.waveform_transformer import WaveformTransformer
 from src.training.config import load_merged_config
+from src.training.checkpointing import load_checkpoint
 from src.training.losses import build_multilabel_loss
 from src.training.seed import seed_everything, seed_worker
 from src.training.trainer import Trainer, resolve_device
@@ -183,6 +184,7 @@ def main():
     parser.add_argument("--production-hparams", default="configs/production_hparams.json")
     parser.add_argument("--data-root", type=Path)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--device")
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--smoke", action="store_true")
@@ -257,7 +259,15 @@ def main():
     )
 
     output = args.output_dir
-    output.mkdir(parents=True, exist_ok=False)
+    if args.resume_from is None:
+        output.mkdir(parents=True, exist_ok=False)
+    else:
+        if not output.exists():
+            raise FileNotFoundError(f"Resume output directory does not exist: {output}")
+        if not args.resume_from.exists():
+            raise FileNotFoundError(f"Resume checkpoint does not exist: {args.resume_from}")
+        if not (output / "INCOMPLETE").exists():
+            raise RuntimeError("Refusing to resume a run that is not marked INCOMPLETE")
     incomplete = output / "INCOMPLETE"
     incomplete.write_text("Deep run incomplete; do not use this directory.\n")
 
@@ -276,9 +286,17 @@ def main():
         "threshold_policy": "per-lead" if args.mode == "production" else None,
     }
     config_path = output / "config.json"
-    config_path.write_text(json.dumps(resolved, indent=2, allow_nan=False) + "\n")
+    if args.resume_from is None:
+        config_path.write_text(json.dumps(resolved, indent=2, allow_nan=False) + "\n")
+    else:
+        if not config_path.exists():
+            raise FileNotFoundError(f"Resume config missing: {config_path}")
+        previous_config = json.loads(config_path.read_text())
+        if previous_config != resolved:
+            raise RuntimeError("Resume run config does not match the current invocation")
 
     checkpoint = output / "checkpoints" / "best.pt"
+    latest_checkpoint = output / "checkpoints" / "latest.pt"
     history = trainer.fit_lead_conditions(
         train_loader,
         val_loader,
@@ -289,6 +307,8 @@ def main():
         monitor_mode="max",
         patience=patience,
         checkpoint_path=checkpoint,
+        latest_checkpoint_path=latest_checkpoint,
+        resume_checkpoint_path=args.resume_from,
         checkpoint_config=resolved,
         checkpoint_metadata={
             "architecture": config["architecture"],
