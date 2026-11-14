@@ -236,8 +236,11 @@ class Trainer:
             raise ValueError("aggregate_monitor_name must be a nonempty string")
         best=None; stale=0; history=[]; start_epoch=1
         if resume_checkpoint_path is not None:
+            # Load resumable state through CPU so torch/global RNG and CPU
+            # generator states remain valid ByteTensors. load_state_dict moves
+            # model/optimizer tensors to their parameter devices as needed.
             payload=load_checkpoint(resume_checkpoint_path,model=self.model,optimizer=self.optimizer,
-                                    map_location=self.device,restore_rng=True)
+                                    map_location="cpu",restore_rng=True)
             if checkpoint_config is not None and payload.get("config")!=checkpoint_config:
                 raise RuntimeError("Resume checkpoint config does not match this run")
             expected_metadata=dict(checkpoint_metadata or {})
