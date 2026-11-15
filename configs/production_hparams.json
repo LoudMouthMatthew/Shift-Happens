@@ -3,7 +3,8 @@
   "status": "unfrozen",
   "learning_rates": {
     "residual_cnn": {
-      "Ningbo": 0.001
+      "Ningbo": 0.001,
+      "PTB-XL": 0.0003
     },
     "waveform_transformer": {
       "Ningbo": 0.0003
