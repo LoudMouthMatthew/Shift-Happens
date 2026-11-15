@@ -212,3 +212,58 @@ def test_trainer_state_restore_rejects_invalid_generator_state():
     t=make("structured_lead_dropout")
     with pytest.raises(TypeError,match="lead_generator_state"):
         t.load_state_dict({"format_version":1,"lead_generator_state":[1,2,3]})
+
+
+def test_fit_lead_conditions_resumes_from_latest_checkpoint(tmp_path):
+    leads=(12,6,4,3,2)
+    config={"run":"resume-test"}
+    metadata={"architecture":"test","training_strategy":"standard"}
+
+    def attach_deterministic_epoch_behavior(trainer):
+        with torch.no_grad():
+            trainer.model.fc.weight.zero_()
+            trainer.model.fc.bias.zero_()
+
+        def fake_train(_loader):
+            with torch.no_grad():
+                trainer.model.fc.weight.add_(1.0)
+                trainer.model.fc.bias.add_(1.0)
+            return {"loss":float(trainer.model.fc.weight.mean())}
+
+        def fake_validate(_loader,*,lead_count=12):
+            value=float(trainer.model.fc.weight.mean())
+            return {"loss":1.0,"macro_auroc":value}
+
+        trainer.train_epoch=fake_train
+        trainer.validate=fake_validate
+
+    first=make("standard")
+    attach_deterministic_epoch_behavior(first)
+    best=tmp_path/"best.pt"
+    latest=tmp_path/"latest.pt"
+
+    first_history=first.fit_lead_conditions(
+        [],[],epochs=2,validation_lead_counts=leads,
+        monitor="macro_auroc",aggregate_monitor_name="mean_macro_auroc_5lead",
+        monitor_mode="max",checkpoint_path=best,latest_checkpoint_path=latest,
+        checkpoint_config=config,checkpoint_metadata=metadata,
+        restore_best_at_end=False,
+    )
+    assert [row["epoch"] for row in first_history]==[1,2]
+
+    resumed=make("standard")
+    attach_deterministic_epoch_behavior(resumed)
+    resumed_history=resumed.fit_lead_conditions(
+        [],[],epochs=4,validation_lead_counts=leads,
+        monitor="macro_auroc",aggregate_monitor_name="mean_macro_auroc_5lead",
+        monitor_mode="max",checkpoint_path=best,latest_checkpoint_path=latest,
+        resume_checkpoint_path=latest,checkpoint_config=config,
+        checkpoint_metadata=metadata,restore_best_at_end=False,
+    )
+
+    assert [row["epoch"] for row in resumed_history]==[1,2,3,4]
+    assert [row["monitor_value"] for row in resumed_history]==pytest.approx([1.0,2.0,3.0,4.0])
+    payload=torch.load(latest,map_location="cpu",weights_only=False)
+    assert payload["epoch"]==4
+    assert payload["best_metric"]==pytest.approx(4.0)
+    assert [row["epoch"] for row in payload["trainer_state"]["fit_state"]["history"]]==[1,2,3,4]
