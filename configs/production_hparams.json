@@ -1,6 +1,13 @@
 {
   "version": 1,
   "status": "unfrozen",
-  "learning_rates": {},
-  "note": "Populate only after development-only pilot selection is complete for all architecture/rotation pairs."
+  "learning_rates": {
+    "residual_cnn": {
+      "Ningbo": 0.001
+    },
+    "waveform_transformer": {
+      "Ningbo": 0.0003
+    }
+  },
+  "note": "Development-only pilot selection in progress. Ningbo completed; remaining held-out rotations are not yet frozen."
 }
