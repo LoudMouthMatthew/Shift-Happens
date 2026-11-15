@@ -1,14 +1,19 @@
 {
   "version": 1,
-  "status": "unfrozen",
+  "status": "frozen",
   "learning_rates": {
     "residual_cnn": {
       "Ningbo": 0.001,
-      "PTB-XL": 0.0003
+      "PTB-XL": 0.0003,
+      "Georgia": 0.0003,
+      "Chapman-Shaoxing": 0.001
     },
     "waveform_transformer": {
-      "Ningbo": 0.0003
+      "Ningbo": 0.0003,
+      "PTB-XL": 0.0003,
+      "Georgia": 0.0003,
+      "Chapman-Shaoxing": 0.0003
     }
   },
-  "note": "Development-only pilot selection in progress. Ningbo completed; remaining held-out rotations are not yet frozen."
+  "note": "Frozen after development-only pilot selection using mean macro-AUROC across validation lead counts 12/6/4/3/2."
 }
