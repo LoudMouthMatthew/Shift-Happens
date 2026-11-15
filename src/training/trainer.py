@@ -1,6 +1,7 @@
 """Architecture-agnostic shared trainer for Shift-Happens."""
 from __future__ import annotations
 import inspect
+import time
 from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 from typing import Any, Literal
@@ -235,6 +236,7 @@ class Trainer:
         if not isinstance(aggregate_name,str) or not aggregate_name:
             raise ValueError("aggregate_monitor_name must be a nonempty string")
         best=None; stale=0; history=[]; start_epoch=1
+        elapsed_before=0.0
         if resume_checkpoint_path is not None:
             # Load resumable state through CPU so torch/global RNG and CPU
             # generator states remain valid ByteTensors. load_state_dict moves
@@ -253,6 +255,7 @@ class Trainer:
             fit_state=trainer_state.get("fit_state") or {}
             history=list(fit_state.get("history") or [])
             stale=int(fit_state.get("stale",0))
+            elapsed_before=float(fit_state.get("elapsed_seconds",0.0))
             best=payload.get("best_metric")
             start_epoch=int(payload["epoch"])+1
             if history and int(history[-1].get("epoch",-1))!=int(payload["epoch"]):
@@ -265,7 +268,9 @@ class Trainer:
                 if not isinstance(loader_state,Tensor) or loader_state.dtype!=torch.uint8:
                     raise TypeError("train_loader_generator_state must be a torch.uint8 Tensor")
                 loader_generator.set_state(loader_state.detach().cpu())
+        session_started=time.perf_counter()
         for epoch in range(start_epoch,epochs+1):
+            epoch_started=time.perf_counter()
             tr=self.train_epoch(train_loader)
             by_lead=self.validate_lead_conditions(validation_loader,lead_counts=leads)
             values=[]; summaries={}
@@ -279,10 +284,21 @@ class Trainer:
                 summaries[str(lead)]={"loss":float(val["loss"]),monitor:current}
             aggregate=float(sum(values)/len(values))
             improved=best is None or (monitor_mode=="min" and aggregate<best) or (monitor_mode=="max" and aggregate>best)
+            epoch_seconds=time.perf_counter()-epoch_started
+            elapsed_seconds=elapsed_before+(time.perf_counter()-session_started)
+            completed_epochs=len(history)+1
+            mean_epoch_seconds=(
+                sum(float(row.get("epoch_seconds",0.0)) for row in history)
+                + epoch_seconds
+            ) / completed_epochs
+            eta_seconds=max(0,epochs-epoch)*mean_epoch_seconds
+
             history.append({"epoch":epoch,"train_loss":tr["loss"],
                             "validation_lead_counts":list(leads),"validation":summaries,
                             "monitor":aggregate_name,"monitor_value":aggregate,
-                            "improved":improved})
+                            "improved":improved,
+                            "epoch_seconds":epoch_seconds,
+                            "elapsed_seconds":elapsed_seconds})
             if improved:
                 best=aggregate; stale=0
             else:
@@ -295,6 +311,7 @@ class Trainer:
             trainer_state["fit_state"]={
                 "history":history,
                 "stale":stale,
+                "elapsed_seconds":elapsed_seconds,
                 "train_loader_generator_state":(
                     loader_generator.get_state() if isinstance(loader_generator,torch.Generator) else None
                 ),
@@ -307,6 +324,18 @@ class Trainer:
                 save_checkpoint(latest_checkpoint_path,model=self.model,optimizer=self.optimizer,
                                 epoch=epoch,best_metric=best,config=checkpoint_config,
                                 metadata=metadata,trainer_state=trainer_state)
+
+            print(
+                f"Epoch {epoch}/{epochs} | "
+                f"train_loss={tr['loss']:.6f} | "
+                f"{aggregate_name}={aggregate:.6f} | "
+                f"best={float(best):.6f} | "
+                f"epoch={epoch_seconds/60:.1f}m | "
+                f"elapsed={elapsed_seconds/60:.1f}m | "
+                f"ETA(max)={eta_seconds/60:.1f}m | "
+                f"stale={stale}"
+            , flush=True)
+
             if patience is not None and not improved and stale>patience: break
         if restore_best_at_end and checkpoint_path is not None and best is not None:
             payload=load_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
