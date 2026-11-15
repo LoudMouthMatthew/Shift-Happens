@@ -213,6 +213,8 @@ class Trainer:
                             monitor:str="macro_auroc",aggregate_monitor_name:str|None=None,
                             monitor_mode:Literal["min","max"]="max",patience:int|None=None,
                             checkpoint_path:str|Path|None=None,
+                            latest_checkpoint_path:str|Path|None=None,
+                            resume_checkpoint_path:str|Path|None=None,
                             checkpoint_config=None,checkpoint_metadata=None,
                             restore_best_at_end:bool=True)->list[dict[str,Any]]:
         """Train with one checkpoint objective averaged across lead conditions.
@@ -232,8 +234,38 @@ class Trainer:
         aggregate_name=aggregate_monitor_name or f"mean_{monitor}"
         if not isinstance(aggregate_name,str) or not aggregate_name:
             raise ValueError("aggregate_monitor_name must be a nonempty string")
-        best=None; stale=0; history=[]
-        for epoch in range(1,epochs+1):
+        best=None; stale=0; history=[]; start_epoch=1
+        if resume_checkpoint_path is not None:
+            # Load resumable state through CPU so torch/global RNG and CPU
+            # generator states remain valid ByteTensors. load_state_dict moves
+            # model/optimizer tensors to their parameter devices as needed.
+            payload=load_checkpoint(resume_checkpoint_path,model=self.model,optimizer=self.optimizer,
+                                    map_location="cpu",restore_rng=True)
+            if checkpoint_config is not None and payload.get("config")!=checkpoint_config:
+                raise RuntimeError("Resume checkpoint config does not match this run")
+            expected_metadata=dict(checkpoint_metadata or {})
+            stored_metadata=payload.get("metadata") or {}
+            for key,value in expected_metadata.items():
+                if stored_metadata.get(key)!=value:
+                    raise RuntimeError(f"Resume checkpoint metadata mismatch for {key}")
+            trainer_state=payload.get("trainer_state") or {}
+            self.load_state_dict(trainer_state)
+            fit_state=trainer_state.get("fit_state") or {}
+            history=list(fit_state.get("history") or [])
+            stale=int(fit_state.get("stale",0))
+            best=payload.get("best_metric")
+            start_epoch=int(payload["epoch"])+1
+            if history and int(history[-1].get("epoch",-1))!=int(payload["epoch"]):
+                raise RuntimeError("Resume checkpoint history does not end at checkpoint epoch")
+            loader_state=fit_state.get("train_loader_generator_state")
+            loader_generator=getattr(train_loader,"generator",None)
+            if loader_state is not None:
+                if not isinstance(loader_generator,torch.Generator):
+                    raise RuntimeError("Resume checkpoint has DataLoader RNG state but loader has no generator")
+                if not isinstance(loader_state,Tensor) or loader_state.dtype!=torch.uint8:
+                    raise TypeError("train_loader_generator_state must be a torch.uint8 Tensor")
+                loader_generator.set_state(loader_state.detach().cpu())
+        for epoch in range(start_epoch,epochs+1):
             tr=self.train_epoch(train_loader)
             by_lead=self.validate_lead_conditions(validation_loader,lead_counts=leads)
             values=[]; summaries={}
@@ -253,14 +285,28 @@ class Trainer:
                             "improved":improved})
             if improved:
                 best=aggregate; stale=0
-                if checkpoint_path is not None:
-                    metadata=dict(checkpoint_metadata or {})
-                    metadata.update({"selection_monitor":aggregate_name,
-                                     "selection_lead_counts":list(leads)})
-                    save_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
-                                    epoch=epoch,best_metric=best,config=checkpoint_config,
-                                    metadata=metadata,trainer_state=self.state_dict())
-            else: stale+=1
+            else:
+                stale+=1
+            metadata=dict(checkpoint_metadata or {})
+            metadata.update({"selection_monitor":aggregate_name,
+                             "selection_lead_counts":list(leads)})
+            trainer_state=self.state_dict()
+            loader_generator=getattr(train_loader,"generator",None)
+            trainer_state["fit_state"]={
+                "history":history,
+                "stale":stale,
+                "train_loader_generator_state":(
+                    loader_generator.get_state() if isinstance(loader_generator,torch.Generator) else None
+                ),
+            }
+            if improved and checkpoint_path is not None:
+                save_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
+                                epoch=epoch,best_metric=best,config=checkpoint_config,
+                                metadata=metadata,trainer_state=trainer_state)
+            if latest_checkpoint_path is not None:
+                save_checkpoint(latest_checkpoint_path,model=self.model,optimizer=self.optimizer,
+                                epoch=epoch,best_metric=best,config=checkpoint_config,
+                                metadata=metadata,trainer_state=trainer_state)
             if patience is not None and not improved and stale>patience: break
         if restore_best_at_end and checkpoint_path is not None and best is not None:
             payload=load_checkpoint(checkpoint_path,model=self.model,optimizer=self.optimizer,
