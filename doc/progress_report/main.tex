@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2021}
+\icmltitlerunning{Shifts Happen: Progress Report}
+\begin{document}
+\twocolumn[
+\icmltitle{Shifts Happen: Understanding Reduced-Lead ECG Robustness Under Cross-Dataset Shift\\Progress Report}
+\begin{icmlauthorlist}
+\icmlauthor{Brandon Tsai}{}
+\icmlauthor{Chien (Aaron) Lee}{}
+\icmlauthor{Yifei Wang}{}
+\icmlauthor{Yinuo (Frank) Chen}{}
+\par\vspace{0.02in}
+\icmlauthor{Calvin Kwong [DEN]}{}
+\icmlauthor{Matthew Montoya [DEN]}{}
+\icmlauthor{Will Liao [DEN]}{}
+\end{icmlauthorlist}
+\vskip 0.2in
+]
+\begin{abstract}
+We are studying how reduced-lead ECG classification interacts with cross-dataset shift, comparing a residual CNN and a convolution-free waveform Transformer under standard and structured lead-dropout training. Since the proposal, we have implemented and integrated the data, label, split, model, training, and evaluation modules. The frozen dataset manifests contain 75,653 eligible recordings from four datasets. Both deep models have passed real-data engineering checks, and a historical Ningbo-held-out XGBoost smoke run produced preliminary evaluation results. However, these checks do not establish deep-model classification performance. Learning-rate selection, verification of the latest training orchestration, and the full production experiment matrix remain pending. This report distinguishes implemented functionality, documented verification, preliminary baseline evidence, and unfinished scientific experiments. Status is reported as of November 14, 2026.
+\end{abstract}
+
+\section{Introduction}
+Our research question remains: \emph{Under cross-dataset shift, how does reduced-lead ECG classification robustness vary across model families and diagnoses, and does structured lead-dropout training consistently improve it?} The PhysioNet/Computing in Cardiology Challenge 2021 motivates studying lead availability and unseen-dataset generalization together \cite{reyna2021challenge}. Our contribution is intended to be a controlled empirical comparison, rather than a new architecture or masking method.
+
+The proposal compares two deep-model families under two training strategies and four held-out rotations. Each selected checkpoint will be evaluated at 12, 6, 4, 3, and 2 leads. We retain this scope. Our work to date primarily establishes the implementation and reproducibility infrastructure needed to carry out the comparison. We do not yet claim that either model is more robust, that lead dropout improves performance, or that the full experiment grid is complete.
+
+\section{Implemented Pipeline and Experimental Design}
+\subsection{Data Ingestion and Preprocessing}
+The shared pipeline indexes PTB-XL, Georgia/G12EC, Chapman-Shaoxing, and Ningbo from the Challenge 2021 collection. PTB-XL is independently described by \citet{wagner2020ptbxl}. WFDB headers determine channel identity and physical scaling; the loader does not assume source channel order. All inputs follow the canonical order I, II, III, aVR, aVL, aVF, and V1--V6.
+
+The implemented preprocessing uses physical millivolts, per-record/per-lead median centering, 500 Hz sampling, and a common 10-second input. Short recordings are right-zero-padded to 5,000 samples and accompanied by a Boolean valid-time mask. The pipeline performs no implicit resampling, frequency filtering, or variance normalization. Invalid records are recorded in the manifest rather than silently skipped. Raw ECG files remain outside Git; manifests retain relative paths and waveform hashes for reproducibility.
+
+\begin{table}[ht]
+\caption{Dataset counts after signal QA and cross-dataset duplicate removal. Counts refer to recordings.}
+\label{tab:data}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Indexed & Excluded & Included\\
+\midrule
+PTB-XL & 21,837 & 1 & 21,836\\
+Georgia & 10,344 & 15 & 10,329\\
+Chapman-Shaoxing & 10,247 & 15 & 10,232\\
+Ningbo & 34,905 & 1,649 & 33,256\\
+\midrule
+Total & 77,333 & 1,680 & 75,653\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:data} summarizes the frozen included set. Signal QA excludes 1,609 recordings, and label/split QA excludes another 71 Ningbo recordings that duplicate Chapman-Shaoxing waveforms. The latter prevents exact copies from appearing in development and held-out data across sources. The included records retain traceable source identities.
+
+\subsection{Labels and Saved Splits}
+Label map v1 fixes four outputs in this order: normal sinus rhythm (NSR), sinus bradycardia (SB), sinus tachycardia (STach), and T-wave abnormality (TAb). NSR uses a project-specific harmonization rule: code 426783006 must be present without SB, STach, AF, or AFL codes. This rule addresses inconsistent rhythm co-occurrence across datasets and is not presented as the official Challenge definition. Records with none of the four labels remain all-zero targets; v1 uses no unknown-label masks.
+
+Four outer rotations reserve one dataset exclusively for testing. Saved development memberships use approximately 85.7\% training and 14.3\% validation records. Known PTB-XL patients and identical waveforms remain grouped. For datasets without reliable patient identifiers, record-level splitting plus exact-duplicate grouping is used; this cannot rule out unidentified repeated patients.
+
+\begin{table}[ht]
+\caption{Frozen full-data split sizes. Each rotation also has a fixed 700/150/150 train/validation/test smoke subset.}
+\label{tab:splits}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Held-out dataset & Train & Val. & Test\\
+\midrule
+PTB-XL & 46,128 & 7,689 & 21,836\\
+Georgia & 55,991 & 9,333 & 10,329\\
+Chapman-Shaoxing & 56,074 & 9,347 & 10,232\\
+Ningbo & 36,339 & 6,058 & 33,256\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+QA checks verify coverage, binary labels, duplicate/patient group isolation, held-out isolation, and manifest identity. The November 14 read-only audit passed the applicable committed-artifact checks; full artifact rebuilding and raw-data loader checks were not repeated in that audit. Training code consumes saved memberships and does not generate new splits.
+
+\subsection{Residual CNN}
+The CNN is a single 1D residual backbone informed by \citet{nejedly2021ensemble}. It intentionally omits the original ensemble, attention components, auxiliary output heads, and demographic inputs. A 32-channel stem uses kernel size 15 and stride 2, followed by four residual blocks with channel widths 64, 128, 256, and 256 and kernel size 9. Temporal max pooling, dropout of 0.2, and a linear layer produce four raw logits. The model has 2,459,076 trainable parameters at $K=4$.
+
+An optional time mask zeros padded input positions and excludes invalid stride-aligned positions from final max pooling. This does not eliminate padding effects on BatchNorm statistics or convolutional boundary receptive fields. Both architectures therefore continue to use the common preprocessing protocol. The CNN accepts $[B,12,T]$ and returns $[B,K]$ logits without an internal sigmoid.
+
+\subsection{Waveform Transformer}
+The second model follows the convolution-free representation family of \citet{natarajan2021waveform}. It divides all 12 leads into nonoverlapping 50-sample patches, projects each flattened patch linearly, and adds learned positional embeddings. Four pre-LayerNorm Transformer encoder layers use embedding dimension 128, eight heads, feed-forward width 256, and dropout 0.1. Valid-token mean pooling and a linear head produce logits with the same interface as the CNN.
+
+The Transformer has 620,420 trainable parameters at $K=4$. Invalid tokens are masked in attention and pooling. These are compact project-specific configurations, not exact reproductions of the cited systems. The unequal parameter counts are a limitation: the comparison contrasts model families at practical sizes rather than matched capacities.
+
+\subsection{Training, Lead Masks, and Evaluation}
+The integrated trainer supports masked BCE-with-logits loss, seeded training, standard and structured lead-dropout strategies, early stopping, checkpointing, and record-aligned predictions. Shared lead sets are: all 12 leads; six limb leads; I/II/III/V2; I/II/V2; and I/II. Unavailable channels are zeroed while the input remains 12-channel.
+
+The final methodology specifies uniform probability over the five configurations during structured training. Both strategies select checkpoints by the mean development-validation macro AUROC over all five lead conditions. F1 thresholds are fitted per diagnosis and per lead condition using validation predictions only, then applied unchanged to the corresponding held-out predictions. Evaluation implements macro/per-diagnosis AUROC, AUPRC as average precision, F1, result aggregation, and plots, with explicit handling of undefined single-class metrics.
+
+Following the proposal, the intended degradation measure is
+\begin{equation}
+\Delta\mathrm{AUROC}_{L}=\mathrm{AUROC}_{12}-\mathrm{AUROC}_{L}.
+\end{equation}
+The current evaluation code instead stores the signed change in the opposite direction. We flag this convention mismatch for correction or explicit reconciliation before final reporting. Table~\ref{tab:baseline} therefore reports raw metrics without a delta column.
+
+\section{Verification and Preliminary Results}
+\subsection{Engineering Verification}
+The CNN passed 44 dedicated tests covering shapes, gradients, optimizer updates, logits, mask semantics, and checkpoint behavior. A temporary A/B/C combination passed 78 tests using generated WFDB fixtures. Separately, two real PTB-XL training records from the Ningbo-held-out smoke manifest passed A's waveform-hash checks and CNN forward/backward, weight updates, and state reload consistency at batch sizes 1 and 2. These are numerical acceptance checks, not accuracy measurements.
+
+D's handoff documents real-batch Transformer acceptance, a same-batch CNN check, and earlier CPU/CUDA engineering validation. Integration records document 16 small real-data CPU smoke combinations spanning both models, both strategies, and four rotations. These smokes use tiny development subsets, not the complete 1,000-record scientific smoke dataset. Historical CUDA checks are also documented, with a nondeterministic attention-backward warning. We do not claim bit-for-bit GPU reproducibility.
+
+The latest reviewed integration snapshot is \texttt{STAG} commit \texttt{4490360}. A separate local audit obtained 255 passing tests and 33 passing subtests. Two additional tests were blocked by the audit environment: Python 3.10 lacks an API used by data preparation, and the local XGBoost library lacked OpenMP. The project CI targets Python 3.12; these failures are not evidence of incorrect scientific outputs. More importantly, recent changes to training orchestration and CUDA RNG restoration mean that earlier smoke records do not establish end-to-end acceptance of the latest execution path. That revalidation remains pending.
+
+\subsection{Historical XGBoost Smoke Results}
+The feature-based baseline uses fixed time-domain and spectral summaries followed by XGBoost \cite{chen2016xgboost}. F's handoff reports a completed real-data Ningbo-held-out smoke using 700 training, 150 validation, and 150 test recordings. Waveform hashes, model reload, predictions, metrics, and plots were checked. Table~\ref{tab:baseline} transcribes those documented preliminary results; the archived predictions were not independently recomputed for this report.
+
+\begin{table}[ht]
+\caption{Historical Ningbo-held-out XGBoost smoke, seed 42, 150 test records. This run used 12-lead training and shared-12 validation thresholds; it is not the final lead-specific baseline protocol.}
+\label{tab:baseline}
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+Leads & Macro AUROC & Macro AUPRC & Macro F1\\
+\midrule
+12 & 0.7619 & 0.4797 & 0.4367\\
+6  & 0.6944 & 0.3612 & 0.2848\\
+4  & 0.6997 & 0.4255 & 0.2939\\
+3  & 0.6796 & 0.4274 & 0.2322\\
+2  & 0.6215 & 0.3487 & 0.2713\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four classes had both positive and negative test examples. The 12-to-2-lead AUROC difference is 0.1404 on this subset. This is a descriptive observation from one seed and one small held-out dataset sample, not evidence of a general trend across datasets or diagnoses. The final baseline protocol now requires separate training for each rotation and lead count (20 fits) with matching-lead validation thresholds. The historical scores do not validate that revised protocol and should not be used as the final comparison against deep models.
+
+\textbf{Deep-model classification results remain pending.} No CNN/Transformer AUROC, AUPRC, F1, or comparison of lead-dropout benefits is reported here. Successful forward/backward and checkpoint checks demonstrate executable components, not learned robustness.
+
+\section{Progress Against the Catch-Up Plan}
+The bounded A--F implementation deliverables are present on the integration branch. A supplies ingestion and preprocessing; B supplies frozen labels, splits, and QA; C supplies the CNN and acceptance evidence; D supplies the Transformer and its checks; E's shared training infrastructure is integrated; and F supplies metrics, baseline, prediction contracts, and result tools.
+
+However, implementation completion is not equivalent to completing every catch-up gate. The complete deep-learning raw-data-to-training-to-held-out-metrics-to-plot smoke path on the latest code is not yet established by the evidence assembled here. The production learning-rate file remains explicitly unfrozen. A further audit found that the 16-command generator omits the training runner's required mode argument; its generated commands require synchronization with the updated interface before being described as launch-ready. Thus we report substantial pipeline progress, with full experiment readiness and deep-model preliminary results still incomplete.
+
+\section{Remaining Work and Limitations}
+The immediate priorities are to reconcile the delta-AUROC convention, synchronize experiment launch commands, and revalidate the latest CNN/Transformer execution path on the intended accelerator. Then development-only pilots will select learning rates from the predeclared candidates (CNN: $10^{-3}$ and $3\times10^{-4}$; Transformer: $3\times10^{-4}$ and $10^{-4}$). The plan selects settings per architecture and outer rotation using standard-training pilots, then shares the selected settings with structured training. Held-out results must not influence these decisions.
+
+After freezing production settings, the remaining scientific work is the 16 deep-training configurations, five-lead evaluation of each selected checkpoint, 20 lead-specific XGBoost fits, and aggregate/per-diagnosis analysis. Results must retain record identities, split/label hashes, exact code/configuration versions, and threshold provenance. The report and presentation must distinguish these future experiments from the historical engineering checks.
+
+Important limitations remain: annotation practices and label prevalence differ substantially by dataset; the NSR definition is project-specific; reliable patient IDs are unavailable for three datasets; the model sizes differ; and CNN padding can affect internal features even with masked pooling. No current result establishes the principal hypothesis that structured lead dropout consistently improves unseen-dataset robustness. Our present outcome is an implemented, substantially verified infrastructure plus preliminary baseline evidence, with the central deep-model comparison still pending.
+
+\bibliography{main}
+\bibliographystyle{icml2021}
+\end{document}

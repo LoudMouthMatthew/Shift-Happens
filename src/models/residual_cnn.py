@@ -83,9 +83,11 @@ class ResidualCNN(nn.Module):
         self.dropout = nn.Dropout(dropout)
         self.classifier = nn.Linear(previous, num_classes)
 
-    def forward(self, waveforms: torch.Tensor,
-                time_mask: torch.Tensor | None = None) -> torch.Tensor:
-        """Optional bool [B,T] valid-prefix mask from A; omitted means all valid.
+    def forward_features(self, waveforms: torch.Tensor,
+                         time_mask: torch.Tensor | None = None) -> torch.Tensor:
+        """Return pooled [B,D] features before classifier dropout.
+
+        Optional bool [B,T] valid-prefix mask from A; omitted means all valid.
 
         Padded input values are zeroed. At pooling, keep only feature positions
         whose stride-aligned input anchor is valid (ceil(valid_length / stride)).
@@ -111,7 +113,12 @@ class ResidualCNN(nn.Module):
             stride = 2 ** (len(self.blocks) + 1)
             feature_mask = time_mask[:, ::stride]
             features = features.masked_fill(~feature_mask[:, None, :], float('-inf'))
-        return self.classifier(self.dropout(self.pool(features).squeeze(-1)))
+        return self.pool(features).squeeze(-1)
+
+    def forward(self, waveforms: torch.Tensor,
+                time_mask: torch.Tensor | None = None) -> torch.Tensor:
+        """Return raw logits; the historical classifier/dropout path is unchanged."""
+        return self.classifier(self.dropout(self.forward_features(waveforms, time_mask)))
 
 
 def count_trainable_parameters(model: nn.Module) -> int:
