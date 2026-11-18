@@ -133,6 +133,10 @@ def _prepare(waveform, time_mask, lead_configuration, generator):
         batch_waveform = waveform
     batch_mask = _prepare_time_mask(time_mask, batch_waveform, is_single)
     configurations = _prepare_lead_configurations(lead_configuration, batch_waveform.shape[0], is_single)
+    # The scientific contract is mask -> perturb active leads -> reapply mask.
+    # Mask here before any perturbation; _finish re-applies the same official
+    # mask after perturbation so inactive leads are exactly zero at both edges.
+    batch_waveform = apply_lead_mask(batch_waveform, configurations)
     return batch_waveform, batch_mask, configurations, is_single
 
 

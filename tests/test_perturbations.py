@@ -108,6 +108,29 @@ def test_masked_leads_are_exactly_zero(function, lead_count):
     assert (result[:, masked_leads, :] == 0).all()
 
 
+def test_pipeline_masks_inactive_leads_before_first_perturbation(monkeypatch):
+    waveform = torch.ones(1, 12, 32)
+    time_mask = torch.ones(1, 32, dtype=torch.bool)
+    observed = {}
+
+    def inspect_first(example, valid_length, lead_count, generator, **parameters):
+        inactive = lead_mask(lead_count, device=example.device) == 0
+        observed["inactive_zero"] = bool((example[inactive] == 0).all())
+        return example.clone()
+
+    monkeypatch.setitem(PERTURBATIONS, "time_shift", inspect_first)
+    result = apply_perturbations(
+        waveform,
+        time_mask,
+        2,
+        make_generator(),
+        {"time_shift": {}},
+    )
+
+    assert observed == {"inactive_zero": True}
+    assert (result[:, 2:, :] == 0).all()
+
+
 @pytest.mark.parametrize("function", FUNCTIONS_AND_PIPELINE)
 def test_per_example_lead_configurations(function):
     waveform, time_mask = make_batch()
