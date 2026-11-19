@@ -2,18 +2,39 @@
 from __future__ import annotations
 import inspect
 import time
+from copy import deepcopy
 from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 from typing import Any, Literal
 import torch
 from torch import Tensor, nn
 from torch.optim import Optimizer
+from src.augmentation.perturbations import apply_perturbations
 from src.evaluation.contracts import validate_prediction_bundle
 from src.masking.lead_masks import DEFAULT_LEAD_CONFIGURATIONS, apply_lead_mask, sample_lead_configurations
 from src.training.checkpointing import load_checkpoint, save_checkpoint
 
 TrainingStrategy=Literal["standard","structured_lead_dropout"]
 MetricFn=Callable[...,dict[str,float]]
+
+
+def validate_augmentation_config(config:dict[str,Any]|None, seed:int|None)->dict[str,Any]|None:
+    """Validate/copy a perturbation mapping without advancing any training RNG."""
+    if config is None:
+        if seed is not None:
+            raise ValueError("augmentation_seed requires augmentation_config")
+        return None
+    if not isinstance(config,dict) or not config:
+        raise ValueError("augmentation_config must be a nonempty dict")
+    if type(seed) is not int or seed < 0:
+        raise ValueError("augmentation_seed must be an explicit non-negative int")
+    candidate=deepcopy(config)
+    validation_generator=torch.Generator(device="cpu").manual_seed(seed)
+    waveform=torch.zeros((1,12,2),dtype=torch.float32)
+    time_mask=torch.ones((1,2),dtype=torch.bool)
+    apply_perturbations(waveform,time_mask,12,validation_generator,candidate)
+    return candidate
+
 
 def resolve_device(device:str|torch.device="auto")->torch.device:
     if isinstance(device,torch.device): return device
@@ -33,7 +54,8 @@ class Trainer:
                  device:str|torch.device="auto", training_strategy:TrainingStrategy="standard",
                  lead_configurations:Sequence[int]=DEFAULT_LEAD_CONFIGURATIONS,
                  lead_probabilities:Sequence[float]|None=None, metric_fn:MetricFn|None=None,
-                 gradient_clip_norm:float|None=None, lead_sampling_seed:int|None=None):
+                 gradient_clip_norm:float|None=None, lead_sampling_seed:int|None=None,
+                 augmentation_config:dict[str,Any]|None=None, augmentation_seed:int|None=None):
         if training_strategy not in ("standard","structured_lead_dropout"):
             raise ValueError("Unknown training strategy")
         if gradient_clip_norm is not None and gradient_clip_norm<=0:
@@ -50,6 +72,11 @@ class Trainer:
         self.gradient_clip_norm=gradient_clip_norm
         self._lead_generator=torch.Generator(device="cpu")
         self._lead_generator.manual_seed(int(torch.initial_seed()) if lead_sampling_seed is None else int(lead_sampling_seed))
+        self.augmentation_config=validate_augmentation_config(augmentation_config,augmentation_seed)
+        self._augmentation_generator=None
+        if self.augmentation_config is not None:
+            self._augmentation_generator=torch.Generator(device="cpu")
+            self._augmentation_generator.manual_seed(int(augmentation_seed))
         params=inspect.signature(self.model.forward).parameters.values()
         signature=inspect.signature(self.model.forward).parameters
         self._accepts_time_mask="time_mask" in signature or any(p.kind==inspect.Parameter.VAR_KEYWORD for p in params)
@@ -61,18 +88,33 @@ class Trainer:
             raise ValueError("Optimizer parameters do not match the model after device placement. Move model to target device before constructing optimizer.")
 
     def state_dict(self)->dict[str,Any]:
-        return {"format_version":1,"lead_generator_state":self._lead_generator.get_state()}
+        state={"format_version":1,"lead_generator_state":self._lead_generator.get_state()}
+        if self._augmentation_generator is not None:
+            state["format_version"]=2
+            state["augmentation_generator_state"]=self._augmentation_generator.get_state()
+        return state
 
     def load_state_dict(self,state:dict[str,Any])->None:
         if not state: return
-        if state.get("format_version")!=1: raise ValueError("Unsupported trainer state")
+        version=state.get("format_version")
+        if version not in (1,2): raise ValueError("Unsupported trainer state")
         generator_state=state.get("lead_generator_state")
         if not isinstance(generator_state,Tensor) or generator_state.dtype!=torch.uint8:
             raise TypeError("lead_generator_state must be a torch.uint8 Tensor")
         # Checkpoint loading with map_location=self.device moves every tensor in the
-        # payload, including this CPU-generator RNG state, onto CUDA/MPS. A CPU
-        # torch.Generator requires its state to be a CPU ByteTensor.
+        # payload, including CPU-generator RNG state, onto CUDA/MPS. CPU
+        # torch.Generator instances require CPU ByteTensors.
         self._lead_generator.set_state(generator_state.detach().cpu())
+        if self._augmentation_generator is None:
+            if version==2:
+                raise RuntimeError("Trainer state contains augmentation RNG but augmentation is disabled")
+            return
+        if version!=2:
+            raise RuntimeError("Augmentation-enabled resume requires trainer state format_version 2")
+        augmentation_state=state.get("augmentation_generator_state")
+        if not isinstance(augmentation_state,Tensor) or augmentation_state.dtype!=torch.uint8:
+            raise TypeError("augmentation_generator_state must be a torch.uint8 Tensor")
+        self._augmentation_generator.set_state(augmentation_state.detach().cpu())
 
     @staticmethod
     def _extract(batch:dict[str,Any])->tuple[Tensor,Tensor,Tensor|None,Tensor|None]:
@@ -115,16 +157,31 @@ class Trainer:
                 if not bool((lm==1).all()): raise TypeError("Criterion does not support nontrivial label_mask") from exc
         return self.criterion(logits,y)
 
+    def _training_mask_with_configuration(self,x):
+        if self.training_strategy=="standard":
+            configuration=12
+        else:
+            configuration=sample_lead_configurations(
+                x.shape[0],configurations=self.lead_configurations,
+                probabilities=self.lead_probabilities,generator=self._lead_generator)
+        return apply_lead_mask(x,configuration),configuration
+
     def _training_mask(self,x):
-        if self.training_strategy=="standard": return apply_lead_mask(x,12)
-        configs=sample_lead_configurations(x.shape[0],configurations=self.lead_configurations,
-                                           probabilities=self.lead_probabilities,generator=self._lead_generator)
-        return apply_lead_mask(x,configs)
+        return self._training_mask_with_configuration(x)[0]
+
+    def _training_input(self,x,tm):
+        if self.augmentation_config is None:
+            # Preserve the historical no-augmentation path exactly.
+            return self._training_mask(x)
+        masked,configuration=self._training_mask_with_configuration(x)
+        assert self._augmentation_generator is not None
+        return apply_perturbations(masked,tm,configuration,self._augmentation_generator,
+                                   self.augmentation_config)
 
     def train_epoch(self,loader:Iterable[dict[str,Any]])->dict[str,float]:
         self.model.train(); total=0.; n=0
         for batch in loader:
-            x,y,tm,lm=self._prepare(batch); x=self._training_mask(x)
+            x,y,tm,lm=self._prepare(batch); x=self._training_input(x,tm)
             self.optimizer.zero_grad(set_to_none=True)
             logits=self._forward(x,tm)
             if logits.shape!=y.shape: raise ValueError("Model output must match labels [B,K]")

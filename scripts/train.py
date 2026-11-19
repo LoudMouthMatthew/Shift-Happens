@@ -26,10 +26,10 @@ from src.evaluation.results import (
 )
 from src.models.residual_cnn import ResidualCNN
 from src.models.waveform_transformer import WaveformTransformer
-from src.training.config import load_merged_config
+from src.training.config import load_merged_config, load_yaml
 from src.training.losses import build_multilabel_loss
 from src.training.seed import seed_everything, seed_worker
-from src.training.trainer import Trainer, resolve_device
+from src.training.trainer import Trainer, resolve_device, validate_augmentation_config
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT_LEARNING_RATES = {
@@ -155,6 +155,31 @@ def _make_loader(rows, *, data_root: Path, batch_size: int, shuffle: bool,
     )
 
 
+
+def _load_augmentation_training_config(path: Path, *, seed: int) -> dict:
+    if type(seed) is not int or seed < 0:
+        raise ValueError("--augmentation-seed must be an explicit non-negative int")
+    source = Path(path)
+    if not source.is_absolute():
+        source = ROOT / source
+    info = load_yaml(source)
+    expected = {"version", "name", "perturbations"}
+    if set(info) != expected:
+        raise ValueError(f"Augmentation config keys must be exactly {sorted(expected)}")
+    if info["version"] != 1:
+        raise ValueError("Unsupported augmentation config version")
+    if not isinstance(info["name"], str) or not info["name"].strip():
+        raise ValueError("Augmentation config name must be a nonempty string")
+    perturbations = validate_augmentation_config(info["perturbations"], seed)
+    return {
+        "version": 1,
+        "name": info["name"].strip(),
+        "seed": seed,
+        "config_sha256": sha256_file(source),
+        "perturbations": perturbations,
+    }
+
+
 def _prepare_config(args) -> tuple[dict, float]:
     default = Path(args.default_config)
     architecture = Path(args.architecture_config)
@@ -166,6 +191,19 @@ def _prepare_config(args) -> tuple[dict, float]:
     config["training_strategy"] = args.strategy
     config["holdout_dataset"] = args.holdout
     config["smoke"] = bool(args.smoke)
+    augmentation_path = getattr(args, "augmentation_config", None)
+    augmentation_seed = getattr(args, "augmentation_seed", None)
+    if augmentation_path is None:
+        if augmentation_seed is not None:
+            raise ValueError("--augmentation-seed requires --augmentation-config")
+    else:
+        if args.mode != "production":
+            raise ValueError("Augmentation training uses frozen production learning rates; pilot mode is not permitted")
+        if augmentation_seed is None:
+            raise ValueError("--augmentation-seed is required with --augmentation-config")
+        config["augmentation"] = _load_augmentation_training_config(
+            augmentation_path, seed=augmentation_seed
+        )
     _validate_frozen_methodology(config)
     learning_rate = _resolve_learning_rate(args, config)
     config["training"]["learning_rate"] = learning_rate
@@ -181,6 +219,10 @@ def main():
     parser.add_argument("--mode", choices=["pilot", "production"], required=True)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--production-hparams", default="configs/production_hparams.json")
+    parser.add_argument("--augmentation-config", type=Path,
+                        help="Optional reviewed augmentation YAML; production mode only")
+    parser.add_argument("--augmentation-seed", type=int,
+                        help="Explicit independent CPU RNG seed for augmentation")
     parser.add_argument("--data-root", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--resume-from", type=Path)
@@ -244,6 +286,7 @@ def main():
         )
 
     structured = config["structured_lead_dropout"]
+    augmentation = config.get("augmentation")
     trainer = Trainer(
         model=model,
         optimizer=optimizer,
@@ -255,6 +298,8 @@ def main():
         metric_fn=metric_fn,
         gradient_clip_norm=float(training["gradient_clip_norm"]),
         lead_sampling_seed=seed,
+        augmentation_config=(None if augmentation is None else augmentation["perturbations"]),
+        augmentation_seed=(None if augmentation is None else int(augmentation["seed"])),
     )
 
     output = args.output_dir
@@ -296,6 +341,20 @@ def main():
 
     checkpoint = output / "checkpoints" / "best.pt"
     latest_checkpoint = output / "checkpoints" / "latest.pt"
+    checkpoint_metadata = {
+        "architecture": config["architecture"],
+        "training_strategy": args.strategy,
+        "held_out_dataset": args.holdout,
+        "mode": args.mode,
+        "smoke": bool(args.smoke),
+    }
+    if augmentation is not None:
+        checkpoint_metadata["augmentation"] = {
+            "name": augmentation["name"],
+            "seed": int(augmentation["seed"]),
+            "config_sha256": augmentation["config_sha256"],
+        }
+
     history = trainer.fit_lead_conditions(
         train_loader,
         val_loader,
@@ -309,13 +368,7 @@ def main():
         latest_checkpoint_path=latest_checkpoint,
         resume_checkpoint_path=args.resume_from,
         checkpoint_config=resolved,
-        checkpoint_metadata={
-            "architecture": config["architecture"],
-            "training_strategy": args.strategy,
-            "held_out_dataset": args.holdout,
-            "mode": args.mode,
-            "smoke": bool(args.smoke),
-        },
+        checkpoint_metadata=checkpoint_metadata,
     )
     (output / "history.json").write_text(
         json.dumps(history, indent=2, allow_nan=False) + "\n"
@@ -331,6 +384,8 @@ def main():
         "best_mean_macro_auroc": float(best["monitor_value"]),
         "selected_checkpoint_validation": _scalar_validation(selected_validation),
     }
+    if augmentation is not None:
+        summary["augmentation"] = checkpoint_metadata["augmentation"]
 
     if args.mode == "pilot":
         (output / "pilot_summary.json").write_text(
@@ -376,7 +431,8 @@ def main():
     plot_results(
         rows,
         output / "evaluation" / "auroc_vs_leads.png",
-        title=f"{config['architecture']} — {args.strategy} — {args.holdout}",
+        title=(f"{config['architecture']} — {args.strategy} — {args.holdout}"
+               + ("" if augmentation is None else f" — augmentation:{augmentation['name']}")),
     )
     summary["n_test"] = int(len(test_rows))
     (output / "run_summary.json").write_text(
