@@ -157,23 +157,23 @@ class Trainer:
                 if not bool((lm==1).all()): raise TypeError("Criterion does not support nontrivial label_mask") from exc
         return self.criterion(logits,y)
 
-    def _training_mask_with_configuration(self,x):
+    def _training_mask(self,x):
+        # Historical no-augmentation implementation: keep this path unchanged.
+        if self.training_strategy=="standard": return apply_lead_mask(x,12)
+        configs=sample_lead_configurations(x.shape[0],configurations=self.lead_configurations,
+                                           probabilities=self.lead_probabilities,generator=self._lead_generator)
+        return apply_lead_mask(x,configs)
+
+    def _training_input(self,x,tm):
+        if self.augmentation_config is None:
+            return self._training_mask(x)
         if self.training_strategy=="standard":
             configuration=12
         else:
             configuration=sample_lead_configurations(
                 x.shape[0],configurations=self.lead_configurations,
                 probabilities=self.lead_probabilities,generator=self._lead_generator)
-        return apply_lead_mask(x,configuration),configuration
-
-    def _training_mask(self,x):
-        return self._training_mask_with_configuration(x)[0]
-
-    def _training_input(self,x,tm):
-        if self.augmentation_config is None:
-            # Preserve the historical no-augmentation path exactly.
-            return self._training_mask(x)
-        masked,configuration=self._training_mask_with_configuration(x)
+        masked=apply_lead_mask(x,configuration)
         assert self._augmentation_generator is not None
         return apply_perturbations(masked,tm,configuration,self._augmentation_generator,
                                    self.augmentation_config)
