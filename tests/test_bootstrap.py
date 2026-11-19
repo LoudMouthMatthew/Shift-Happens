@@ -335,7 +335,7 @@ class CompatibilityTests(BundleFixture):
 
     def test_parameter_validation_happens_before_loading(self):
         ref, cand = self.files['std', 'test', 2], self.files['struct', 'test', 2]
-        bad = [dict(kind='architecture'), dict(seed=True), dict(seed=-1), dict(seed=None),
+        bad = [dict(kind='invalid'), dict(seed=True), dict(seed=-1), dict(seed=None),
                dict(seed=1.5), dict(n_bootstrap=True), dict(n_bootstrap=0), dict(n_bootstrap=-5),
                dict(n_bootstrap=MIN_BOOTSTRAP - 1), dict(n_bootstrap=float(MIN_BOOTSTRAP)),
                dict(alpha=0), dict(alpha=1), dict(alpha=True), dict(alpha=float('nan')), dict(alpha=1.5)]

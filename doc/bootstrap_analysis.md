@@ -136,7 +136,7 @@ Mapping to the midterm report's wording:
   checkpoints**.
 - They do not include training randomness. Independent training seeds can differ
   by more than these intervals suggest.
-- They are not adjusted for the roughly 104 comparisons in the full matrix.
+- They are not adjusted for the 144 paired comparisons in one complete experiment-seed matrix.
   Do not read "the interval excludes 0" as a significance test, and do not
   describe any result as causal.
 - Held-out datasets differ in prevalence and annotation practice (see

@@ -9,6 +9,9 @@ manifest, never by row position. Labels and masks come from the manifest.
 
 Comparison kinds (roles are fixed by metadata; a wrong orientation raises):
 
+``architecture``
+    reference = ``rescnn``, candidate = ``waveform_transformer``; same
+    training strategy, held-out dataset, seed, smoke flag and lead count.
 ``strategy``
     reference = ``standard``, candidate = ``structured_lead_dropout``; same
     architecture, held-out dataset, seed, smoke flag and lead count.
