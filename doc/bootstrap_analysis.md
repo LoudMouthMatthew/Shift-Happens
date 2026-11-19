@@ -88,7 +88,7 @@ Compatibility rules. Any violation raises `ValueError` and writes nothing.
 | Reference | `architecture == 'rescnn'` | `training_strategy == 'standard'` | `lead_count == 12` |
 | Candidate | `architecture == 'waveform_transformer'` | `training_strategy == 'structured_lead_dropout'` | `lead_count` in 6/4/3/2 |
 | Must match | strategy, held-out dataset, seed, smoke flag, lead count, shared run settings/code provenance | architecture (not `xgboost`), held-out dataset, seed, smoke flag, lead count, resolved run config except strategy | the whole experiment record: architecture, strategy, held-out dataset, seed, smoke flag, checkpoint/config hash and config text |
-| Expected differences | architecture/model config and frozen architecture-specific LR | training strategy | lead count |
+| Expected differences | architecture/model config and **exact frozen architecture-specific LR**; model config must equal the checked-in architecture YAML | training strategy | lead count |
 | Must differ | checkpoint hash | checkpoint hash | lead count |
 | Records | exactly the manifest test rows, with identical labels and masks after alignment | same | same |
 
@@ -118,6 +118,7 @@ Compatibility rules. Any violation raises `ValueError` and writes nothing.
 - for each input: role, file name, sha256, lead count and full experiment metadata;
 - the rotation manifest sha256 and `label_map.json` sha256;
 - SHA256 hashes of the bootstrap, metric, and prediction-alignment implementation files;
+- SHA256 hashes of both frozen architecture YAMLs and `production_hparams.json`;
 - the label order and the resampling-unit definition;
 - RNG, interval and validity rules;
 - numpy and scikit-learn versions;

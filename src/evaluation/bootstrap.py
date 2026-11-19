@@ -46,6 +46,7 @@ import src.evaluation.metrics as metrics_module
 import src.evaluation.results as results_module
 from src.data.labels import LABELS_DIR
 from src.data.splits import SPLITS_DIR, label_columns, rotation_filename
+from src.training.config import load_yaml
 from src.evaluation.metrics import compute_metrics
 from src.evaluation.results import _rotation, align_predictions, load_predictions, sha256_file
 
@@ -56,6 +57,12 @@ CI_METHOD = 'percentile'
 MIN_BOOTSTRAP = 100
 MIN_VALID_REPLICATES = 2
 REDUCED_LEADS = (6, 4, 3, 2)
+ROOT = Path(__file__).resolve().parents[2]
+ARCHITECTURE_CONFIG_PATHS = {
+    'rescnn': ROOT / 'configs' / 'rescnn.yaml',
+    'waveform_transformer': ROOT / 'configs' / 'transformer.yaml',
+}
+PRODUCTION_HPARAMS_PATH = ROOT / 'configs' / 'production_hparams.json'
 BOOTSTRAP_COLUMNS = (
     'comparison_kind', 'held_out_dataset', 'evaluation_split', 'diagnosis', 'metric',
     'reference_architecture', 'reference_training_strategy', 'reference_lead_count',
@@ -124,6 +131,33 @@ def _normalized_architecture_config(experiment):
     return config
 
 
+
+def _validate_frozen_architecture_run(experiment):
+    architecture = experiment['architecture']
+    config = _parsed_config_or_text(experiment)
+    if not isinstance(config, dict):
+        raise ValueError('architecture comparison requires JSON resolved run config')
+    expected_architecture = 'residual_cnn' if architecture == 'rescnn' else 'waveform_transformer'
+    if config.get('architecture') != expected_architecture:
+        raise ValueError('architecture comparison run config has inconsistent architecture')
+    expected_model = load_yaml(ARCHITECTURE_CONFIG_PATHS[architecture]).get('model')
+    if config.get('model') != expected_model:
+        raise ValueError(f'{architecture} model config differs from the frozen architecture config')
+    hparams = json.loads(PRODUCTION_HPARAMS_PATH.read_text())
+    if hparams.get('version') != 1 or hparams.get('status') != 'frozen':
+        raise RuntimeError('Frozen production hyperparameter file is invalid')
+    expected_lr = float(hparams['learning_rates'][expected_architecture][experiment['held_out_dataset']])
+    training = config.get('training')
+    try:
+        actual_lr = float(training['learning_rate'])
+    except (TypeError, KeyError, ValueError) as exc:
+        raise ValueError('architecture comparison run config is missing training.learning_rate') from exc
+    if not np.isfinite(actual_lr) or actual_lr != expected_lr:
+        raise ValueError(
+            f'{architecture} learning rate {actual_lr} differs from frozen value {expected_lr}'
+        )
+
+
 def _check_roles(kind, reference, candidate):
     ref, cand = reference['metadata'], candidate['metadata']
     for role, meta in (('reference', ref), ('candidate', cand)):
@@ -131,6 +165,8 @@ def _check_roles(kind, reference, candidate):
             raise ValueError(f'{role} must be a held-out test bundle; validation bundles are not compared')
     a, b = ref['experiment'], cand['experiment']
     if kind == 'architecture':
+        _validate_frozen_architecture_run(a)
+        _validate_frozen_architecture_run(b)
         for key in ('training_strategy', 'held_out_dataset', 'seed', 'smoke'):
             if a[key] != b[key]:
                 raise ValueError(f'architecture comparison requires matching {key}')
@@ -315,6 +351,11 @@ def paired_bootstrap(reference_path, candidate_path, *, kind, seed, n_bootstrap=
             'src/evaluation/bootstrap.py': sha256_file(Path(__file__).resolve()),
             'src/evaluation/metrics.py': sha256_file(Path(metrics_module.__file__).resolve()),
             'src/evaluation/results.py': sha256_file(Path(results_module.__file__).resolve()),
+        },
+        frozen_config_sha256={
+            'configs/rescnn.yaml': sha256_file(ARCHITECTURE_CONFIG_PATHS['rescnn']),
+            'configs/transformer.yaml': sha256_file(ARCHITECTURE_CONFIG_PATHS['waveform_transformer']),
+            'configs/production_hparams.json': sha256_file(PRODUCTION_HPARAMS_PATH),
         },
         resample_unit=RESAMPLE_UNIT,
         resample_unit_definition='manifest group_id of held-out test rows; empty group_id = own record',

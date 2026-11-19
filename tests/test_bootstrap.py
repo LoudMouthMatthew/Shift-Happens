@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from src.data.splits import label_columns, load_rotation
+from src.training.config import load_yaml
 from src.evaluation.bootstrap import (BOOTSTRAP_COLUMNS, INTERPRETATION, MIN_BOOTSTRAP,
                                       bootstrap_arrays, draw_indices, paired_bootstrap,
                                       resample_units, write_bootstrap)
@@ -204,9 +205,9 @@ class CompatibilityTests(BundleFixture):
             'training': {'learning_rate': 0.001, 'batch_size': 64},
             'runtime': {'git_commit': 'a' * 40},
         }
-        res_cfg = dict(shared, architecture='residual_cnn', model={'kind': 'rescnn'})
+        res_cfg = dict(shared, architecture='residual_cnn', model=load_yaml('configs/rescnn.yaml')['model'])
         res_cfg['training'] = dict(shared['training'], learning_rate=0.001)
-        tf_cfg = dict(shared, architecture='waveform_transformer', model={'kind': 'transformer'})
+        tf_cfg = dict(shared, architecture='waveform_transformer', model=load_yaml('configs/transformer.yaml')['model'])
         tf_cfg['training'] = dict(shared['training'], learning_rate=0.0003)
         res = self.experiment('arch_res', 'standard', architecture='rescnn',
                               config_text=json.dumps(res_cfg, sort_keys=True))
@@ -224,6 +225,20 @@ class CompatibilityTests(BundleFixture):
                                                                 sort_keys=True))
         wrong_bundle = self.bundle('arch_tf_struct/test_2.npz', wrong_strategy, 'test', 2, p)
         self.assert_rejected('architecture', ref, wrong_bundle)
+        bad_lr = dict(tf_cfg)
+        bad_lr['training'] = dict(tf_cfg['training'], learning_rate=0.001)
+        bad_lr_exp = self.experiment('arch_tf_bad_lr', 'standard', architecture='waveform_transformer',
+                                     config_text=json.dumps(bad_lr, sort_keys=True))
+        bad_lr_bundle = self.bundle('arch_tf_bad_lr/test_2.npz', bad_lr_exp, 'test', 2, p)
+        self.assert_rejected('architecture', ref, bad_lr_bundle)
+
+        bad_model = dict(tf_cfg)
+        bad_model['model'] = dict(tf_cfg['model'], d_model=256)
+        bad_model_exp = self.experiment('arch_tf_bad_model', 'standard', architecture='waveform_transformer',
+                                        config_text=json.dumps(bad_model, sort_keys=True))
+        bad_model_bundle = self.bundle('arch_tf_bad_model/test_2.npz', bad_model_exp, 'test', 2, p)
+        self.assert_rejected('architecture', ref, bad_model_bundle)
+
         changed_shared = dict(tf_cfg)
         changed_shared['training'] = dict(tf_cfg['training'], batch_size=32)
         changed = self.experiment('arch_tf_changed', 'standard', architecture='waveform_transformer',
@@ -376,6 +391,14 @@ class OutputAndCliTests(BundleFixture):
         }
         self.assertEqual(set(meta['implementation_sha256']), expected_impl)
         for relative, digest in meta['implementation_sha256'].items():
+            self.assertEqual(digest, hashlib.sha256(Path(relative).read_bytes()).hexdigest())
+        expected_frozen = {
+            'configs/rescnn.yaml',
+            'configs/transformer.yaml',
+            'configs/production_hparams.json',
+        }
+        self.assertEqual(set(meta['frozen_config_sha256']), expected_frozen)
+        for relative, digest in meta['frozen_config_sha256'].items():
             self.assertEqual(digest, hashlib.sha256(Path(relative).read_bytes()).hexdigest())
         with self.assertRaises(FileExistsError):
             write_bootstrap(result, self.root / 'out')
