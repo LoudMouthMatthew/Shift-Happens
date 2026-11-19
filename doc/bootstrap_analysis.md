@@ -22,7 +22,7 @@ Tasking handoff > midterm report > proposal.
 |---|---|---|---|
 | D1 | "Person 2" in the request means post-midterm **Person B** (paired bootstrap). | Second entry in the handoff's A–F assignment map. | Assumption from user brief |
 | D2 | Scope is `strategy` and `lead` comparisons only. Architecture (ResCNN vs Transformer), XGBoost-vs-deep and F1 are out of scope. `COMPARISON_KINDS` is the explicit extension point. | The handoff names "matched strategy and lead-condition comparisons". | User decision; handoff |
-| D3 | Resampling is a **group-level cluster bootstrap** over the manifest `group_id` of the held-out test rows. A record with an empty `group_id` is its own cluster. Nothing else is offered, so there is no resampling-unit flag. | Repeat PTB-XL patients and exact-duplicate waveforms are correlated. Full PTB-XL test has 21,836 records in 18,867 groups, with 2,141 multi-record groups of up to 10 records. Georgia has 91 multi-record groups, Chapman-Shaoxing 13 and Ningbo 3. All smoke manifests are singleton-only. | User decision |
+| D3 | Resampling is a **group-level cluster bootstrap** over the manifest `group_id` of the held-out test rows. A record with an empty `group_id` is its own cluster. Nothing else is offered, so there is no resampling-unit flag. | Repeat PTB-XL patients and exact-duplicate waveforms are correlated. Full PTB-XL test has 21,836 records in 18,867 groups, with 2,141 multi-record groups of up to 10 records. Georgia has 91 multi-record groups, Chapman-Shaoxing 13 and Ningbo 3. All smoke manifests are singleton-only. | Post-task audit/design choice; frozen grouping semantics |
 | D4 | Bundles are paired by `record_key` only. Both are aligned to the frozen rotation manifest with `results.align_predictions`, then the record keys, labels and masks are compared explicitly. Labels always come from the manifest. | The handoff says never to pair by row position. Reusing the evaluator's alignment gives one definition of identity. | Handoff; `src/evaluation/results.py` |
 | D5 | Only `split == 'test'` bundles are accepted. Validation bundles are rejected. | The bootstrap reports held-out uncertainty and never feeds model, threshold or hyperparameter selection. | Handoff guardrail; `doc/final_methodology.md` §1 |
 | D6 | Metrics are macro and per-diagnosis **AUROC and AUPRC**, computed by the unchanged `metrics.compute_metrics`. F1 is excluded. | F1 depends on validation thresholds. Excluding it guarantees that the bootstrap cannot touch the threshold policy. | Handoff ("do not change threshold policy") |
@@ -32,7 +32,7 @@ Tasking handoff > midterm report > proposal.
 | D10 | Intervals are percentile intervals, `numpy.quantile(..., method='linear')`. Defaults are α = 0.05 and `n_bootstrap = 2000`. The output has no p-values or significance flags. | A simple, transparent interval. Avoids overstating results as hypothesis tests. | Handoff ("do not overstate") |
 | D11 | Undefined replicates raise by default. A macro value counts only when all K labels are defined in that replicate. `allow_degenerate=True` drops undefined replicates and reports `n_valid_replicates` on each row. A metric that is undefined on the full held-out set always raises. | `compute_metrics` averages macro over defined labels only. Mixing replicates with different denominators would bias the interval. | `src/evaluation/metrics.py` NaN policy |
 | D12 | The point estimate is the full-sample metric. It is guaranteed equal to the frozen evaluator's `results.csv` value, and a test enforces this. | One source of truth for reported numbers. | Consistency |
-| D13 | Intervals cover test-sample variability for **fixed** models only. They exclude training-seed variance, never pool seeds (a seed mismatch is rejected), and are not adjusted for multiple comparisons. | Seed 42 is the only complete seed. Seed-43 monitoring is operator-only. | Midterm §4.4; handoff |
+| D13 | Intervals cover test-sample variability for **fixed** models only. They exclude training-seed variance, never pool seeds (a seed mismatch is rejected), and are not adjusted for multiple comparisons. | Seed 42 and seed 43 each have the complete 16-run matrix; seed 44 has the planned 8-run PTB-XL/Ningbo follow-up. Bootstrap comparisons remain within one experiment seed. | Current run status; handoff |
 | D14 | Output goes to new files only: `bootstrap.csv` and `bootstrap.json` in a new directory that is never overwritten. The `results.csv` schema is untouched. | Same guarantee as `evaluate_files`. | Handoff guardrail |
 | D15 | `n_bootstrap` must be ≥ 100 (`MIN_BOOTSTRAP`). | Fewer replicates cannot support a 95% percentile interval. | Implementation |
 | D16 | Fewer than 2 valid replicates always raises, even with `allow_degenerate=True`. | `delta_se` needs at least two values. | Implementation |
@@ -44,8 +44,9 @@ Tasking handoff > midterm report > proposal.
 1. The handoff says "Midterm v5 says 9/16 core runs at its cutoff". The
    midterm PDF supplied with this task says **7 complete and the 8th in
    progress** (abstract, §3.3) and "the remaining nine runs" (§5). The supplied
-   file is also not named `_v5`, so confirm the version. The current state is
-   16/16 seed-42 core runs complete.
+   file is also not named `_v5`, so confirm the version. Current post-midterm
+   status is 16/16 for seed 42, 16/16 for seed 43, and the planned 8/8
+   PTB-XL/Ningbo follow-up for seed 44.
 2. `README.md` still says "the committed production-hyperparameter file
    remains explicitly `unfrozen`". `doc/final_integration_checklist.md` still
    leaves the hyperparameter-freeze and production-run items unchecked.
@@ -112,6 +113,7 @@ Compatibility rules. Any violation raises `ValueError` and writes nothing.
 - the kind and sign convention;
 - for each input: role, file name, sha256, lead count and full experiment metadata;
 - the rotation manifest sha256 and `label_map.json` sha256;
+- SHA256 hashes of the bootstrap, metric, and prediction-alignment implementation files;
 - the label order and the resampling-unit definition;
 - RNG, interval and validity rules;
 - numpy and scikit-learn versions;
@@ -127,8 +129,8 @@ Mapping to the midterm report's wording:
 - The intervals describe how much a metric or paired difference would move
   under resampling of the held-out test records, **for the fixed trained
   checkpoints**.
-- They do not include training randomness. A seed-43 rerun can differ by more
-  than these intervals suggest.
+- They do not include training randomness. Independent training seeds can differ
+  by more than these intervals suggest.
 - They are not adjusted for the roughly 104 comparisons in the full matrix.
   Do not read "the interval excludes 0" as a significance test, and do not
   describe any result as causal.
@@ -167,11 +169,13 @@ writes under its `--output-dir` (`scripts/train.py`).
 1. Use the exact commit that produced the run and record it.
 2. For each run, confirm that the input sha256 values in `bootstrap.json`
    appear in that run's `evaluation/evaluation.json` `prediction_files`.
-3. Run the strategy comparisons: 2 architectures × 4 held-out datasets × 5
-   leads = 40.
-4. Run the lead comparisons: 16 runs × 4 reduced leads = 64.
-5. Keep `--seed` fixed across the whole matrix so every comparison on a
-   held-out set shares its resamples.
+3. For one complete experiment seed, run the strategy comparisons: 2 architectures ×
+   4 held-out datasets × 5 leads = 40.
+4. For that same experiment seed, run the lead comparisons: 16 runs × 4 reduced
+   leads = 64. Run seed 42 and seed 43 as separate 104-comparison matrices; do not
+   pool them. Seed 44 supports the corresponding PTB-XL/Ningbo subset (52 comparisons).
+5. Keep the **bootstrap** `--seed` fixed across the whole matrix so every comparison
+   on a held-out set shares its resamples. This is separate from the experiment seed.
 
 ```sh
 SEED=2026

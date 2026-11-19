@@ -30,7 +30,7 @@ def main(argv=None):
                                   n_bootstrap=args.n_bootstrap, alpha=args.alpha,
                                   allow_degenerate=args.allow_degenerate)
         rows = write_bootstrap(result, args.output_dir)
-    except (ValueError, FileExistsError) as exc:
+    except (ValueError, OSError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 1
     for row in rows:

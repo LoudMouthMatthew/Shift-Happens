@@ -39,6 +39,8 @@ from pathlib import Path
 import numpy as np
 import sklearn
 
+import src.evaluation.metrics as metrics_module
+import src.evaluation.results as results_module
 from src.data.labels import LABELS_DIR
 from src.data.splits import SPLITS_DIR, label_columns, rotation_filename
 from src.evaluation.metrics import compute_metrics
@@ -86,6 +88,21 @@ def _check_parameters(kind, seed, n_bootstrap, alpha):
         raise ValueError('alpha must be a number strictly between 0 and 1')
 
 
+def _normalized_strategy_config(experiment):
+    """Return run config with only training_strategy normalized for a fair contrast."""
+    text = experiment["config_text"]
+    try:
+        config = json.loads(text)
+    except json.JSONDecodeError:
+        # Historical/synthetic metadata may not be JSON. In that case require
+        # exact config text rather than guessing how to normalize it.
+        return text
+    if not isinstance(config, dict):
+        return text
+    config["training_strategy"] = "__paired_strategy_comparison__"
+    return config
+
+
 def _check_roles(kind, reference, candidate):
     ref, cand = reference['metadata'], candidate['metadata']
     for role, meta in (('reference', ref), ('candidate', cand)):
@@ -103,6 +120,8 @@ def _check_roles(kind, reference, candidate):
                              'candidate=structured_lead_dropout')
         if ref['lead_count'] != cand['lead_count']:
             raise ValueError('strategy comparison requires matching lead_count')
+        if _normalized_strategy_config(a) != _normalized_strategy_config(b):
+            raise ValueError('strategy comparison requires matching run config except training_strategy')
         if a['checkpoint_sha256'] == b['checkpoint_sha256']:
             raise ValueError('standard and structured bundles cannot share a checkpoint')
     else:
@@ -259,6 +278,11 @@ def paired_bootstrap(reference_path, candidate_path, *, kind, seed, n_bootstrap=
                                          ('candidate', paths[1], cand_meta))],
         manifest_sha256=sha256_file(manifest),
         label_map_sha256=sha256_file(LABELS_DIR / 'label_map.json'),
+        implementation_sha256={
+            'src/evaluation/bootstrap.py': sha256_file(Path(__file__).resolve()),
+            'src/evaluation/metrics.py': sha256_file(Path(metrics_module.__file__).resolve()),
+            'src/evaluation/results.py': sha256_file(Path(results_module.__file__).resolve()),
+        },
         resample_unit=RESAMPLE_UNIT,
         resample_unit_definition='manifest group_id of held-out test rows; empty group_id = own record',
         n_records=boot['n_records'], n_resample_units=boot['n_resample_units'],

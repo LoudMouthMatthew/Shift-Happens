@@ -99,4 +99,6 @@ rather than copied wholesale from its older branch base.
 `src/evaluation/bootstrap.py` reads saved held-out `test` bundles through the
 same `load_predictions`/`align_predictions` path. It writes separate
 `bootstrap.csv`/`bootstrap.json` files and does not change the result schema,
-metrics or threshold policy above. See `doc/bootstrap_analysis.md`.
+metrics or threshold policy above. Strategy comparisons require matching resolved
+run configuration apart from `training_strategy`, and bootstrap provenance pins
+its metric/alignment implementation hashes. See `doc/bootstrap_analysis.md`.

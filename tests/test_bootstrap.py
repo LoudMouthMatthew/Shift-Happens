@@ -227,6 +227,37 @@ class CompatibilityTests(BundleFixture):
             with self.subTest(case=name):
                 self.assert_rejected('strategy', reference, candidate)
 
+    def test_strategy_requires_matching_run_config_except_strategy(self):
+        y = self.labels('test')
+        p = synthetic_probs(y, .4, 31)
+        shared = {
+            'seed': 42,
+            'training': {'learning_rate': 0.001},
+            'runtime': {'git_commit': 'a' * 40},
+        }
+        ref_cfg = dict(shared, training_strategy='standard')
+        cand_cfg = dict(shared, training_strategy='structured_lead_dropout')
+        ref_exp = self.experiment('cfg_std', 'standard', config_text=json.dumps(ref_cfg, sort_keys=True))
+        cand_exp = self.experiment('cfg_struct', 'structured_lead_dropout',
+                                   config_text=json.dumps(cand_cfg, sort_keys=True))
+        ref = self.bundle('cfg_std/test_2.npz', ref_exp, 'test', 2, p)
+        cand = self.bundle('cfg_struct/test_2.npz', cand_exp, 'test', 2, p)
+        self.run_boot('strategy', ref, cand)
+
+        changed_lr = dict(cand_cfg)
+        changed_lr['training'] = {'learning_rate': 0.003}
+        lr_exp = self.experiment('cfg_lr', 'structured_lead_dropout',
+                                 config_text=json.dumps(changed_lr, sort_keys=True))
+        lr_bundle = self.bundle('cfg_lr/test_2.npz', lr_exp, 'test', 2, p)
+        self.assert_rejected('strategy', ref, lr_bundle)
+
+        changed_commit = dict(cand_cfg)
+        changed_commit['runtime'] = {'git_commit': 'b' * 40}
+        commit_exp = self.experiment('cfg_commit', 'structured_lead_dropout',
+                                     config_text=json.dumps(changed_commit, sort_keys=True))
+        commit_bundle = self.bundle('cfg_commit/test_2.npz', commit_exp, 'test', 2, p)
+        self.assert_rejected('strategy', ref, commit_bundle)
+
     def test_lead_incompatibilities_rejected(self):
         p = synthetic_probs(self.labels('test'), .3, 9)
         other_config = self.experiment('cfg', 'standard', checkpoint=self.root / 'std/checkpoint',
@@ -299,6 +330,14 @@ class OutputAndCliTests(BundleFixture):
         self.assertEqual(meta['interpretation'], INTERPRETATION)
         self.assertEqual(meta['resample_unit'], 'group')
         self.assertEqual(meta['label_names'], label_columns())
+        expected_impl = {
+            'src/evaluation/bootstrap.py',
+            'src/evaluation/metrics.py',
+            'src/evaluation/results.py',
+        }
+        self.assertEqual(set(meta['implementation_sha256']), expected_impl)
+        for relative, digest in meta['implementation_sha256'].items():
+            self.assertEqual(digest, hashlib.sha256(Path(relative).read_bytes()).hexdigest())
         with self.assertRaises(FileExistsError):
             write_bootstrap(result, self.root / 'out')
 
@@ -321,6 +360,13 @@ class OutputAndCliTests(BundleFixture):
         self.assertEqual(wrong.returncode, 1)
         self.assertIn('error:', wrong.stderr)
         self.assertFalse((self.root / 'cli_wrong').exists())
+        missing = subprocess.run([sys.executable, '-m', 'scripts.bootstrap_compare', 'lead',
+                                  '--reference', str(self.root / 'missing.npz'), '--candidate', str(cand),
+                                  '--seed', '3', '--output-dir', str(self.root / 'cli_missing')],
+                                 capture_output=True, text=True)
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn('error:', missing.stderr)
+        self.assertFalse((self.root / 'cli_missing').exists())
 
 
 class EngineTests(unittest.TestCase):
