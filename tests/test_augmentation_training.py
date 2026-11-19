@@ -244,6 +244,11 @@ def test_augmented_uninterrupted_and_resumed_training_are_identical(tmp_path, st
         restore_best_at_end=False,
     )
 
+    payload = torch.load(split_latest, map_location="cpu", weights_only=False)
+    assert payload["format_version"] == 1
+    assert payload["trainer_state"]["format_version"] == 2
+    assert "augmentation_generator_state" in payload["trainer_state"]
+
     resumed = make_trainer(seed, strategy, augmentation, 901)
     resumed_train, resumed_val = loaders(seed)
     resumed_history = resumed.fit_lead_conditions(
