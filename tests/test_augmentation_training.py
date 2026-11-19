@@ -117,6 +117,26 @@ def test_disabled_path_preserves_v1_trainer_state():
     trainer.load_state_dict(state)
 
 
+
+
+@pytest.mark.parametrize("strategy", ["standard", "structured_lead_dropout"])
+def test_disabled_training_input_matches_historical_mask_path_exactly(strategy):
+    historical = make_trainer(strategy=strategy)
+    integrated = make_trainer(strategy=strategy)
+    x = torch.arange(4 * 12 * 16, dtype=torch.float32).reshape(4, 12, 16)
+    tm = torch.ones(4, 16, dtype=torch.bool)
+
+    expected = historical._training_mask(x)
+    actual = integrated._training_input(x, tm)
+
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    torch.testing.assert_close(
+        integrated.state_dict()["lead_generator_state"],
+        historical.state_dict()["lead_generator_state"],
+        rtol=0, atol=0,
+    )
+
+
 def test_augmentation_config_and_seed_validation():
     assert validate_augmentation_config(None, None) is None
     with pytest.raises(ValueError, match="requires augmentation_config"):

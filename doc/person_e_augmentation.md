@@ -37,7 +37,10 @@ explicitly required with `--augmentation-seed` and is serialized in
 - corruption of at most one available lead for at most 250 samples / 0.5 s.
 
 The larger hard limits in the perturbation library are a stress envelope and
-are not the initial augmentation-training configuration.
+are not the initial augmentation-training configuration. Every perturbation
+named in the selected config is applied once to every training example; there
+is no hidden per-example application probability. A different experiment may
+use a reviewed subset by supplying a different explicit config.
 
 ## Learning-rate / methodology guardrail
 
