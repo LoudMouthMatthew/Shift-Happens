@@ -46,7 +46,7 @@ from src.data.splits import SPLITS_DIR, label_columns, rotation_filename
 from src.evaluation.metrics import compute_metrics
 from src.evaluation.results import _rotation, align_predictions, load_predictions, sha256_file
 
-COMPARISON_KINDS = ('strategy', 'lead')
+COMPARISON_KINDS = ('architecture', 'strategy', 'lead')
 BOOTSTRAP_METRICS = ('auroc', 'auprc')  # threshold-free; F1 is deliberately excluded
 RESAMPLE_UNIT = 'group'
 CI_METHOD = 'percentile'
@@ -65,6 +65,8 @@ BOOTSTRAP_COLUMNS = (
     'n_records', 'n_resample_units', 'n_bootstrap', 'n_valid_replicates',
     'ci_level', 'ci_method', 'resample_unit', 'bootstrap_seed', 'experiment_seed')
 DELTA_CONVENTIONS = dict(
+    architecture=('metric(waveform_transformer) - metric(rescnn); same training strategy, '
+                  'held-out dataset, seed and lead count'),
     strategy=('metric(structured_lead_dropout) - metric(standard); same architecture, '
               'held-out dataset, seed and lead count'),
     lead='metric(L leads) - metric(12 leads); same checkpoint (sign as robustness.delta_auroc)')
@@ -88,18 +90,34 @@ def _check_parameters(kind, seed, n_bootstrap, alpha):
         raise ValueError('alpha must be a number strictly between 0 and 1')
 
 
-def _normalized_strategy_config(experiment):
-    """Return run config with only training_strategy normalized for a fair contrast."""
+def _parsed_config_or_text(experiment):
     text = experiment["config_text"]
     try:
         config = json.loads(text)
     except json.JSONDecodeError:
-        # Historical/synthetic metadata may not be JSON. In that case require
-        # exact config text rather than guessing how to normalize it.
         return text
+    return config if isinstance(config, dict) else text
+
+
+def _normalized_strategy_config(experiment):
+    """Normalize only training_strategy; every other resolved setting must match."""
+    config = _parsed_config_or_text(experiment)
     if not isinstance(config, dict):
-        return text
+        return config
     config["training_strategy"] = "__paired_strategy_comparison__"
+    return config
+
+
+def _normalized_architecture_config(experiment):
+    """Normalize only expected architecture-specific fields for a fair contrast."""
+    config = _parsed_config_or_text(experiment)
+    if not isinstance(config, dict):
+        return config
+    config["architecture"] = "__paired_architecture_comparison__"
+    config["model"] = "__architecture_specific_model__"
+    training = config.get("training")
+    if isinstance(training, dict):
+        training["learning_rate"] = "__architecture_specific_frozen_lr__"
     return config
 
 
@@ -109,7 +127,19 @@ def _check_roles(kind, reference, candidate):
         if meta['split'] != 'test':
             raise ValueError(f'{role} must be a held-out test bundle; validation bundles are not compared')
     a, b = ref['experiment'], cand['experiment']
-    if kind == 'strategy':
+    if kind == 'architecture':
+        for key in ('training_strategy', 'held_out_dataset', 'seed', 'smoke'):
+            if a[key] != b[key]:
+                raise ValueError(f'architecture comparison requires matching {key}')
+        if (a['architecture'], b['architecture']) != ('rescnn', 'waveform_transformer'):
+            raise ValueError('architecture comparison requires reference=rescnn and candidate=waveform_transformer')
+        if ref['lead_count'] != cand['lead_count']:
+            raise ValueError('architecture comparison requires matching lead_count')
+        if _normalized_architecture_config(a) != _normalized_architecture_config(b):
+            raise ValueError('architecture comparison requires matching shared run config')
+        if a['checkpoint_sha256'] == b['checkpoint_sha256']:
+            raise ValueError('architecture comparison cannot share a checkpoint')
+    elif kind == 'strategy':
         for key in ('architecture', 'held_out_dataset', 'seed', 'smoke'):
             if a[key] != b[key]:
                 raise ValueError(f'strategy comparison requires matching {key}')

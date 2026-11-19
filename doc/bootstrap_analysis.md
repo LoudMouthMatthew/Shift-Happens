@@ -21,7 +21,7 @@ Tasking handoff > midterm report > proposal.
 | # | Decision / assumption | Rationale | Source |
 |---|---|---|---|
 | D1 | "Person 2" in the request means post-midterm **Person B** (paired bootstrap). | Second entry in the handoff's A–F assignment map. | Assumption from user brief |
-| D2 | Scope is `strategy` and `lead` comparisons only. Architecture (ResCNN vs Transformer), XGBoost-vs-deep and F1 are out of scope. `COMPARISON_KINDS` is the explicit extension point. | The handoff names "matched strategy and lead-condition comparisons". | User decision; handoff |
+| D2 | Scope is `architecture`, `strategy`, and `lead` paired comparisons. XGBoost-vs-deep and F1 are out of scope. | Issue #15 explicitly targets architecture/strategy differences and requires reduced-lead plus standard-vs-structured comparisons. The two frozen deep architectures share held-out records and can be paired. | Current task issue #15 |
 | D3 | Resampling is a **group-level cluster bootstrap** over the manifest `group_id` of the held-out test rows. A record with an empty `group_id` is its own cluster. Nothing else is offered, so there is no resampling-unit flag. | Repeat PTB-XL patients and exact-duplicate waveforms are correlated. Full PTB-XL test has 21,836 records in 18,867 groups, with 2,141 multi-record groups of up to 10 records. Georgia has 91 multi-record groups, Chapman-Shaoxing 13 and Ningbo 3. All smoke manifests are singleton-only. | Post-task audit/design choice; frozen grouping semantics |
 | D4 | Bundles are paired by `record_key` only. Both are aligned to the frozen rotation manifest with `results.align_predictions`, then the record keys, labels and masks are compared explicitly. Labels always come from the manifest. | The handoff says never to pair by row position. Reusing the evaluator's alignment gives one definition of identity. | Handoff; `src/evaluation/results.py` |
 | D5 | Only `split == 'test'` bundles are accepted. Validation bundles are rejected. | The bootstrap reports held-out uncertainty and never feeds model, threshold or hyperparameter selection. | Handoff guardrail; `doc/final_methodology.md` §1 |
@@ -62,13 +62,16 @@ Tasking handoff > midterm report > proposal.
 ```python
 from src.evaluation.bootstrap import paired_bootstrap, write_bootstrap
 
-result = paired_bootstrap(reference_npz, candidate_npz, kind='strategy',  # or 'lead'
+result = paired_bootstrap(reference_npz, candidate_npz, kind='strategy',  # architecture/strategy/lead
                           seed=2026, n_bootstrap=2000, alpha=0.05,
                           allow_degenerate=False)          # nothing is written yet
 rows = write_bootstrap(result, 'outputs/metrics/bootstrap/<name>')    # new dir only
 ```
 
 ```sh
+python -m scripts.bootstrap_compare architecture \
+    --reference RUN_RESCNN/predictions/test_2.npz --candidate RUN_TRANSFORMER/predictions/test_2.npz \
+    --seed 2026 --output-dir OUT/architecture_standard_PTB-XL_2
 python -m scripts.bootstrap_compare strategy \
     --reference RUN_STD/predictions/test_2.npz --candidate RUN_STRUCT/predictions/test_2.npz \
     --seed 2026 --output-dir OUT/strategy_rescnn_PTB-XL_2
@@ -79,14 +82,15 @@ python -m scripts.bootstrap_compare lead \
 
 Compatibility rules. Any violation raises `ValueError` and writes nothing.
 
-| | `strategy` | `lead` |
-|---|---|---|
-| Split | both `test` | both `test` |
-| Reference | `training_strategy == 'standard'` | `lead_count == 12` |
-| Candidate | `training_strategy == 'structured_lead_dropout'` | `lead_count` in 6/4/3/2 |
-| Must match | architecture (not `xgboost`), held-out dataset, seed, smoke flag, lead count | the whole experiment record: architecture, strategy, held-out dataset, seed, smoke flag, checkpoint/config hash and config text |
-| Must differ | checkpoint hash | lead count |
-| Records | exactly the manifest test rows, with identical labels and masks after alignment | same |
+| | `architecture` | `strategy` | `lead` |
+|---|---|---|---|
+| Split | both `test` | both `test` | both `test` |
+| Reference | `architecture == 'rescnn'` | `training_strategy == 'standard'` | `lead_count == 12` |
+| Candidate | `architecture == 'waveform_transformer'` | `training_strategy == 'structured_lead_dropout'` | `lead_count` in 6/4/3/2 |
+| Must match | strategy, held-out dataset, seed, smoke flag, lead count, shared run settings/code provenance | architecture (not `xgboost`), held-out dataset, seed, smoke flag, lead count, resolved run config except strategy | the whole experiment record: architecture, strategy, held-out dataset, seed, smoke flag, checkpoint/config hash and config text |
+| Expected differences | architecture/model config and frozen architecture-specific LR | training strategy | lead count |
+| Must differ | checkpoint hash | checkpoint hash | lead count |
+| Records | exactly the manifest test rows, with identical labels and masks after alignment | same | same |
 
 ## 4. Output schema
 
@@ -121,7 +125,8 @@ Compatibility rules. Any violation raises `ValueError` and writes nothing.
 
 Mapping to the midterm report's wording:
 
-- "2L gain" = `delta` of a `strategy` comparison at `lead_count = 2`.
+- architecture contrast = `delta = metric(Transformer) − metric(ResCNN)` at matched strategy/lead/rotation/seed;
+- "2L gain" = `delta` of a `strategy` comparison at `lead_count = 2`;
 - "12-to-L drop" = `−delta` of a `lead` comparison.
 
 ## 5. Interpretation limits
@@ -169,16 +174,27 @@ writes under its `--output-dir` (`scripts/train.py`).
 1. Use the exact commit that produced the run and record it.
 2. For each run, confirm that the input sha256 values in `bootstrap.json`
    appear in that run's `evaluation/evaluation.json` `prediction_files`.
-3. For one complete experiment seed, run the strategy comparisons: 2 architectures ×
+3. For one complete experiment seed, run the architecture comparisons: 2 strategies ×
    4 held-out datasets × 5 leads = 40.
-4. For that same experiment seed, run the lead comparisons: 16 runs × 4 reduced
-   leads = 64. Run seed 42 and seed 43 as separate 104-comparison matrices; do not
-   pool them. Seed 44 supports the corresponding PTB-XL/Ningbo subset (52 comparisons).
-5. Keep the **bootstrap** `--seed` fixed across the whole matrix so every comparison
+4. Run the strategy comparisons: 2 architectures × 4 held-out datasets × 5 leads = 40.
+5. Run the lead comparisons: 16 runs × 4 reduced leads = 64. A complete seed therefore
+   has 144 paired comparisons. Run seed 42 and seed 43 separately; do not pool them.
+   Seed 44 supports the corresponding PTB-XL/Ningbo subset (72 comparisons).
+6. Keep the **bootstrap** `--seed` fixed across the whole matrix so every comparison
    on a held-out set shares its resamples. This is separate from the experiment seed.
 
 ```sh
 SEED=2026
+for held in PTB-XL Georgia Chapman-Shaoxing Ningbo; do
+  for strategy in standard structured_lead_dropout; do
+    RES=RUNS/rescnn_${strategy}_${held}; TF=RUNS/waveform_transformer_${strategy}_${held}
+    for L in 12 6 4 3 2; do
+      python -m scripts.bootstrap_compare architecture --seed $SEED \
+        --reference $RES/predictions/test_$L.npz --candidate $TF/predictions/test_$L.npz \
+        --output-dir OUT/architecture_${strategy}_${held}_$L
+    done
+  done
+done
 for arch in rescnn waveform_transformer; do
   for held in PTB-XL Georgia Chapman-Shaoxing Ningbo; do
     STD=RUNS/${arch}_standard_${held}; STRUCT=RUNS/${arch}_structured_lead_dropout_${held}
@@ -201,5 +217,7 @@ done
 `RUNS/<arch>_<strategy>_<held-out>` is a placeholder for the operator's real
 run directories. Measured cost on one CPU thread at `n_bootstrap = 2000` is
 about 250 s per Ningbo comparison (33,256 records) and scales roughly linearly
-with record count. That is about 4 CPU-hours for all 104 comparisons. The
-comparisons are independent, so they can run as parallel processes.
+with record count. There are 144 comparisons per complete experiment seed after
+including architecture contrasts. Comparisons are independent, so they can run
+as parallel processes; actual wall-clock/CPU cost should be measured on the
+operator environment rather than inferred from one dataset alone.

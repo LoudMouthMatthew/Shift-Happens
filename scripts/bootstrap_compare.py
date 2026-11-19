@@ -1,7 +1,8 @@
 """Paired bootstrap of two saved held-out test bundles: python -m scripts.bootstrap_compare --help.
 
-strategy: --reference = standard run's test_<L>.npz, --candidate = structured run's test_<L>.npz
-lead:     --reference = a run's test_12.npz,          --candidate = the same run's test_<L>.npz
+architecture: --reference = ResCNN test_<L>.npz,       --candidate = Transformer test_<L>.npz
+strategy:     --reference = standard run's test_<L>.npz, --candidate = structured run's test_<L>.npz
+lead:         --reference = a run's test_12.npz,          --candidate = the same run's test_<L>.npz
 delta = candidate - reference. Resampling is fixed to manifest group_id clusters.
 Intervals cover held-out test-sample variability for fixed models only; see
 doc/bootstrap_analysis.md before interpreting them.

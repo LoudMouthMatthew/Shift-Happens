@@ -192,6 +192,45 @@ class CompatibilityTests(BundleFixture):
             write_bootstrap(self.run_boot(kind, reference, candidate), output)
         self.assertFalse(output.exists())
 
+
+    def test_architecture_comparison_and_incompatibilities(self):
+        y = self.labels('test')
+        p = synthetic_probs(y, .41, 77)
+        shared = {
+            'seed': 42,
+            'training_strategy': 'standard',
+            'holdout_dataset': 'Ningbo',
+            'smoke': True,
+            'training': {'learning_rate': 0.001, 'batch_size': 64},
+            'runtime': {'git_commit': 'a' * 40},
+        }
+        res_cfg = dict(shared, architecture='residual_cnn', model={'kind': 'rescnn'})
+        res_cfg['training'] = dict(shared['training'], learning_rate=0.001)
+        tf_cfg = dict(shared, architecture='waveform_transformer', model={'kind': 'transformer'})
+        tf_cfg['training'] = dict(shared['training'], learning_rate=0.0003)
+        res = self.experiment('arch_res', 'standard', architecture='rescnn',
+                              config_text=json.dumps(res_cfg, sort_keys=True))
+        tf = self.experiment('arch_tf', 'standard', architecture='waveform_transformer',
+                             config_text=json.dumps(tf_cfg, sort_keys=True))
+        ref = self.bundle('arch_res/test_2.npz', res, 'test', 2, p)
+        cand = self.bundle('arch_tf/test_2.npz', tf, 'test', 2, p)
+        self.run_boot('architecture', ref, cand)
+
+        with self.assertRaisesRegex(ValueError, 'reference=rescnn'):
+            self.run_boot('architecture', cand, ref)
+        wrong_strategy = self.experiment('arch_tf_struct', 'structured_lead_dropout',
+                                         architecture='waveform_transformer',
+                                         config_text=json.dumps(dict(tf_cfg, training_strategy='structured_lead_dropout'),
+                                                                sort_keys=True))
+        wrong_bundle = self.bundle('arch_tf_struct/test_2.npz', wrong_strategy, 'test', 2, p)
+        self.assert_rejected('architecture', ref, wrong_bundle)
+        changed_shared = dict(tf_cfg)
+        changed_shared['training'] = dict(tf_cfg['training'], batch_size=32)
+        changed = self.experiment('arch_tf_changed', 'standard', architecture='waveform_transformer',
+                                  config_text=json.dumps(changed_shared, sort_keys=True))
+        changed_bundle = self.bundle('arch_tf_changed/test_2.npz', changed, 'test', 2, p)
+        self.assert_rejected('architecture', ref, changed_bundle)
+
     def test_strategy_incompatibilities_rejected(self):
         y = self.labels('test')
         p = synthetic_probs(y, .4, 5)
