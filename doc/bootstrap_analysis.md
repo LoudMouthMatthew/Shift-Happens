@@ -26,7 +26,7 @@ Tasking handoff > midterm report > proposal.
 | D4 | Bundles are paired by `record_key` only. Both are aligned to the frozen rotation manifest with `results.align_predictions`, then the record keys, labels and masks are compared explicitly. Labels always come from the manifest. | The handoff says never to pair by row position. Reusing the evaluator's alignment gives one definition of identity. | Handoff; `src/evaluation/results.py` |
 | D5 | Only `split == 'test'` bundles are accepted. Validation bundles are rejected. | The bootstrap reports held-out uncertainty and never feeds model, threshold or hyperparameter selection. | Handoff guardrail; `doc/final_methodology.md` §1 |
 | D6 | Metrics are macro and per-diagnosis **AUROC and AUPRC**, computed by the unchanged `metrics.compute_metrics`. F1 is excluded. | F1 depends on validation thresholds. Excluding it guarantees that the bootstrap cannot touch the threshold policy. | Handoff ("do not change threshold policy") |
-| D7 | `delta = candidate − reference`. For `strategy` that is structured − standard. For `lead` it is AUROC_L − AUROC_12, so a negative value means degradation. | This matches `robustness.delta_auroc` and the raw result files. The midterm report's positive "12-to-L drop" is the negative of this; see §4. | Code over prose |
+| D7 | `delta = candidate − reference`. For `architecture` that is Transformer − ResCNN; for `strategy` it is structured − standard; for `lead` it is metric_L − metric_12, so a negative lead delta means degradation. | Lead AUROC matches `robustness.delta_auroc` and the raw result files. The midterm report's positive "12-to-L drop" is the negative of the lead delta; see §4. | Code over prose |
 | D8 | Roles are fixed by metadata. A wrong orientation raises instead of being silently swapped. | The handoff asks that incompatible inputs fail loudly. Fixed roles make every delta's sign unambiguous. | Handoff |
 | D9 | The RNG is `numpy.random.PCG64(seed)`. `seed` is a required, explicit non-negative int; bool is rejected and there is no default. Each replicate is one sequential draw of `n_resample_units` clusters. The bootstrap seed is separate from the experiment seed, and both are recorded. | Fixed-seed reproducibility, independent of memory or chunking. Comparisons on the same held-out set with the same seed reuse identical resamples (common random numbers). | Handoff |
 | D10 | Intervals are percentile intervals, `numpy.quantile(..., method='linear')`. Defaults are α = 0.05 and `n_bootstrap = 2000`. The output has no p-values or significance flags. | A simple, transparent interval. Avoids overstating results as hypothesis tests. | Handoff ("do not overstate") |
@@ -99,7 +99,7 @@ Compatibility rules. Any violation raises `ValueError` and writes nothing.
 
 | Column | Meaning |
 |---|---|
-| `comparison_kind` | `strategy` or `lead` |
+| `comparison_kind` | `architecture`, `strategy`, or `lead` |
 | `held_out_dataset`, `evaluation_split` | rotation; always `test` |
 | `diagnosis`, `metric` | `y_NSR`/`y_SB`/`y_STach`/`y_TAb`/`macro`; `auroc`/`auprc` |
 | `reference_*`, `candidate_*` | `architecture`, `training_strategy`, `lead_count`, `checkpoint_sha256` of each side |
