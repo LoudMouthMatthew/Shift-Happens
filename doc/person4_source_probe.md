@@ -183,33 +183,54 @@ Run BOTH test files, including actual C integration when its code/torch exist:
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -X faulthandler -m unittest discover -s tests -p 'test_source_probe*.py' -v
 ```
 
-Then run the required COMPLETE offline suite in the pinned environment, after
-C's merge/rebase; do not treat targeted tests as satisfying this gate:
+Run the COMPLETE offline suite in the pinned environment with C integrated.
+Repeat these gates on the STAG-based branch after the dependency merges:
 
 ```bash
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m pytest -q --disable-socket tests
 python -m scripts.qa_splits --skip-rebuild
 ```
 
-Authoring runtime: Python 3.12.14, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0.
-Core: 31 tests PASSED. Two actual CNN/Transformer embedding tests SKIPPED because
-torch is absent. They cover C extraction, real synthetic checkpoint save/reload,
-all five leads, ignored source/diagnosis metadata, copy isolation and state/input
-preservation when dependencies exist. Existing full offline suite NOT RUN:
-pytest, pytest-socket, torch, WFDB and XGBoost are absent; attempting pytest
-installation returned no available distribution. No neural-runtime stubs were
-substituted and no real ECG, production checkpoint or GCS run was performed.
+### Local integration verification: 2026-11-20
+
+Operator-reported verification used temporary integration commit ca151b9 on
+verify/person4-embeddings, combining the Person 4 implementation with C's
+feature/embedding-interface branch. This does not establish integration into
+STAG: after the operator's latest git fetch, origin/STAG still lacks
+src/models/embeddings.py.
+
+Runtime: native macOS arm64, Python 3.12.16; repository pins installed include
+NumPy 2.5.4, SciPy 1.18.1, pandas 3.1.1, scikit-learn 1.9.1, torch 2.15.0,
+WFDB 4.3.1 and pytest 9.2.0. Additional verification dependencies include
+XGBoost 3.4.1 and pytest-socket 0.8.1. The missing macOS OpenMP runtime was
+installed in the ARM Conda environment; no baseline source change was needed.
+
+- Targeted source-probe unittest discovery: 33 tests PASSED, zero skips.
+  Both actual CNN and Transformer embedding integrations passed across all
+  five official lead conditions using synthetic waveforms and checkpoints.
+- Complete offline pytest suite with --disable-socket: 319 tests and 116
+  subtests PASSED, 66 warnings, in 74.75 seconds; no failures.
+- Read-only split QA with --skip-rebuild: overall PASS. Rebuild determinism
+  was skipped by request; raw-data loader smoke was skipped because no data
+  root was supplied. These two checks are not claimed as newly verified.
+
+The original authoring environment ran the 31 core tests but lacked the neural
+runtime. The operator verification above supersedes that earlier integration
+and full-suite test limitation. No real-ECG source-probe extraction, production
+checkpoint verification, production probe result or GCS run is claimed.
 
 An independent audit reviewed leakage, identity, provenance, numeric/path handling
 and original-file preservation. It found an original-runtime hash consistency gap,
 which was fixed and covered by regression tests. Every original source/artifact
 file remains byte-for-byte identical to the supplied assigned-branch ZIP.
 
-Remaining before final handoff: review/merge C PR #21, rebase on STAG, run the two
-genuine embedding tests plus full offline suite and QA gate in the pinned runtime,
-obtain operator real-checkpoint/ECG verification, then PR to STAG with exact test
-results and interpretation limits. Do not claim real source-identifiability
-findings from the synthetic fixtures.
+A draft PR from feature/memorization-analysis to STAG can now be reviewed,
+with an explicit dependency on C PR #21. Keep the six-file Person 4 scope; the
+temporary verification merge is not part of this PR. After C's API reaches STAG,
+integrate current STAG and repeat the targeted tests, complete offline suite and
+read-only QA on the resulting branch before marking the PR ready. Operator-owned
+real-checkpoint/ECG verification remains pending. Do not claim real
+source-identifiability findings from the synthetic fixtures.
 
 Method reference for train-only fitting of preprocessing:
 https://scikit-learn.org/stable/common_pitfalls.html#data-leakage
