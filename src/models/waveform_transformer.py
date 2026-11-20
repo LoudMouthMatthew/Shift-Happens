@@ -64,9 +64,11 @@ class WaveformTransformer(nn.Module):
         self.dropout = nn.Dropout(dropout)
         self.classifier = nn.Linear(d_model, num_classes)
 
-    def forward(self, waveforms: torch.Tensor,
-                time_mask: torch.Tensor | None = None) -> torch.Tensor:
-        """Optional bool [B,T] valid-prefix mask from A; omitted means all valid.
+    def forward_features(self, waveforms: torch.Tensor,
+                         time_mask: torch.Tensor | None = None) -> torch.Tensor:
+        """Return pooled [B,D] features before classifier dropout.
+
+        Optional bool [B,T] valid-prefix mask from A; omitted means all valid.
 
         Padded input values are zeroed. A token is valid when its first sample
         is valid, so a valid length L keeps ceil(L / patch_size) tokens. Invalid
@@ -115,7 +117,12 @@ class WaveformTransformer(nn.Module):
         encoded = encoded.masked_fill(~token_valid.unsqueeze(-1), 0)
         valid_counts = token_valid.sum(dim=1, keepdim=True).to(encoded.dtype)
         pooled = encoded.sum(dim=1) / valid_counts
-        return self.classifier(self.dropout(pooled))
+        return pooled
+
+    def forward(self, waveforms: torch.Tensor,
+                time_mask: torch.Tensor | None = None) -> torch.Tensor:
+        """Return raw logits; the historical classifier/dropout path is unchanged."""
+        return self.classifier(self.dropout(self.forward_features(waveforms, time_mask)))
 
 
 def count_trainable_parameters(model: nn.Module) -> int:

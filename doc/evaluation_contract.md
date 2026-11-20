@@ -93,3 +93,14 @@ modify:
 
 When F finishes, the final handoff should be audited against this contract
 rather than copied wholesale from its older branch base.
+
+## Paired bootstrap (post-midterm extension)
+
+`src/evaluation/bootstrap.py` reads saved held-out `test` bundles through the
+same `load_predictions`/`align_predictions` path. It writes separate
+`bootstrap.csv`/`bootstrap.json` files and does not change the result schema,
+metrics or threshold policy above. Architecture comparisons require matching shared
+run settings while allowing the frozen architecture/model and architecture-specific
+learning-rate fields to differ. Strategy comparisons require matching resolved run
+configuration apart from `training_strategy`. Bootstrap provenance pins its
+metric/alignment implementation hashes. See `doc/bootstrap_analysis.md`.

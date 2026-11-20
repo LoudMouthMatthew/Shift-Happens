@@ -1,0 +1,18 @@
+version: 1
+name: mild_v1
+perturbations:
+  time_shift:
+    max_shift_samples: 25
+  gain:
+    min_gain: 0.9
+    max_gain: 1.1
+  baseline_wander:
+    max_amplitude_mv: 0.1
+    min_frequency_hz: 0.05
+    max_frequency_hz: 0.5
+    sample_rate_hz: 500
+  gaussian_noise:
+    noise_std_mv: 0.02
+  lead_corruption:
+    max_leads: 1
+    max_duration_samples: 250
