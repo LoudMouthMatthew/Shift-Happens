@@ -1,0 +1,60 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen \& Guestrin(2016)Chen and Guestrin]{chen2016}
+Chen, T. and Guestrin, C.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, pp.\  785--794, 2016.
+\newblock \doi{10.1145/2939672.2939785}.
+
+\bibitem[Han et~al.(2021)Han, Park, Min, Choi, Kim, Kim, Park, Kim, Park, An,
+  Lee, Jeong, Chon, Ha, Han, and Yoon]{han2021}
+Han, H., Park, S., Min, S., Choi, H.-S., Kim, E., Kim, H., Park, S., Kim, J.,
+  Park, J., An, J., Lee, K., Jeong, W., Chon, S., Ha, K., Han, M., and Yoon, S.
+\newblock Towards high generalization performance on electrocardiogram
+  classification.
+\newblock In \emph{Computing in Cardiology}, volume~48, pp.\  1--4, 2021.
+\newblock \doi{10.22489/CinC.2021.080}.
+
+\bibitem[Natarajan et~al.(2021)Natarajan, Boverman, Chang, Antonescu, and
+  Rubin]{natarajan2021}
+Natarajan, A., Boverman, G., Chang, Y., Antonescu, C., and Rubin, J.
+\newblock Convolution-free waveform transformers for multi-lead {ECG}
+  classification.
+\newblock In \emph{Computing in Cardiology}, volume~48, pp.\  1--4, 2021.
+\newblock \doi{10.22489/CinC.2021.026}.
+
+\bibitem[Nejedly et~al.(2021)Nejedly, Ivora, Smisek, Viscor, Koscova, Jurak,
+  and Plesinger]{nejedly2021}
+Nejedly, P., Ivora, A., Smisek, R., Viscor, I., Koscova, Z., Jurak, P., and
+  Plesinger, F.
+\newblock Classification of {ECG} using ensemble of residual {CNNs} with
+  attention mechanism.
+\newblock In \emph{Computing in Cardiology}, volume~48, pp.\  1--4, 2021.
+\newblock \doi{10.22489/CinC.2021.014}.
+
+\bibitem[Oh et~al.(2022)Oh, Chung, Kwon, Hong, and Choi]{oh2022}
+Oh, J., Chung, H., Kwon, J.-m., Hong, D.-g., and Choi, E.
+\newblock Lead-agnostic self-supervised learning for local and global
+  representations of electrocardiogram.
+\newblock In \emph{Proceedings of the Conference on Health, Inference, and
+  Learning}, volume 174 of \emph{Proceedings of Machine Learning Research},
+  pp.\  338--353. PMLR, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v174/oh22a.html}.
+
+\bibitem[Reyna et~al.(2021)Reyna, Sadr, Perez~Alday, Gu, Shah, Robichaux, Rad,
+  Elola, Seyedi, Ansari, Ghanbari, Li, Sharma, and Clifford]{reyna2021}
+Reyna, M.~A., Sadr, N., Perez~Alday, E.~A., Gu, A., Shah, A.~J., Robichaux, C.,
+  Rad, A.~B., Elola, A., Seyedi, S., Ansari, S., Ghanbari, H., Li, Q., Sharma,
+  A., and Clifford, G.~D.
+\newblock Will two do? varying dimensions in electrocardiography: The
+  {PhysioNet}/computing in cardiology challenge 2021.
+\newblock In \emph{Computing in Cardiology}, volume~48, pp.\  1--4, 2021.
+\newblock \doi{10.23919/CinC53138.2021.9662687}.
+
+\end{thebibliography}

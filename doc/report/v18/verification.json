@@ -1,0 +1,77 @@
+{
+  "archive_checksums_verified": {
+    "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip": 13675,
+    "Shift_Happens_V15_Consolidated_20261125T124632343212Z_9da37aa9.zip": 4185,
+    "Shift_Happens_Poster_Cutoff_20261125.zip": 25
+  },
+  "handoffs_verified": 5,
+  "task_records_verified": 451,
+  "point_contrast_algebra_rows_verified": 14330,
+  "core_strategy_rows_reconciled": 1000,
+  "cutoff": {
+    "baseline_archives_sha256": {
+      "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip": "50e841b1ea9ddd966322975d18fd8d4cc0dd8a9eb6fc743184ad5950b3d9bea8",
+      "Shift_Happens_V15_Consolidated_20261125T124632343212Z_9da37aa9.zip": "9da8bd77f2cf62b3e9e8d439e8003c40ea00149371a672c323cd187cbd4ae29f"
+    },
+    "completed_counts": {
+      "A": 109,
+      "B": 162,
+      "C": 180,
+      "total": 451
+    },
+    "cutoff_utc": "2026-11-25T13:51:46.424752+00:00",
+    "definition": "Exact historical baseline archives plus the two pinned recovery sessions. Later analyses are excluded.",
+    "handoffs": {
+      "A_original": {
+        "name": "extensions/cpu_analysis_v15_rq1/sessions/20261125T075823908237Z_d856ef00/FINAL_HANDOFF.json",
+        "sha256": "3fa6bbe82954d85cbfe992374632aa5ef704c29e6d5f9ff59c32d480b790348f"
+      },
+      "A_recovery": {
+        "name": "extensions/cpu_analysis_v15_rq1/sessions/20261125T132721888372Z_d251acd9/FINAL_HANDOFF.json",
+        "sha256": "d7b58198823162c4fb8f96b557500ed032d2ff3e144da34e8723d3e3883732ff"
+      },
+      "B_original": {
+        "name": "extensions/cpu_analysis_v15_rq2/sessions/20261125T080430439879Z_285ab430/FINAL_HANDOFF.json",
+        "sha256": "d2baa0ede3285ea0b7d0e9bed7f25dbd8ea21254c537133fbc526c55fff0ba91"
+      },
+      "B_recovery": {
+        "name": "extensions/cpu_analysis_v15_rq2/sessions/20261125T134602561828Z_1a6512bc/FINAL_HANDOFF.json",
+        "sha256": "ae9acd2d763bec5494eb245cd5d5c948e8531a30d0ae88e6ed156012e4a84e73"
+      },
+      "C_original": {
+        "name": "extensions/cpu_analysis_v15_rq3/sessions/20261125T081025072557Z_1bd1f221/FINAL_HANDOFF.json",
+        "sha256": "19d242b34158714a0c2c8dcf4bef7cff50b044a29daa3d276538592851360cad"
+      }
+    },
+    "limitations": [
+      "Completion refers to the scheduled V15 queue, not all possible experimental conditions.",
+      "Historical archives are pinned by SHA256 and already available separately; this archive is the incremental recovery export.",
+      "No bootstrap binaries or waveform data were downloaded; no new experiments were run."
+    ],
+    "recovery_counts": {
+      "A": 4,
+      "A_ci_rows": 280,
+      "B": 5
+    }
+  },
+  "limitations": [
+    "No fresh inference, bootstrap binary or raw waveform re-evaluation.",
+    "Point contrast algebra verified against saved component metrics; interval endpoints preserved from verified worker results."
+  ],
+  "recovery_tasks_verified": 9,
+  "rq1_failed_fingerprints_resolved": 4,
+  "rq2_pair_point_differences_verified": 306,
+  "official_robustness_interaction_rows_verified": 800,
+  "xgboost_evaluation_tables": 4,
+  "xgboost_source_archive_sha256": "47fc930c36372767a3eb91f3bcf8d47a53c423dd287dbc684f1d1c2311abc26b",
+  "rq3_secondary_point_rows_verified": 6000,
+  "rq2_probe_points_verified_from_confusion_matrices": 392,
+  "rq2_recovered_pairs_exact_match": 4,
+  "archive_sha256": {
+    "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip": "50e841b1ea9ddd966322975d18fd8d4cc0dd8a9eb6fc743184ad5950b3d9bea8",
+    "Shift_Happens_V15_Consolidated_20261125T124632343212Z_9da37aa9.zip": "9da8bd77f2cf62b3e9e8d439e8003c40ea00149371a672c323cd187cbd4ae29f",
+    "Shift_Happens_Poster_Cutoff_20261125.zip": "3929269d8761951b81421cf3602210c97831f9d6d3db46efae8d10b821a7ab5a"
+  },
+  "frozen_commit": "73a98b52d4013ce0c06640b3518286d003236348",
+  "extension_commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac"
+}

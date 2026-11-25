@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\caption{Unseen-mask strategy gains by lead identity and backbone. Each row averages available groups, not identical factorial coverage. Pos. counts positive AUROC intervals.}\label{tab:maskidentity}\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrr}\toprule
+Mask & Model & $n$ & AUROC & AP & Pos.\\\midrule
+I/V2 & CNN & 13 & .0137 & .0408 & 8/13\\
+I/V2 & TF & 14 & .1263 & .1941 & 14/14\\
+II/V2 & CNN & 13 & .0488 & .0801 & 13/13\\
+II/V2 & TF & 14 & .1621 & .2592 & 14/14\\
+I/II/V3 & CNN & 11 & .0392 & .0597 & 11/11\\
+I/II/V3 & TF & 14 & .1195 & .2370 & 14/14\\
+I/II/V2/V5 & CNN & 11 & .0061 & .0141 & 8/11\\
+I/II/V2/V5 & TF & 14 & .0804 & .1735 & 14/14\\\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,5 @@
+alias_1,alias_2,mean,positive,n
+artifacts/extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing/evaluation/results.csv,artifacts/extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing/evaluation/results.csv,-0.00031362579226778403,9,16
+artifacts/extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing/evaluation/results.csv,artifacts/extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing/evaluation/results.csv,-0.00028805289902363723,9,16
+artifacts/extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing/evaluation/results.csv,artifacts/extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing/evaluation/results.csv,-0.0014372303195741773,9,16
+artifacts/extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing/evaluation/results.csv,artifacts/extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing/evaluation/results.csv,-0.0014116574263300305,9,16

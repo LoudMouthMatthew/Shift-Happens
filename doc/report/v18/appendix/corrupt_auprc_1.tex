@@ -1,0 +1,21 @@
+\begin{resultstable}
+\caption{Macro AUPRC corruption robustness interactions (2/2). Superscript $+$/$-$: nominal interval wholly above/below zero. Five-decimal values; CI signs assigned before rounding.}\label{tab:appcorrauprc1}\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{llcrrrrr}\toprule
+Data & Model & L & Wander & Gain & Noise & Lead & Shift\\\midrule
+NB & CNN-D & 2 & .00218$^{+}$ & .00014 & .00458$^{+}$ & .00025 & .00082\\
+NB & CNN-D & 12 & .00230$^{+}$ & .00020 & .00042 & -.00008 & .00183\\
+NB & TF-S & 2 & .00713$^{+}$ & -.00011 & .00055$^{+}$ & -.00013 & -.00195\\
+NB & TF-S & 12 & .02212$^{+}$ & .00036 & .00138$^{+}$ & -.00012 & .00123\\
+NB & TF-D & 2 & .02686$^{+}$ & .00001 & .00466$^{+}$ & -.00070 & -.00234\\
+NB & TF-D & 12 & .01866$^{+}$ & -.00025 & .00340$^{+}$ & -.00002 & .00259\\
+PTB & CNN-S & 2 & -.00060 & -.00043 & -.00003 & -.00053 & -.00082\\
+PTB & CNN-S & 12 & -.00048 & .00010 & .00001 & -.00015 & .00025\\
+PTB & CNN-D & 2 & -.00207 & .00001 & -.00315$^{-}$ & .00050 & .00068\\
+PTB & CNN-D & 12 & -.00236 & -.00016 & -.00724$^{-}$ & .00032 & -.00100\\
+PTB & TF-S & 2 & .00663$^{+}$ & -.00031 & .00018 & -.00031 & .00258\\
+PTB & TF-S & 12 & .00370 & -.00058 & .00208 & -.00050 & -.00643\\
+PTB & TF-D & 2 & -.00233 & .00147$^{+}$ & .00154 & -.00051 & .00715\\
+PTB & TF-D & 12 & -.00011 & .00027 & -.00176 & -.00007 & .00411\\\bottomrule
+\end{tabular}
+\end{resultstable}
