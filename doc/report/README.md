@@ -1,0 +1,5 @@
+# Shifts Happen Handoff v17 — layout correction
+
+The original 32-page report remains unchanged except for deletion of the unauthorized update footers. The appendix now uses the supplied ICML 2021 template from the original proposal, the same Times typography and two-column dimensions as the original report, and full-width tables/figures where necessary. All 33 appendix tables, nine figures and captions, section ordering and scientific results are retained. There is no separate title page or running header/footer. The exact later ICML manuscript source remains unavailable; its revised core is preserved as PDF.
+
+To reproduce the final report, run `pdflatex handoff_v17.tex` twice and `python assemble_layout.py`. The supplied `updated_core_v17.pdf` is the exact 32-page core without the unauthorized footers. `patch_core.py` also reconstructs the core from the V16 baseline, with the footer insertion removed. `layout_verification.json` records the pixel comparison. The original research evidence, checksums and numerical scripts are retained. No research computations were performed for this layout correction.

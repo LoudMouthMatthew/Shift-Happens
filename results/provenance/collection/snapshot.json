@@ -1,0 +1,100 @@
+{
+  "archive_manifest_checks": {
+    "report_v17": 99,
+    "v15_consolidated": 4185
+  },
+  "completed_utc": "2026-11-25T12:48:38.680959+00:00",
+  "download_statuses": {
+    "PASS": 4159
+  },
+  "frozen_evaluated_directories": 58,
+  "handoffs": [
+    {
+      "gcs_object": "extensions/cpu_analysis_v15_rq1/sessions/20261125T075823908237Z_d856ef00/FINAL_HANDOFF.json",
+      "sha256": "3fa6bbe82954d85cbfe992374632aa5ef704c29e6d5f9ff59c32d480b790348f",
+      "worker": "CPU_A_V15"
+    },
+    {
+      "gcs_object": "extensions/cpu_analysis_v15_rq2/sessions/20261125T080430439879Z_285ab430/FINAL_HANDOFF.json",
+      "sha256": "d2baa0ede3285ea0b7d0e9bed7f25dbd8ea21254c537133fbc526c55fff0ba91",
+      "worker": "CPU_B_V15"
+    },
+    {
+      "gcs_object": "extensions/cpu_analysis_v15_rq3/sessions/20261125T081025072557Z_1bd1f221/FINAL_HANDOFF.json",
+      "sha256": "19d242b34158714a0c2c8dcf4bef7cff50b044a29daa3d276538592851360cad",
+      "worker": "CPU_C_V15"
+    }
+  ],
+  "inventory_objects": 35598,
+  "inventory_stability": {
+    "CPU_A_V15": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "status": "STABLE"
+    },
+    "CPU_B_V15": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "status": "STABLE"
+    },
+    "CPU_C_V15": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "status": "STABLE"
+    }
+  },
+  "limitations": [
+    "Runtime disconnection is not evidence of completion.",
+    "Candidate result counts require reconciliation against the worker's original task queue.",
+    "New V15 handoff SHA256 values were calculated from GCS objects; no independently supplied console hashes were available.",
+    "Large bootstrap and prediction binaries were inventoried rather than independently downloaded.",
+    "Result hash conventions that could not be recognized are flagged for further review.",
+    "An absent final handoff does not invalidate previously persisted individual tasks.",
+    "No scientific conclusions are asserted by this collection script."
+  ],
+  "parse_issues": 0,
+  "planned_task_counts": {
+    "rq1": 109,
+    "rq2": 162,
+    "rq3": 180
+  },
+  "selected_files": 4159,
+  "session": "20261125T124632343212Z_9da37aa9",
+  "source_archives": [
+    {
+      "bytes": 119801367,
+      "file": "Shifts_Happen_Handoff_v17.zip",
+      "sha256": "32068031441e57297c620b798dff3e637b42d63853183e61b96bfdc2d216da29"
+    },
+    {
+      "bytes": 17265243,
+      "file": "Shift_Happens_V15_Consolidated_20261125T124632343212Z_9da37aa9.zip",
+      "sha256": "9da8bd77f2cf62b3e9e8d439e8003c40ea00149371a672c323cd187cbd4ae29f"
+    },
+    {
+      "bytes": 88148303,
+      "file": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+      "sha256": "50e841b1ea9ddd966322975d18fd8d4cc0dd8a9eb6fc743184ad5950b3d9bea8"
+    }
+  ],
+  "unresolved_explicit_references": 0,
+  "v15_binary_objects": 6044,
+  "v15_binary_summary": {
+    "CPU_A_V15:.npy": {
+      "bytes": 64731648,
+      "objects": 3216
+    },
+    "CPU_C_V15:.npy": {
+      "bytes": 121321984,
+      "objects": 2828
+    }
+  },
+  "verified_task_counts": {
+    "rq1": 105,
+    "rq2": 157,
+    "rq3": 180
+  }
+}

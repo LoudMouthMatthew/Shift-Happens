@@ -1,0 +1,21 @@
+\begin{resultstable}
+\caption{Macro AUROC corruption robustness interactions (1/2). Superscript $+$/$-$: nominal interval wholly above/below zero. Five-decimal values; CI signs assigned before rounding.}\label{tab:appcorrauroc0}\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{llcrrrrr}\toprule
+Data & Model & L & Wander & Gain & Noise & Lead & Shift\\\midrule
+Chap. & TF-S & 2 & .00719$^{+}$ & .00066$^{+}$ & -.00085$^{-}$ & -.00054 & -.00209\\
+Chap. & TF-S & 12 & .00347$^{+}$ & .00025 & -.00326$^{-}$ & .00023$^{+}$ & .00114\\
+Chap. & TF-D & 2 & .00479$^{+}$ & -.00005 & .00064$^{+}$ & .00012 & .00012\\
+Chap. & TF-D & 12 & .00168$^{+}$ & .00003 & .00017 & .00011 & -.00013\\
+GA & CNN-S & 2 & .00279$^{+}$ & .00012 & -.00005 & .00003 & -.00023\\
+GA & CNN-S & 12 & .00230$^{+}$ & .00008 & .00041$^{+}$ & .00005 & -.00006\\
+GA & CNN-D & 2 & .00225$^{+}$ & -.00003 & .00968$^{+}$ & -.00006 & .00080\\
+GA & CNN-D & 12 & .00103$^{+}$ & .00005 & .00279$^{+}$ & .00008 & -.00021\\
+GA & TF-S & 2 & .00169 & -.00015 & .00001 & .00082$^{+}$ & .00061\\
+GA & TF-S & 12 & -.00280$^{-}$ & -.00031$^{-}$ & -.00123$^{-}$ & .00001 & .00009\\
+GA & TF-D & 2 & .00192$^{+}$ & -.00016 & -.00069 & .00079$^{+}$ & -.00091\\
+GA & TF-D & 12 & -.00104 & .00001 & -.00008 & .00009 & .00010\\
+NB & CNN-S & 2 & -.00162$^{-}$ & .00003 & -.00144$^{-}$ & .00051$^{+}$ & -.00061\\
+NB & CNN-S & 12 & -.00016 & .00007 & .00078$^{+}$ & -.00001 & -.00005\\\bottomrule
+\end{tabular}
+\end{resultstable}

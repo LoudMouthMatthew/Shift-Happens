@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "experiment": {
+    "architecture": "rescnn",
+    "training_strategy": "standard",
+    "held_out_dataset": "Chapman-Shaoxing",
+    "seed": 42,
+    "smoke": false,
+    "checkpoint_sha256": "9d459480b196ae71832920841e26cb322446b9d90b961707d5b14b3e1a14091a",
+    "config_sha256": "f5524cab9d6156c79a1232f49d4bbc8e22131a4d04ef86586e2237f30eca37f8",
+    "config_text": "{\n  \"project\": \"shift-happens\",\n  \"stage\": \"development\",\n  \"seed\": 42,\n  \"device\": \"cuda\",\n  \"training\": {\n    \"epochs\": 30,\n    \"batch_size\": 64,\n    \"learning_rate\": 0.001,\n    \"weight_decay\": 0.0001,\n    \"gradient_clip_norm\": 1.0,\n    \"optimizer\": \"adamw\",\n    \"monitor\": \"mean_macro_auroc_5lead\",\n    \"monitor_mode\": \"max\",\n    \"early_stopping_patience\": 5,\n    \"validation_lead_count\": null,\n    \"validation_lead_counts\": [\n      12,\n      6,\n      4,\n      3,\n      2\n    ]\n  },\n  \"structured_lead_dropout\": {\n    \"configurations\": [\n      12,\n      6,\n      4,\n      3,\n      2\n    ],\n    \"probabilities\": [\n      0.2,\n      0.2,\n      0.2,\n      0.2,\n      0.2\n    ]\n  },\n  \"labels\": {\n    \"names\": null\n  },\n  \"split_manifest\": null,\n  \"holdout_dataset\": \"Chapman-Shaoxing\",\n  \"architecture\": \"residual_cnn\",\n  \"model\": {\n    \"num_classes\": null,\n    \"stem_channels\": 32,\n    \"channels\": [\n      64,\n      128,\n      256,\n      256\n    ],\n    \"stem_kernel_size\": 15,\n    \"kernel_size\": 9,\n    \"dropout\": 0.2\n  },\n  \"training_strategy\": \"standard\",\n  \"smoke\": false,\n  \"augmentation\": {\n    \"version\": 1,\n    \"name\": \"mild_v1\",\n    \"seed\": 2026,\n    \"config_sha256\": \"08c03781a0774d58d69ea7198ffc46378ef57dd16b26af52144501f83dc6943c\",\n    \"perturbations\": {\n      \"time_shift\": {\n        \"max_shift_samples\": 25\n      },\n      \"gain\": {\n        \"min_gain\": 0.9,\n        \"max_gain\": 1.1\n      },\n      \"baseline_wander\": {\n        \"max_amplitude_mv\": 0.1,\n        \"min_frequency_hz\": 0.05,\n        \"max_frequency_hz\": 0.5,\n        \"sample_rate_hz\": 500\n      },\n      \"gaussian_noise\": {\n        \"noise_std_mv\": 0.02\n      },\n      \"lead_corruption\": {\n        \"max_leads\": 1,\n        \"max_duration_samples\": 250\n      }\n    }\n  },\n  \"runtime\": {\n    \"mode\": \"production\",\n    \"device\": \"cuda\",\n    \"num_workers\": 0,\n    \"git_commit\": \"4d64b1cdd2910f1da7f99a583e31c8d15929b2ac\",\n    \"n_train\": 56074,\n    \"n_validation\": 9347,\n    \"manifest_sha256\": \"b0aaaeda194e625f23f15de939814eb42b5eb6254265e78a1e49888a70f7328d\",\n    \"label_map_sha256\": \"f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c\",\n    \"threshold_policy\": \"per-lead\",\n    \"n_test\": 10232\n  }\n}\n"
+  },
+  "label_names": [
+    "y_NSR",
+    "y_SB",
+    "y_STach",
+    "y_TAb"
+  ],
+  "threshold_policy": "per-lead",
+  "thresholds": {
+    "12": [
+      0.21646416187286377,
+      0.7260170578956604,
+      0.4775726795196533,
+      0.2984776198863983
+    ],
+    "6": [
+      0.08982713520526886,
+      0.6807684898376465,
+      0.38506630063056946,
+      0.40363144874572754
+    ],
+    "4": [
+      0.07817389816045761,
+      0.7894722819328308,
+      0.3440892696380615,
+      0.4464069604873657
+    ],
+    "3": [
+      0.06558259576559067,
+      0.8333682417869568,
+      0.4143214821815491,
+      0.4552997350692749
+    ],
+    "2": [
+      0.048799775540828705,
+      0.7968164682388306,
+      0.24480129778385162,
+      0.40379825234413147
+    ]
+  },
+  "threshold_source": "development validation only",
+  "auprc_convention": "non-interpolated average precision",
+  "delta_convention": "AUROC(current leads) - AUROC(12 leads)",
+  "manifest_sha256": "b0aaaeda194e625f23f15de939814eb42b5eb6254265e78a1e49888a70f7328d",
+  "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
+  "prediction_files": [
+    {
+      "name": "val_12.npz",
+      "sha256": "015d9758f0e7c6b015ee664fb2ea01e080e89a4d187c0da5f4b556b87ff07ce5"
+    },
+    {
+      "name": "val_6.npz",
+      "sha256": "19927f7e0d459779af2519b84a2c9d29fabf21a838ff7275e27a004e2aa4df30"
+    },
+    {
+      "name": "val_4.npz",
+      "sha256": "3817527a07250858025934d886f064d21368b90888b11bd812408850311e4d39"
+    },
+    {
+      "name": "val_3.npz",
+      "sha256": "dd55156ca56cd06f1700ef6ae680b6b9ea7bbc5d1a0d85b4d28385c5bd261d32"
+    },
+    {
+      "name": "val_2.npz",
+      "sha256": "fd6339b9fb4a153ad4401b78dcddc7fdeb3b156cab4c26a05d86fedf17827794"
+    },
+    {
+      "name": "test_12.npz",
+      "sha256": "904cfff401f77a88e718494939f7248e57f50ae8b9d6e52d158faedf51363f45"
+    },
+    {
+      "name": "test_6.npz",
+      "sha256": "980b99bbdb07775562426da6369cffff9c79d18d72e2d50395da0016f005bc40"
+    },
+    {
+      "name": "test_4.npz",
+      "sha256": "de85082783a92013a3a8fbf35a47d00f9e77adb7686dd4d9249c759b59bdd63b"
+    },
+    {
+      "name": "test_3.npz",
+      "sha256": "8ccf4c54fe4b6e3e5a056237922867b87b895497dbf2ad23107eb3183bf96a8f"
+    },
+    {
+      "name": "test_2.npz",
+      "sha256": "955a527cd212c9dd1ed4d08698e66128e6cc9e13ba36f39d601b8c45a7bc81f8"
+    }
+  ],
+  "support": {
+    "12": {
+      "y_NSR/n_observed": 10232.0,
+      "y_NSR/n_positive": 1825.0,
+      "y_NSR/n_negative": 8407.0,
+      "y_SB/n_observed": 10232.0,
+      "y_SB/n_positive": 3889.0,
+      "y_SB/n_negative": 6343.0,
+      "y_STach/n_observed": 10232.0,
+      "y_STach/n_positive": 1564.0,
+      "y_STach/n_negative": 8668.0,
+      "y_TAb/n_observed": 10232.0,
+      "y_TAb/n_positive": 1875.0,
+      "y_TAb/n_negative": 8357.0,
+      "auroc_valid_classes": 4.0,
+      "auprc_valid_classes": 4.0,
+      "f1_valid_classes": 4.0
+    },
+    "6": {
+      "y_NSR/n_observed": 10232.0,
+      "y_NSR/n_positive": 1825.0,
+      "y_NSR/n_negative": 8407.0,
+      "y_SB/n_observed": 10232.0,
+      "y_SB/n_positive": 3889.0,
+      "y_SB/n_negative": 6343.0,
+      "y_STach/n_observed": 10232.0,
+      "y_STach/n_positive": 1564.0,
+      "y_STach/n_negative": 8668.0,
+      "y_TAb/n_observed": 10232.0,
+      "y_TAb/n_positive": 1875.0,
+      "y_TAb/n_negative": 8357.0,
+      "auroc_valid_classes": 4.0,
+      "auprc_valid_classes": 4.0,
+      "f1_valid_classes": 4.0
+    },
+    "4": {
+      "y_NSR/n_observed": 10232.0,
+      "y_NSR/n_positive": 1825.0,
+      "y_NSR/n_negative": 8407.0,
+      "y_SB/n_observed": 10232.0,
+      "y_SB/n_positive": 3889.0,
+      "y_SB/n_negative": 6343.0,
+      "y_STach/n_observed": 10232.0,
+      "y_STach/n_positive": 1564.0,
+      "y_STach/n_negative": 8668.0,
+      "y_TAb/n_observed": 10232.0,
+      "y_TAb/n_positive": 1875.0,
+      "y_TAb/n_negative": 8357.0,
+      "auroc_valid_classes": 4.0,
+      "auprc_valid_classes": 4.0,
+      "f1_valid_classes": 4.0
+    },
+    "3": {
+      "y_NSR/n_observed": 10232.0,
+      "y_NSR/n_positive": 1825.0,
+      "y_NSR/n_negative": 8407.0,
+      "y_SB/n_observed": 10232.0,
+      "y_SB/n_positive": 3889.0,
+      "y_SB/n_negative": 6343.0,
+      "y_STach/n_observed": 10232.0,
+      "y_STach/n_positive": 1564.0,
+      "y_STach/n_negative": 8668.0,
+      "y_TAb/n_observed": 10232.0,
+      "y_TAb/n_positive": 1875.0,
+      "y_TAb/n_negative": 8357.0,
+      "auroc_valid_classes": 4.0,
+      "auprc_valid_classes": 4.0,
+      "f1_valid_classes": 4.0
+    },
+    "2": {
+      "y_NSR/n_observed": 10232.0,
+      "y_NSR/n_positive": 1825.0,
+      "y_NSR/n_negative": 8407.0,
+      "y_SB/n_observed": 10232.0,
+      "y_SB/n_positive": 3889.0,
+      "y_SB/n_negative": 6343.0,
+      "y_STach/n_observed": 10232.0,
+      "y_STach/n_positive": 1564.0,
+      "y_STach/n_negative": 8668.0,
+      "y_TAb/n_observed": 10232.0,
+      "y_TAb/n_positive": 1875.0,
+      "y_TAb/n_negative": 8357.0,
+      "auroc_valid_classes": 4.0,
+      "auprc_valid_classes": 4.0,
+      "f1_valid_classes": 4.0
+    }
+  },
+  "threshold_validation_support": {
+    "12": [
+      {
+        "label": "y_NSR",
+        "n_observed": 9347,
+        "n_positive": 3606,
+        "used_fallback": false
+      },
+      {
+        "label": "y_SB",
+        "n_observed": 9347,
+        "n_positive": 2128,
+        "used_fallback": false
+      },
+      {
+        "label": "y_STach",
+        "n_observed": 9347,
+        "n_positive": 1009,
+        "used_fallback": false
+      },
+      {
+        "label": "y_TAb",
+        "n_observed": 9347,
+        "n_positive": 1391,
+        "used_fallback": false
+      }
+    ],
+    "6": [
+      {
+        "label": "y_NSR",
+        "n_observed": 9347,
+        "n_positive": 3606,
+        "used_fallback": false
+      },
+      {
+        "label": "y_SB",
+        "n_observed": 9347,
+        "n_positive": 2128,
+        "used_fallback": false
+      },
+      {
+        "label": "y_STach",
+        "n_observed": 9347,
+        "n_positive": 1009,
+        "used_fallback": false
+      },
+      {
+        "label": "y_TAb",
+        "n_observed": 9347,
+        "n_positive": 1391,
+        "used_fallback": false
+      }
+    ],
+    "4": [
+      {
+        "label": "y_NSR",
+        "n_observed": 9347,
+        "n_positive": 3606,
+        "used_fallback": false
+      },
+      {
+        "label": "y_SB",
+        "n_observed": 9347,
+        "n_positive": 2128,
+        "used_fallback": false
+      },
+      {
+        "label": "y_STach",
+        "n_observed": 9347,
+        "n_positive": 1009,
+        "used_fallback": false
+      },
+      {
+        "label": "y_TAb",
+        "n_observed": 9347,
+        "n_positive": 1391,
+        "used_fallback": false
+      }
+    ],
+    "3": [
+      {
+        "label": "y_NSR",
+        "n_observed": 9347,
+        "n_positive": 3606,
+        "used_fallback": false
+      },
+      {
+        "label": "y_SB",
+        "n_observed": 9347,
+        "n_positive": 2128,
+        "used_fallback": false
+      },
+      {
+        "label": "y_STach",
+        "n_observed": 9347,
+        "n_positive": 1009,
+        "used_fallback": false
+      },
+      {
+        "label": "y_TAb",
+        "n_observed": 9347,
+        "n_positive": 1391,
+        "used_fallback": false
+      }
+    ],
+    "2": [
+      {
+        "label": "y_NSR",
+        "n_observed": 9347,
+        "n_positive": 3606,
+        "used_fallback": false
+      },
+      {
+        "label": "y_SB",
+        "n_observed": 9347,
+        "n_positive": 2128,
+        "used_fallback": false
+      },
+      {
+        "label": "y_STach",
+        "n_observed": 9347,
+        "n_positive": 1009,
+        "used_fallback": false
+      },
+      {
+        "label": "y_TAb",
+        "n_observed": 9347,
+        "n_positive": 1391,
+        "used_fallback": false
+      }
+    ]
+  },
+  "n_validation": 9347,
+  "n_test": 10232
+}

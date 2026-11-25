@@ -1,0 +1,10 @@
+{
+  "macro_max_error": 2.220446049250313e-16,
+  "config_raw_hash_matches": 60,
+  "metric_tables": 60,
+  "bootstrap_point_max_error": 0,
+  "bootstrap_source_hashes_verified": 360,
+  "pilot_recomputed_max_error": 0,
+  "pilot_baseline_diff_max": 0.00032019615173339844,
+  "audit_items": 988
+}

@@ -1,0 +1,16 @@
+{
+  "experiment": "transformer_standard_ningbo",
+  "status": "complete",
+  "completed_utc": "2026-11-24T03:31:13.578579+00:00",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "git_commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+  "augmentation_config_sha256": "08c03781a0774d58d69ea7198ffc46378ef57dd16b26af52144501f83dc6943c",
+  "augmentation_seed": 2026,
+  "holdout": "Ningbo",
+  "architecture": "transformer",
+  "strategy": "standard",
+  "num_workers": 2,
+  "resume_epoch": null,
+  "prediction_files": 10,
+  "elapsed_seconds": 4700.271594086001
+}

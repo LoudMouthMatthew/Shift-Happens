@@ -1,0 +1,463 @@
+[
+  {
+    "directory": "driver_logs",
+    "logical_name": "driver_logs",
+    "evaluation_table_present": false,
+    "complete_marker": false,
+    "incomplete_marker": false,
+    "best_checkpoint": null,
+    "latest_checkpoint": null,
+    "prediction_objects": 0,
+    "object_count": 5
+  },
+  {
+    "directory": "rescnn_standard_chapman_shaoxing",
+    "logical_name": "rescnn_standard_chapmanshaoxing",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing/checkpoints/best.pt",
+      "size": 29602039,
+      "generation": "1795336506706689",
+      "crc32c": "be34QA==",
+      "md5_hash": "8WK9nv5qQDH+sxUGdwzuTg==",
+      "updated_utc": "2026-11-22T08:35:06.722000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing/checkpoints/latest.pt",
+      "size": 29605067,
+      "generation": "1795336507172346",
+      "crc32c": "GAYkTg==",
+      "md5_hash": "8KbtDsNjcSA8oc10P0C67Q==",
+      "updated_utc": "2026-11-22T08:35:07.189000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_standard_chapmanshaoxing",
+    "logical_name": "rescnn_standard_chapmanshaoxing",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing/checkpoints/best.pt",
+      "size": 29602039,
+      "generation": "1795449701301906",
+      "crc32c": "+yRvmA==",
+      "md5_hash": "bGzXoz0sUigUZEiUaFaTWg==",
+      "updated_utc": "2026-11-23T16:01:41.318000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing/checkpoints/latest.pt",
+      "size": 29605067,
+      "generation": "1795449696151514",
+      "crc32c": "g+e+IA==",
+      "md5_hash": "UpY42OOUzCcpm7j18vQGPw==",
+      "updated_utc": "2026-11-23T16:01:36.184000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_standard_georgia",
+    "logical_name": "rescnn_standard_georgia",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_georgia/checkpoints/best.pt",
+      "size": 29602039,
+      "generation": "1795257215640674",
+      "crc32c": "lwYHGQ==",
+      "md5_hash": "fSctAJ/BA17eCL5A7io12Q==",
+      "updated_utc": "2026-11-21T10:33:35.664000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_georgia/checkpoints/latest.pt",
+      "size": 29605195,
+      "generation": "1795257216048119",
+      "crc32c": "auSe7A==",
+      "md5_hash": "AGRXmQ7XEXrIOnAr2FKwUg==",
+      "updated_utc": "2026-11-21T10:33:36.064000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_standard_ningbo",
+    "logical_name": "rescnn_standard_ningbo",
+    "evaluation_table_present": true,
+    "complete_marker": false,
+    "incomplete_marker": false,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_ningbo/checkpoints/best.pt",
+      "size": 29602423,
+      "generation": "1795412486002546",
+      "crc32c": "WB5uWQ==",
+      "md5_hash": "MwnpRF/BiHRjzBPdeiQubw==",
+      "updated_utc": "2026-11-23T05:41:26.024000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_ningbo/checkpoints/latest.pt",
+      "size": 29605387,
+      "generation": "1795416587355325",
+      "crc32c": "M9ZLHw==",
+      "md5_hash": "csUnMANsEYHsTmAHwViemg==",
+      "updated_utc": "2026-11-23T06:49:47.378000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 18
+  },
+  {
+    "directory": "rescnn_standard_ptbxl",
+    "logical_name": "rescnn_standard_ptbxl",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl/checkpoints/best.pt",
+      "size": 29602423,
+      "generation": "1795170312340295",
+      "crc32c": "NcjHHg==",
+      "md5_hash": "x1hYM36mIZbqQ9z4kcjn7w==",
+      "updated_utc": "2026-11-20T10:25:12.356000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl/checkpoints/latest.pt",
+      "size": 29605387,
+      "generation": "1795170315075569",
+      "crc32c": "NmoTJQ==",
+      "md5_hash": "WYmQcH5ejsoxWU5fJVa2Xw==",
+      "updated_utc": "2026-11-20T10:25:15.089000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_structured_chapman_shaoxing",
+    "logical_name": "rescnn_structured_chapmanshaoxing",
+    "evaluation_table_present": true,
+    "complete_marker": false,
+    "incomplete_marker": false,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing/checkpoints/best.pt",
+      "size": 29607735,
+      "generation": "1795360674287929",
+      "crc32c": "W0ElCQ==",
+      "md5_hash": "OHn376VRPaRMTdwzKbfeaQ==",
+      "updated_utc": "2026-11-22T15:17:54.311000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing/checkpoints/latest.pt",
+      "size": 29610763,
+      "generation": "1795367034135846",
+      "crc32c": "DKdm5A==",
+      "md5_hash": "W1rrcobb9zTgGOxGNt25Ng==",
+      "updated_utc": "2026-11-22T17:03:54.153000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 18
+  },
+  {
+    "directory": "rescnn_structured_chapmanshaoxing",
+    "logical_name": "rescnn_structured_chapmanshaoxing",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing/checkpoints/best.pt",
+      "size": 29609207,
+      "generation": "1795479822076122",
+      "crc32c": "hyA3VA==",
+      "md5_hash": "i5+H6wdBiA7RLRNwyVAh2w==",
+      "updated_utc": "2026-11-24T00:23:42.094000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing/checkpoints/latest.pt",
+      "size": 29612171,
+      "generation": "1795479817133366",
+      "crc32c": "uh415A==",
+      "md5_hash": "9H+jSf45cDGayxq7iXhsYA==",
+      "updated_utc": "2026-11-24T00:23:37.151000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_structured_georgia",
+    "logical_name": "rescnn_structured_georgia",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_georgia/checkpoints/best.pt",
+      "size": 29609527,
+      "generation": "1795287498617180",
+      "crc32c": "q1s5dA==",
+      "md5_hash": "nOcaBoo+HQVx/lujkOCaMg==",
+      "updated_utc": "2026-11-21T18:58:18.637000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_georgia/checkpoints/latest.pt",
+      "size": 29612555,
+      "generation": "1795287499299763",
+      "crc32c": "pQK9vQ==",
+      "md5_hash": "OpF7PXv2+Rlr83f0unL4rw==",
+      "updated_utc": "2026-11-21T18:58:19.319000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_structured_ningbo",
+    "logical_name": "rescnn_structured_ningbo",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_ningbo/checkpoints/best.pt",
+      "size": 29607351,
+      "generation": "1795439568395109",
+      "crc32c": "dXv4vA==",
+      "md5_hash": "ADovSz8NMyjTbvyZiqeeLQ==",
+      "updated_utc": "2026-11-23T13:12:48.413000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_ningbo/checkpoints/latest.pt",
+      "size": 29610315,
+      "generation": "1795439563268135",
+      "crc32c": "QHgDaw==",
+      "md5_hash": "H5IOkl02DT1Gw1DIDfnw6g==",
+      "updated_utc": "2026-11-23T13:12:43.288000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "rescnn_structured_ptbxl",
+    "logical_name": "rescnn_structured_ptbxl",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl/checkpoints/best.pt",
+      "size": 29608119,
+      "generation": "1795192765155132",
+      "crc32c": "cCgOSQ==",
+      "md5_hash": "/vhwcsOvPv6AU44xRqGc4Q==",
+      "updated_utc": "2026-11-20T16:39:25.174000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl/checkpoints/latest.pt",
+      "size": 29611083,
+      "generation": "1795192768072977",
+      "crc32c": "W6OvyQ==",
+      "md5_hash": "uozTpNzl2fKCbHaXjLTW4g==",
+      "updated_utc": "2026-11-20T16:39:28.092000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "transformer_standard_chapmanshaoxing",
+    "logical_name": "transformer_standard_chapmanshaoxing",
+    "evaluation_table_present": false,
+    "complete_marker": false,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_chapmanshaoxing/checkpoints/best.pt",
+      "size": 7543869,
+      "generation": "1795480934426711",
+      "crc32c": "kY4A7Q==",
+      "md5_hash": "LFydbu5xdfasj1lfIf7UDQ==",
+      "updated_utc": "2026-11-24T00:42:14.435000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_chapmanshaoxing/checkpoints/latest.pt",
+      "size": 7544907,
+      "generation": "1795480931312503",
+      "crc32c": "J1Hykg==",
+      "md5_hash": "xT0S5Nj+k6O+c2UXCPEd6Q==",
+      "updated_utc": "2026-11-24T00:42:11.319000+00:00"
+    },
+    "prediction_objects": 0,
+    "object_count": 4
+  },
+  {
+    "directory": "transformer_standard_georgia",
+    "logical_name": "transformer_standard_georgia",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_georgia/checkpoints/best.pt",
+      "size": 7543869,
+      "generation": "1795295721513730",
+      "crc32c": "4OCOgQ==",
+      "md5_hash": "RFvBaa2dEZwbgRo5UZGUGA==",
+      "updated_utc": "2026-11-21T21:15:21.527000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_georgia/checkpoints/latest.pt",
+      "size": 7547019,
+      "generation": "1795295721679744",
+      "crc32c": "BtO8Wg==",
+      "md5_hash": "HmXPgcUE/dbnOESbixukdQ==",
+      "updated_utc": "2026-11-21T21:15:21.699000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "transformer_standard_ningbo",
+    "logical_name": "transformer_standard_ningbo",
+    "evaluation_table_present": false,
+    "complete_marker": false,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_ningbo/checkpoints/best.pt",
+      "size": 7544893,
+      "generation": "1795488003961980",
+      "crc32c": "Lm9KYg==",
+      "md5_hash": "8m6nJ3BgPPJdOHGmTp6auQ==",
+      "updated_utc": "2026-11-24T02:40:03.985000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_ningbo/checkpoints/latest.pt",
+      "size": 7547019,
+      "generation": "1795489174303433",
+      "crc32c": "lQx8hQ==",
+      "md5_hash": "AWh+g7XX+4vXhhDhemCzOA==",
+      "updated_utc": "2026-11-24T02:59:34.321000+00:00"
+    },
+    "prediction_objects": 0,
+    "object_count": 4
+  },
+  {
+    "directory": "transformer_standard_ptbxl",
+    "logical_name": "transformer_standard_ptbxl",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_ptbxl/checkpoints/best.pt",
+      "size": 7549885,
+      "generation": "1795215174466444",
+      "crc32c": "RmmfCQ==",
+      "md5_hash": "sNCgldf+4eQ5JCBtgghooQ==",
+      "updated_utc": "2026-11-20T22:52:54.482000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_standard_ptbxl/checkpoints/latest.pt",
+      "size": 7553099,
+      "generation": "1795215175903358",
+      "crc32c": "96/vlw==",
+      "md5_hash": "TMmed23tk9S6zzaIr0iDdA==",
+      "updated_utc": "2026-11-20T22:52:55.918000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "transformer_structured_georgia",
+    "logical_name": "transformer_structured_georgia",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_structured_georgia/checkpoints/best.pt",
+      "size": 7554173,
+      "generation": "1795328244094385",
+      "crc32c": "C28A5A==",
+      "md5_hash": "xNrUPYDQH2lf14dkAAYbXg==",
+      "updated_utc": "2026-11-22T06:17:24.121000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_structured_georgia/checkpoints/latest.pt",
+      "size": 7555211,
+      "generation": "1795328244273330",
+      "crc32c": "dDxgqA==",
+      "md5_hash": "STvT9GbSIDu9WTAsytpQeg==",
+      "updated_utc": "2026-11-22T06:17:24.287000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "transformer_structured_ptbxl",
+    "logical_name": "transformer_structured_ptbxl",
+    "evaluation_table_present": true,
+    "complete_marker": true,
+    "incomplete_marker": true,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_structured_ptbxl/checkpoints/best.pt",
+      "size": 7553853,
+      "generation": "1795242581980682",
+      "crc32c": "sXgY+w==",
+      "md5_hash": "nZgmwSQ77ApfVJR5p7T4bw==",
+      "updated_utc": "2026-11-21T06:29:41.995000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/transformer_structured_ptbxl/checkpoints/latest.pt",
+      "size": 7555211,
+      "generation": "1795242583622216",
+      "crc32c": "CCIZpQ==",
+      "md5_hash": "wHD2LjhDt284oOHzDZM4tQ==",
+      "updated_utc": "2026-11-21T06:29:43.638000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 20
+  },
+  {
+    "directory": "waveform_transformer_standard_chapman_shaoxing",
+    "logical_name": "transformer_standard_chapmanshaoxing",
+    "evaluation_table_present": true,
+    "complete_marker": false,
+    "incomplete_marker": false,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing/checkpoints/best.pt",
+      "size": 7544573,
+      "generation": "1795371100992259",
+      "crc32c": "bu4W/A==",
+      "md5_hash": "ZRPIPOCURhscvczNxQ5e0w==",
+      "updated_utc": "2026-11-22T18:11:41.013000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing/checkpoints/latest.pt",
+      "size": 7547723,
+      "generation": "1795377460086931",
+      "crc32c": "vQ/0cQ==",
+      "md5_hash": "3iGdRC5WdjiOh26jqT3tdg==",
+      "updated_utc": "2026-11-22T19:57:40.106000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 18
+  },
+  {
+    "directory": "waveform_transformer_structured_chapman_shaoxing",
+    "logical_name": "transformer_structured_chapmanshaoxing",
+    "evaluation_table_present": true,
+    "complete_marker": false,
+    "incomplete_marker": false,
+    "best_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing/checkpoints/best.pt",
+      "size": 7554237,
+      "generation": "1795410232403119",
+      "crc32c": "sB6jpw==",
+      "md5_hash": "sOq4roXhighWpBNvuix+BQ==",
+      "updated_utc": "2026-11-23T05:03:52.427000+00:00"
+    },
+    "latest_checkpoint": {
+      "name": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing/checkpoints/latest.pt",
+      "size": 7555275,
+      "generation": "1795410232675298",
+      "crc32c": "/mbT1w==",
+      "md5_hash": "PT+L1lmcNiOWtWBlgmNVgA==",
+      "updated_utc": "2026-11-23T05:03:52.689000+00:00"
+    },
+    "prediction_objects": 10,
+    "object_count": 18
+  }
+]

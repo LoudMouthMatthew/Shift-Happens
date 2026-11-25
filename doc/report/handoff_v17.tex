@@ -1,0 +1,613 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,amsmath,hyperref,enumitem,xurl,multicol}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2021}
+\urlstyle{tt}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\setlength{\multicolsep}{4pt plus 1pt minus 1pt}
+\raggedcolumns
+\pagestyle{empty}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.03}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\raggedright\textbf{Evidence:} #1\par}}
+\newenvironment{wideevidence}{\par\noindent\begin{minipage}{\textwidth}\centering\small}{\end{minipage}\par\smallskip}
+\newcommand{\plot}[2]{\begin{wideevidence}\includegraphics[width=.83\textwidth,height=.33\textheight,keepaspectratio]{figures/#1.pdf}\par\smallskip{\small #2}\end{wideevidence}}
+\newcommand{\lead}{\{12,6,4,3,2\}}
+\begin{document}
+\onecolumn\raggedbottom
+\setcounter{page}{33}
+\renewcommand{\thesection}{A.\arabic{section}}
+\begin{multicols}{2}
+\section*{Appendix: Cumulative evidence}
+\textbf{Evidence cutoff:} November 25, 2026, 02:38:42 UTC (consolidated V15 collection).\par
+\textbf{Predecessor:} \textit{Shifts Happen Handoff\_v16.pdf}, 50 pages.\par
+\section*{Executive summary}
+The core scientific result is robust: structured lead dropout improves official two-lead held-out discrimination in all 20 available matched architecture/source/seed comparisons. Mean macro-AUROC gain is +0.1379; all 20 individual fixed-checkpoint 95\% paired group-bootstrap intervals exclude zero on the positive side. Across the balanced primary seed-42 matrix, mean gain is +0.1199. This is evidence for the specified masks and four sources, not arbitrary electrodes, unseen institutions, or clinical readiness.
+
+All 360 earlier bootstrap comparisons remain available. CPU A V14 adds 80 four-way official-mask robustness comparisons: 158 of 160 macro AUROC/AP intervals are entirely positive. Unseen masks favor structured training in 97/104 available matched AUROC comparisons (descriptive). Source identity is decodable from engineered features and four CNN probes; this is not proof of memorization or causal reliance. All 16 unique augmentation configurations now have evaluations (18 directories, two duplicate identities). Clean effects are mixed; the 140 matched full-cohort corruption interactions average +.000498 macro AUROC, with paired uncertainty outstanding.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+\textbf{Workstream}&\textbf{Verified snapshot state}\\\midrule
+Frozen core / replication & 40 runs; 200 model/lead test conditions; seeds 42--44\\
+Paired bootstrap & 360 original contrasts; 80 new four-way interactions\\
+XGBoost & 20 fits; 4 sources $\times$ 5 official lead counts\\
+Augmentation & 16/16 unique evaluated; 18 physical directories\\
+Corruption & 28 matched full-cohort groups; 140 perturbation interactions\\
+Unseen masks / embeddings & 100 GPU pairs, four CPU pairs; 52 GPU embedding conditions\\
+CPU A / B / C V14 & 411 / 49 / 636 committed PASS; B has 68 historical failed attempts\\
+GPU V8 & 154 PASS; runtime disconnected after completion\\\bottomrule
+\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+\smallskip\textbf{Document status.} This appendix forms part of the cumulative master handoff. The preceding 32 pages retain the supplied ICML layout, with targeted content revisions. The appendix retains its section order and uses the original ICML report typography and two-column layout. The exact v15 LaTeX source archive was not recovered; the September proposal source is not equivalent. The supplied revision script reproduces the corrected core plus this editable LaTeX appendix. No course-policy or clinical claims are added.
+
+\section{Frozen research question and design}
+\textbf{Original research question (verbatim from v15, p. 1):} Under cross-dataset shift, how does reduced-lead ECG classification robustness vary across model families and diagnoses, and does structured lead-dropout training consistently improve it?
+
+The three linked analyses retain the original research question: RQ1, official-mask robustness under held-out-source shift; RQ2, transfer to named unfamiliar masks and decodable development-source information; RQ3, whether physiologically motivated waveform diversity adds robustness. RQ2 and RQ3 are follow-up diagnostics rather than a replacement for the original question.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Source & ECGs & NSR & SB & STach & TAb\\\midrule
+PTB-XL & 21,836 & 17,461 & 636 & 826 & 2,345\\
+Georgia/G12EC & 10,329 & 1,749 & 1,675 & 1,258 & 2,304\\
+Chapman-Shaoxing & 10,232 & 1,825 & 3,889 & 1,564 & 1,875\\
+Ningbo & 33,256 & 6,036 & 12,571 & 4,979 & 5,071\\\midrule
+Total & 75,653 & 27,071 & 18,771 & 8,627 & 11,595\\\bottomrule
+\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+\src{Cohort and label-support table retained from predecessor v15, pp. 2--3; cohort counts corroborated by frozen bootstrap record counts. Labels are multi-label, not mutually exclusive.}
+
+\textbf{Data representation.} Canonical 12 physical channels, 500 Hz, 10 seconds (5,000 samples), physical units in mV, median centering, valid-time mask and right-padding for shorter records. Train/validation grouping uses known patient identifiers and waveform-duplicate information; outer rotations keep the full fourth source test-only. Exact duplicate control is not proof of no repeat patients when identifiers are unavailable.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+Lead count & Frozen mask\\\midrule
+12 & I, II, III, aVR, aVL, aVF, V1--V6\\
+6 & I, II, III, aVR, aVL, aVF\\
+4 & I, II, III, V2\\
+3 & I, II, V2\\
+2 & I, II\\\bottomrule\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+Standard training sees all 12 leads; structured training samples each of the five named masks with probability 0.2 and zeros unavailable channels. These are not independent Bernoulli masks. Models share the development-only learning-rate selection rule and validation monitor, mean macro AUROC across the five official masks. Configurations use AdamW, batch size 64, at most 30 epochs, weight decay $10^{-4}$, clip norm 1, early stopping patience 5. The two models differ in capacity and structure, so the architecture contrast is not parameter-matched.
+
+\textbf{Models.} ResCNN: 32-channel stem, four residual stages (64/128/256/256), masked temporal max pooling and four logits. Waveform Transformer: 100 patches of 50 samples across 12 channels, 600-to-128 projection, four encoder layers, eight heads, FFN 256, masked mean pool and four logits. Predictions $\hat y_k=\sigma(z_k)$ are four independent label probabilities; $y_k$ denotes true label. XGBoost uses 120 fixed waveform-summary features with one fit per source/mask (20 total). See v15 pp. 11--14 for model and leakage firewall details.
+\src{Frozen v15 methodology; original production config.json and extension config.json; no protocol edits.}
+
+\section{Evidence chain and integrity}
+\textbf{Current collection (November 25).} All 13,675 manifest SHA-256 entries and four authoritative handoff digests match; 26,614 objects were inventoried and 13,648 files collected, with zero download or parse errors. All 58 evaluated directories match their config hashes and have ten prediction files inventoried. All 280 GPU manifest references and 9,662 chunk references match inventory metadata. Compared with the 07:28 UTC November 24 export: 23,032 new objects, none missing or changed generation. Large binary contents still require verification at consumption. The following table records the earlier November 24 V12 audit, not current counts.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+Check & Result and scope\\\midrule
+ZIP and local catalog & ZIP CRC test passed; 3,441 exported files match catalog SHA-256, zero failures. 6,351 inventoried objects, 2,910 excluded.\\
+Metric tables & 60 tables: 40 core, 16 observed augmentation, 4 XGBoost rotation tables (20 fits).\\
+CPU A numerical audit & 200 frozen test bundles audited in V11; 1,600 diagnosis AUROC/AUPRC values independently cross-checked against original CSVs, max difference $1.11\times10^{-16}$.\\
+Bootstrap & 360 source CSV hashes match CPU B inventory; 3,600 point rows match independently keyed frozen metrics; delta arithmetic max difference $3.18\times10^{-16}$.\\
+Augmentation & 16/16 observed config and results.csv hashes match V11 items. This does not establish 16 unique completed experiments.\\
+Pilot & 100 scenario AUROC/AP values recomputed from exported labels, masks and probabilities, zero observed discrepancy.\\\bottomrule
+\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+\textbf{Table accounting clarification.} The 60 source metric tables comprise 40 original/replication tables, 16 augmentation tables and 4 XGBoost rotation tables containing five lead-specific fits apiece. Together they contain 10,500 result rows: 7,000 original, 2,800 observed augmentation (including duplicate aliases), 700 XGBoost. All 60 saved raw config hashes match; recomputed macro averages from per-label rows differ by at most $2.22\times10^{-16}$. The archive excluded original raw prediction NPZs and checkpoint binaries: this local audit verifies summaries and earlier audit evidence, not a fresh full forward pass or bootstrap resampling from those NPZs.
+
+\subsection*{CPU A V11 independent audit (00:55:47 UTC)}
+
+\par\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrr@{}}\toprule
+Task & PASS & BLOCKED\\\midrule
+Matrix & 40 & 0\\
+Bootstrap & 360 & 0\\
+Numerical bundles & 200 & 0\\
+Bootstrap point matches & 360 & 0\\
+Splits & 4 & 0\\
+Observed GPU evaluation files & 16 & 0\\
+Calibration / existing diagnostics & 5 & 0\\
+XGBoost / software & 2 & 0\\
+Report claims & 0 & 1\\\midrule
+Total & 987 & 1\\\bottomrule
+\end{tabular}\end{center}\par
+
+CPU A V11 completed its historical queue and committed summary and immutable item checkpoints. The missing v15 source blocked the report item; this is not a numerical failure. The independent calibration and error summary CSVs are available. The new local comparison validates selected reported metrics and provenance, without pretending to unblock the original worker's report audit.
+\src{EXPORT\_\allowbreak{}SUMMARY.json; artifact\_\allowbreak{}catalog.csv; recomputed\_\allowbreak{}checks.json; tables/metric\_\allowbreak{}table\_\allowbreak{}checks.csv; tables/cpu\_\allowbreak{}a\_\allowbreak{}numerical\_\allowbreak{}crosscheck.csv; tables/cpu\_\allowbreak{}a\_\allowbreak{}gpu\_\allowbreak{}hash\_\allowbreak{}crosscheck.csv; V11 summary and items.}
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\section{RQ1: official-mask robustness}
+\plot{01_seed42_performance}{Figure A1. Equal-weight source averages from the complete seed-42 matrix. The five x positions are official masks, not arbitrary lead subsets.}
+\end{minipage}\par
+
+\begin{wideevidence}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Seed-42 macro AUROC & 12 & 6 & 4 & 3 & 2\\\midrule
+ResCNN standard & .9300 & .8763 & .8783 & .8777 & .8545\\
+ResCNN structured & .9279 & .9233 & .9249 & .9248 & .9235\\
+Transformer standard & .8963 & .7963 & .7894 & .7863 & .7380\\
+Transformer structured & .9179 & .9097 & .9138 & .9144 & .9089\\
+XGBoost & .8153 & .7802 & .7928 & .7886 & .7664\\\bottomrule
+\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Primary seed-42 structured-minus-standard two-lead gains range from +0.0477 to +0.2033 (8/8 positive; mean +0.1199). Across all 20 available matched seed/source/model pairs the mean gain is +0.1379, range +0.0118 to +0.3074. At 12 leads the mean gain is much smaller (+0.0063), only 11/20 positive, so it is inaccurate to say structured training improves every condition.
+
+\textbf{Interpretation:} robustness is not simply the highest twelve-lead AUROC. The training intervention reduces degradation from removing leads, especially for the Transformer, while the ResCNN often remains the stronger absolute classifier. A high held-out score does not establish generalization to a fifth source. Seed 44 covers only PTB-XL and Ningbo: seed-42 equal-source averages are the primary balanced summary; other pooled means are descriptive sensitivity summaries.
+\src{tables/seed42\_\allowbreak{}macro\_\allowbreak{}means.csv, all\_\allowbreak{}run\_\allowbreak{}macro\_\allowbreak{}means.csv, structured\_\allowbreak{}minus\_\allowbreak{}standard.csv, xgboost\_\allowbreak{}macro\_\allowbreak{}means.csv.}
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\subsection{Seed consistency and fixed-checkpoint uncertainty}
+\plot{03_bootstrap_two_lead}{Figure A2. Each dot is a matched two-lead strategy difference; bars show its own 95\% group-bootstrap interval (2,000 resamples). No pooled CI is implied.}
+\end{minipage}\par
+\begin{multicols}{2}
+
+\par\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrr@{}}\toprule
+Leads & Pairs & Mean AUROC $\Delta$ & Positive & CI $>0$ & CI $<0$\\\midrule
+12 & 20 & +.0063 & 11 & 11 & 7\\
+6 & 20 & +.0801 & 19 & 18 & 1\\
+4 & 20 & +.0849 & 20 & 20 & 0\\
+3 & 20 & +.0872 & 20 & 20 & 0\\
+2 & 20 & +.1379 & 20 & 20 & 0\\\bottomrule
+\end{tabular}\end{center}\par
+
+At two leads the 20 AUPRC gains average +0.2120; 19/20 are positive and 19 intervals exclude zero positively. Macro AUROC gains average +0.0615 for ResCNN and +0.2143 for Transformer across their ten pairs. These are not 20 independent institutions or training experiments: models share test cohorts and some development records. Confidence intervals quantify held-out cohort sampling for fixed checkpoints, not retraining variability. Do not report a pooled significance test or an architecture-wide causal effect. The V9 Holm/BH values are exploratory normal-approximation diagnostics, not bootstrap-test p-values or confirmatory multiplicity-adjusted claims.
+
+\textbf{Bootstrap unit counts:} PTB-XL 18,867 groups / 21,836 ECGs; Georgia 10,236 / 10,329; Chapman 10,219 / 10,232; Ningbo 33,253 / 33,256. The nearly record-level counts outside PTB-XL reflect limited known grouping information; residual patient dependence remains possible.
+\src{tables/bootstrap\_\allowbreak{}all\_\allowbreak{}metrics.csv; bootstrap\_\allowbreak{}macro\_\allowbreak{}summary.csv; CPU V9 METHODS\_\allowbreak{}AND\_\allowbreak{}LIMITATIONS.md.}
+
+\subsection{Architecture, lead degradation and diagnosis effects}
+The additional 120 V8 comparisons close the original 40-run lead-loss analysis: 160 within-checkpoint comparisons now cover 12-to-6, 12-to-4, 12-to-3 and 12-to-2. Together with 100 strategy and 100 architecture comparisons, this is the complete 360-comparison frozen bootstrap plan (3,600 rows, macro plus four diagnoses, AUROC and AP). These are \emph{official} masks. They are not unfamiliar-mask evaluations.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrr@{}}\toprule
+Architecture & Standard loss & Structured loss & Reduction in loss\\\midrule
+ResCNN & .06810 & .00409 & .06402\\
+Transformer & .20670 & .00746 & .19923\\\bottomrule
+\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Mean 12-to-2 AUROC loss is $\mathrm{AUROC}_{12}-\mathrm{AUROC}_{2}$, aggregated descriptively over ten available seed/source pairs per model/strategy. Structured training sharply reduces loss for both architectures. The larger Transformer benefit is consistent with its larger standard-training failure; it does not demonstrate that attention itself causes that sensitivity.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrr@{}}\toprule
+Transformer minus CNN & Standard (mean) & Structured (mean) & All-pair positive\\\midrule
+12 leads & -.0256 & -.0079 & 5/20\\
+6 leads & -.1019 & -.0101 & 1/20\\
+4 leads & -.0941 & -.0080 & 2/20\\
+3 leads & -.0971 & -.0076 & 2/20\\
+2 leads & -.1642 & -.0113 & 2/20\\\bottomrule
+\end{tabular}\end{wideevidence}
+
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+Two-lead diagnosis & Mean $\Delta$ AUROC & Min & Max & Positive\\\midrule
+NSR & +.1845 & +.0094 & +.3517 & 20/20\\
+SB & +.0697 & -.0185 & +.2014 & 19/20\\
+STach & +.1460 & -.0004 & +.6800 & 19/20\\
+TAb & +.1513 & +.0569 & +.2658 & 20/20\\\bottomrule
+\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Diagnosis results are not uniform; one SB and one STach comparison are negative. AUROC measures ranking, not thresholded sensitivity. AUPRC is average precision and depends on prevalence. The all-label macro gain should not be generalized to every label, source, or threshold. Use the attached keyed per-diagnosis tables to cite individual results rather than cherry-pick the largest gains.
+
+\end{multicols}
+\plot{02_two_lead_pairs}{Figure A3. Seed-specific two-lead point estimates; lines indicate the observed range, not confidence intervals.}
+\begin{multicols}{2}
+\src{tables/lead\_\allowbreak{}degradation.csv; transformer\_\allowbreak{}minus\_\allowbreak{}rescnn.csv; structured\_\allowbreak{}minus\_\allowbreak{}standard.csv; bootstrap\_\allowbreak{}all\_\allowbreak{}metrics.csv.}
+
+\subsection{Direct robustness interactions and decision stability}
+For reduced mask $L$, the four-way contrast is $(M_{std,12}-M_{std,L})-(M_{struct,12}-M_{struct,L})$. Positive means a smaller degradation with structured training. CPU A V14 resamples the same held-out groups for all four predictions; all 2,000 draws are valid per metric row. This extends, rather than replaces, the original 360 comparisons.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+Leads & Mean AUROC interaction & Mean AP interaction & AUROC CI $>0$ & AP CI $>0$\\\midrule
+2 & +.1316 & +.1925 & 20/20 & 20/20\\
+3 & +.0810 & +.1377 & 20/20 & 20/20\\
+4 & +.0786 & +.1315 & 20/20 & 20/20\\
+6 & +.0738 & +.1254 & 19/20 & 19/20\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+All 160 macro point estimates are positive, 158 individual intervals exclude zero positively. At two leads the mean AUROC loss reduction is .0640 for the CNN and .1992 for the Transformer. These are fixed-checkpoint intervals, not simultaneous inference, retraining uncertainty or uncertainty across hospitals.
+Figure A7 in Section A.11 shows the original descriptive interaction means and observed ranges.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}llrr@{}}\toprule
+Model & Training & Mean 12-to-2 decision flip rate & Mean rank correlation\\\midrule
+CNN & Standard & 12.38\% & .7083\\
+CNN & Structured & 2.57\% & .9638\\
+Transformer & Standard & 33.11\% & .3459\\
+Transformer & Structured & 6.41\% & .8892\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Transition values average four diagnoses within ten source/seed conditions per architecture/strategy. Mask-specific development thresholds mean flips are not solely probability changes. Persistent errors are not proof of wrong labels.
+\src{CPU A V14 items/robustness\_interaction and core\_prediction\_transitions; update/tables/cpu\_a\_bootstrap\_rows.csv and cpu\_a\_transition\_rows.csv.}
+
+\section{Baseline, calibration and error diagnostics}
+\subsection*{XGBoost baseline}
+Twenty distinct fits (one per source and official lead mask) are verified. Equal-source mean macro AUROC is 0.8153 at twelve leads and 0.7664 at two leads; AUPRC is 0.5045 and 0.4464, respectively. Two-lead structured ResCNN and Transformer outperform the matching XGBoost baseline in all four seed-42 held-out sources, with average AUROC advantages +0.1571 and +0.1425. Standard Transformer averages -0.0283 vs XGBoost at two leads and wins only one of four sources. Hence a fixed-feature control remains scientifically informative. XGBoost is separately fit to each mask, unlike a single waveform checkpoint across masks; these are valid protocol comparisons, not identical feature/compute budgets.
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\subsection*{Calibration}
+\plot{06_brier}{Figure A4. Descriptive average per-label Brier scores for the 40 core runs across official masks (lower is better).}
+\end{minipage}\par
+
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+Two leads & Brier standard & Brier structured & ECE standard & ECE structured\\\midrule
+ResCNN & .1484 & .0999 & .1641 & .0907\\
+Transformer & .2495 & .1035 & .2602 & .0894\\\bottomrule
+\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Brier score averages squared probability error; ECE10 measures binwise calibration discrepancy. Descriptive mean over 800 label/lead/run rows. These metrics depend on prevalence and cohort mixture; they complement discrimination rather than replace it. Lower average Brier or ECE does not establish prospectively reliable clinical probability calibration. No test-set recalibration was fit.
+\src{V11 verified\_\allowbreak{}calibration\_\allowbreak{}brier\_\allowbreak{}ece.csv; tables/calibration\_\allowbreak{}means.csv; xgboost\_\allowbreak{}macro\_\allowbreak{}means.csv; dl\_\allowbreak{}minus\_\allowbreak{}xgboost.csv.}
+
+\subsection{Decision thresholds and model disagreement}
+F1 depends on the threshold policy; AUROC and AP do not. Frozen primary per-lead thresholds are derived from development-validation data only. The separate sensitivity experiment compares that policy with a shared validation-derived twelve-lead threshold on the same held-out predictions. It is not test-optimized calibration.
+
+\par\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrr@{}}\toprule
+Two-lead F1 & Per-lead & Shared 12-lead & Difference\\\midrule
+ResCNN standard & .5985 & .4531 & +.1454\\
+ResCNN structured & .7019 & .7007 & +.0012\\
+Transformer standard & .4205 & .2027 & +.2177\\
+Transformer structured & .6529 & .6464 & +.0065\\\bottomrule
+\end{tabular}\end{center}\par
+
+A shared twelve-lead operating threshold harms standard models much more than structured models in this descriptive analysis. This is consistent with probability/decision stability under the specified lead reductions. It is not a causal decomposition of calibration shift. A deployment may not have a labeled validation cohort for every mask; the shared-threshold sensitivity exposes this assumption.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+Two-lead micro observed labels & Disagree & Both wrong & CNN wrong & Tr. wrong\\\midrule
+Standard & .3434 & .0993 & .1816 & .3604\\
+Structured & .0809 & .0973 & .1303 & .1453\\\bottomrule
+\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+The error-overlap analysis compares aligned predictions of two model families at the corresponding frozen decision rules. Lower disagreement with structured training does not prove that embeddings are source-invariant, that predictions are identical, or that both architectures learn the same morphology. The shared error fraction remains close to 0.10. Use per-diagnosis and per-source outputs to characterize failure modes; avoid interpreting disagreement as uncertainty calibrated for individual patients.
+
+\subsection*{XGBoost feature importance}
+The five largest mean normalized total-gain features among the 12-lead models are aVR/power\_\allowbreak{}0p5\_\allowbreak{}5 (0.0935), aVR/iqr (0.0723), III/zero\_\allowbreak{}crossing\_\allowbreak{}rate (0.0668), V1/p05 (0.0617), and aVR/p05 (0.0610). These are model-specific native split-gain summaries, not validated physiological mechanisms or causal feature attributions. Correlated lead features can share or redistribute gain.
+
+\subsection*{Poster-ready takeaway}
+Structured training improves not just two-lead ranking but also descriptive probability scores and reduces threshold-policy sensitivity; its value is more than an isolated AUROC point. The classical baseline shows that a complex architecture trained only with full input can underperform a simpler lead-specific method. Present the baseline and calibration as supporting analyses rather than replacing the primary result.
+\src{tables/threshold\_\allowbreak{}sensitivity.csv (CPU V3); error\_\allowbreak{}overlap\_\allowbreak{}summary.csv (CPU V5); xgboost\_\allowbreak{}12lead\_\allowbreak{}importance.csv (CPU V6).}
+
+\section{RQ2: scope of generalization and source dependence}
+\textbf{Unseen named masks.} GPU V8 evaluated I/V2, II/V2, I/II/V3 and I/II/V2/V5 using the evaluation-only adapter and frozen checkpoints. The original mask definitions and held-out cohorts are unchanged. Four additional CPU B pairs use a matched CPU backend within each pair. The effects below are point estimates; paired group intervals are outstanding.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+Condition & Positive AUROC & Mean $\Delta$ AUROC & Mean $\Delta$ AP & Official gain*\\\midrule
+Original CNN & 28/32 & +.0286 & +.0537 & +.0505\\
+Original Transformer & 40/40 & +.1278 & +.2208 & +.1721\\
+Augmented CNN & 9/12 & +.0255 & +.0435 & +.0509\\
+Augmented Transformer & 16/16 & +.1079 & +.2040 & +.1485\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+{\small *Official same-cardinality strategy gains on exactly the GPU run pairs, not a balanced all-source estimate.}
+\end{multicols}
+\plot{08_unseen_gains}{Figure A4a. Structured-minus-standard AUROC gains for official and unseen masks, GPU-only matched groups.}
+\begin{multicols}{2}
+
+All 56 Transformer macro AUROC contrasts favor dropout, compared with 37/44 CNN contrasts. Seven CNN contrasts are negative (largest negative about -.0133, original PTB-XL seed 43 I/II/V2/V5). The benefit transfers beyond trained masks but is smaller on average for unfamiliar masks. Different lead identities carry different diagnostic information; this is not full mask invariance.
+
+\par\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}llrrr@{}}\toprule
+CPU B holdout & Mask & Standard & Structured & Gain\\\midrule
+Georgia & II/V2 & .8226 & .8686 & +.0460\\
+Georgia & I/V2 & .7858 & .7887 & +.0030\\
+PTB-XL & II/V2 & .8304 & .8649 & +.0346\\
+PTB-XL & I/V2 & .8116 & .8172 & +.0056\\\bottomrule\end{tabular}\end{center}\par
+
+Together 97/104 available comparisons favor dropout. Original coverage is 76/80 groups (missing seed-42 CNN I/II/V3 and I/II/V2/V5 in PTB-XL and Georgia); augmented coverage is 28/32 (ambiguous Chapman CNN excluded). Do not pool backends as numerically interchangeable.
+\src{GPU V8 unseen and CPU B unseen-mask records; \nolinkurl{update/tables/gpu_unseen_metric_rows.csv}; \nolinkurl{update/tables/cpu_b_unseen_pairs.csv}.}
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\subsection{Diagnosis and replication of unseen-mask results}
+\begin{wideevidence}\begin{tabular}{@{}llrr@{}}\toprule
+Model & Diagnosis & Mean AUROC gain & Positive groups\\\midrule
+CNN & NSR & +.0463 & 40/44\\
+CNN & SB & +.0070 & 36/44\\
+CNN & STach & +.0055 & 38/44\\
+CNN & TAb & +.0523 & 32/44\\
+Transformer & NSR & +.2245 & 56/56\\
+Transformer & SB & +.1025 & 56/56\\
+Transformer & STach & +.0995 & 56/56\\
+Transformer & TAb & +.0619 & 47/56\\\bottomrule\end{tabular}\end{wideevidence}
+\end{minipage}\par
+\begin{multicols}{2}
+
+Original Transformer GPU groups favor dropout for seeds 42 (16/16), 43 (16/16), 44 (8/8); original CNN groups 7/8, 14/16, 7/8 respectively. The CPU pairs contribute four additional positive seed-42 CNN results. This is descriptive replication, not independently replicated diagnosis-level significance. AUROC is threshold-free; F1 for alternate masks requires development-only mask-specific thresholds or explicitly labeled transferred thresholds.
+\subsection{Development-only source identifiability}
+Joint diagnosis-pattern Jensen--Shannon divergence (bits) is approximately .329--.334 for PTB-XL versus each other source and .00133 for Chapman versus Ningbo. Label similarity does not imply waveform similarity. The source probe is fit on development train and evaluated on group-disjoint development validation, not the fourth diagnosis-test source. Primary metric is three-class balanced accuracy, chance $1/3$.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Holdout & Label only & Acquisition & 2L features & 12L features & 12L centered\\\midrule
+PTB-XL & .333 & .336 & .488 & .583 & .588\\
+Georgia & .539 & .333 & .576 & .650 & .526\\
+Chapman & .539 & .336 & .598 & .869 & .731\\
+Ningbo & .626 & .336 & .595 & .877 & .740\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Acquisition-only inputs are sample rate, count, duration and missingness indicators; this is not all possible acquisition metadata. Feature probes use 120 waveform summaries; diagnosis-pattern centering is development-fitted and exploratory, not removal of all confounding.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrr@{}}\toprule
+Holdout & Standard CNN 2L & Structured CNN 2L & Difference\\\midrule
+PTB-XL & .4618 & .5452 & +.0835\\
+Georgia & .5814 & .6682 & +.0868\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+These four completed neural probes decode source above chance. The development validation cohort was also used for backbone selection; it is not an independent clinical test set. Improved reduced-lead robustness does not imply source invariance. Source accessibility is not evidence of literal record memorization, membership inference, or causal reliance on source information for diagnosis.
+\src{CPU C dataset\_shift, feature\_source\_probe, acquisition\_source\_probe; CPU B development\_source\_probe and label controls; update/tables.}
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\subsection{Frozen embeddings and remaining source-probe analysis}
+\begin{wideevidence}\begin{tabular}{@{}lrr@{}}\toprule
+Extraction & Matched groups & Individual conditions\\\midrule
+Original 2L & 6 & 12\\
+Original 12L & 6 & 12\\
+Augmented 2L & 7 & 14\\
+Augmented 12L & 7 & 14\\\midrule
+GPU total & 26 & 52\\
+Existing CPU B 2L probes & 2 & 4\\\bottomrule\end{tabular}\end{wideevidence}
+\end{minipage}\par
+\begin{multicols}{2}
+
+GPU V8 persisted pooled pre-dropout embeddings on canonical development train and validation. The 52 conditions are extracted features, not completed probe experiments. Original 12-lead CNN embeddings for both strategies in PTB-XL and Georgia are absent; ambiguous augmented Chapman CNN pairs are excluded at both lead counts. Do not infer completed probes from extraction counters.
+
+The remaining CPU analysis should verify binary content, checkpoint identity, exact aligned record/group keys and source/label metadata; fit matched source probes and diagnosis-controlled comparisons, preserve label-only and engineered-feature baselines. A low probe score is not proof of invariance. Any geometry analysis needs aligned examples and a defined normalization. No held-out source is used for probe fitting or model selection. CPU C's 636 completed diagnostic tasks include feature/acquisition probes, risk/aggregation, cross-model and seed errors, persistent errors, XGBoost complementarity, training histories and lineage checks. These are supporting evidence, not independent experimental replications.
+\src{GPU V8 items/embedding and referenced manifests; update/tables/gpu\_embedding\_groups.csv; CPU C worker reports.}
+
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\section{RQ3: mild augmentation clean-test evidence}
+\plot{04_augmentation_deltas}{Figure A5. All 16 unique augmentation configurations, earliest evaluated alias per identity, chosen independently of held-out scores; marker colors retain the original convention.}
+\end{minipage}\par
+
+\begin{wideevidence}\begin{tabular}{@{}rrrrrr@{}}\toprule
+Leads & Pairs & Mean $\Delta$ AUROC & Positive & CI $>0$* & CI $<0$*\\\midrule
+12 & 16 & +.001718 & 10/16 & 7/17 & 7/17\\
+6 & 16 & -.001585 & 8/16 & 7/17 & 7/17\\
+4 & 16 & +.004340 & 12/16 & 10/17 & 4/17\\
+3 & 16 & +.004563 & 11/16 & 9/17 & 3/17\\
+2 & 16 & -.000314 & 9/16 & 7/17 & 6/17\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+{\small *17 physical checkpoint contrasts including aliases; structured Ningbo Transformer missing. Individual fixed-checkpoint intervals, not simultaneous inference.}
+
+Two-lead mean AUROC is effectively zero. Macro AUPRC intervals at two leads are positive for five and negative for eight of the 17 physical comparisons. The clean results do not establish a universal benefit. Both Ningbo Transformer evaluations are now present: standard .7838 to .7727 (-.0111), structured .9296 to .9370 (+.0074). CPU A still lacks the latter checkpoint's five bootstrap and five diagnostic tasks. The original and augmented implementations and some worker counts differ; contrasts are augmentation-associated rather than controlled causal effects.
+\src{update/tables/clean\_augmentation\_contrasts.csv; cpu\_a\_bootstrap\_rows.csv; consolidated macro metrics and run index.}
+
+
+\subsection{Critical augmentation identity and marker reconciliation}
+Historically, V10/V11 counted 16 physical directories with 14 unique keys. The current inventory contains 18 evaluated directories and all 16 unique architecture/strategy/source/seed keys. The two duplicate Chapman CNN identities remain unresolved.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}p{.29\textwidth}Xrr@{}}\toprule
+Logical configuration & Alias suffix / interpretation & $\Delta$ AUROC (2) & Marker\\\midrule
+CNN standard Chapman & \nolinkurl{chapman_shaoxing}, earliest & +.02663 & Yes\\
+CNN standard Chapman & \nolinkurl{chapmanshaoxing}, duplicate & +.00865 & Yes\\
+CNN structured Chapman & \nolinkurl{chapman_shaoxing}, earliest & -.00129 & No\\
+CNN structured Chapman & \nolinkurl{chapmanshaoxing}, duplicate & -.00088 & Yes\\
+Transformer standard Chapman & \nolinkurl{waveform_transformer_...}, evaluated & -.03802 & No\\
+Transformer structured Chapman & \nolinkurl{waveform_transformer_...}, evaluated & +.00120 & No\\\bottomrule\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+Distinct checkpoint hashes show the duplicate CNN results are not simply interchangeable filenames. Earliest evaluation is a reproducible, outcome-independent provisional rule, not final adjudication. Select the authoritative run by planned queue identity, recorded configuration, checkpoint provenance and completeness; retain both aliases and report sensitivity. Do not select the higher held-out AUROC. The alternate CNN aliases change the descriptive mean but do not remove the mixed clean-test result. Keep both checkpoint hashes and never choose by held-out performance.
+
+\textbf{Current marker status.} Fourteen of 18 evaluated directories have COMPLETE.json and all fourteen also have INCOMPLETE; four have neither marker. All 18 have matching config hashes and complete prediction inventories. Marker counts alone are not proof of payload validity. The partial Chapman standard Transformer alias has an already evaluated logical counterpart: do not resume it by basename.
+
+Final acceptance requires actual binary hash verification, aligned cohorts, exact checkpoint/config/manifest/label identities and preserved aliases. Both Ningbo Transformer evaluations are complete. No additional training is required to close the original augmentation design; only the missing structured Ningbo CPU analysis remains.
+\src{Final export run\_index.json; update/tables/clean\_augmentation\_contrasts.csv; historical marker reconciliation retained in v16 evidence.}
+
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\subsection{Perturbation pilot: reproduced, not an augmentation result}
+\plot{05_perturbation_pilot}{Figure A6. Original-model pilot, 4 PTB-XL checkpoints $\times$ 5 masks $\times$ 5 mild perturbations. Equal-weight descriptive scenario means.}
+\end{minipage}\par
+
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+Perturbation & $n$ scenarios & Mean $\Delta$ AUROC & Min & Max\\\midrule
+Baseline wander & 20 & +.00363 & -.01037 & +.01960\\
+Gain & 20 & +.00072 & -.00478 & +.00523\\
+Gaussian noise & 20 & +.00327 & -.00600 & +.01313\\
+Lead corruption & 20 & +.00012 & -.00454 & +.00683\\
+Time shift & 20 & -.00056 & -.03088 & +.01592\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+All 100 scenarios use the same 128 deterministic held-out PTB-XL records. AUROC and AP were independently reproduced from the exported per-record probabilities, true labels and observation masks. Near-zero mean deltas are not evidence that the perturbations are beneficial, innocuous in every diagnosis, or adequate for realistic wearable corruption. Rare positive SB/STach labels and shared records limit inference. Some scenario changes are negative. The saved-clean probability difference reached 0.0003202 in a ResCNN case; cross-runtime inference should not be assumed bitwise identical.
+
+\textbf{Interpretation.} The later full-cohort evaluation below supersedes the pilot as the main corruption evidence; the pilot remains a separate workflow check.
+\src{tables/perturbation\_recomputed.csv; perturbation\_summary.csv; extensions/perturbation\_pilot\_v1/.}
+
+\subsection{Full-cohort matched corruption robustness}
+GPU V8 evaluated 14 unambiguous original/augmented checkpoint pairs at 2 and 12 leads under five mild perturbations (28 groups, 140 interactions). Clean and corrupted predictions use the same backend within each pair, matched deterministic perturbation draws and frozen development thresholds. Ambiguous Chapman CNN identities are excluded. Define $D=M_{clean}-M_{corr}$; the interaction is $D_{orig}-D_{aug}$. Absolute corrupted-input gain is $M_{aug,corr}-M_{orig,corr}$; the two quantities need not agree.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrr@{}}\toprule
+Perturbation & 2L mean AUROC interaction & 12L mean & Positive\\\midrule
+Baseline wander & +.002855 & +.001522 & 21/28\\
+Gain & -.000011 & +.000044 & 18/28\\
+Gaussian noise & +.000433 & -.000237 & 15/28\\
+Lead corruption & +.000144 & +.000030 & 17/28\\
+Time shift & +.000122 & +.000080 & 15/28\\\bottomrule\end{tabular}\end{wideevidence}
+
+\plot{09_corruption_interactions}{Figure A6a. Mean macro AUROC robustness interaction by perturbation and lead count. Point estimates, not confidence intervals.}
+
+\begin{wideevidence}\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Mean interaction & Positive & Absolute corrupt gain\\\midrule
+AUROC & +.000498 & 86/140 & +.000536\\
+AUPRC & +.001117 & 84/140 & +.001551\\
+F1 & +.000697 & 72/140 & +.009914\\\bottomrule\end{tabular}\end{wideevidence}
+\begin{multicols}{2}
+
+Mild augmentation yields modest and heterogeneous effects; baseline wander has the strongest descriptive interaction. Paired group-bootstrap uncertainty is outstanding. Choosing a new augmentation regimen based on these held-out findings is exploratory, not confirmation. These conditions do not establish severe corruption or real-world clinical robustness.
+\src{GPU V8 items/corruption; update/tables/gpu\_corruption\_metric\_rows.csv.}
+
+
+\section{Execution history and reproducibility}
+\textbf{Frozen provenance:}\par
+\nolinkurl{73a98b52d4013ce0c06640b3518286d003236348} (original scientific implementation)\\
+\nolinkurl{4d64b1cdd2910f1da7f99a583e31c8d15929b2ac} (extension implementation)\\
+\nolinkurl{gs://shift-happens-514706-data/} is durable project state. The private repository is \nolinkurl{LoudMouthMatthew/Shift-Happens}. Current PR/branch state is not verified by the export. The augmentation config SHA-256 is \nolinkurl{08c03781a0774d58d69ea7198ffc46378ef57dd16b26af52144501f83dc6943c}; independent augmentation RNG seed 2026, original training seed 42.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+Checkpoint & Event / lesson\\\midrule
+Sept.--Nov. 13 & Freeze label/split contracts, scientific protocol, code integration; source and validation leakage checks, real-data smoke tests.\\
+Nov. 14--21 & Original 16 + replication 16 + partial seed-44 8 = 40 runs. CPU/GPU reproduction differences investigated; saved-prediction metrics verified separately.\\
+Nov. 20--23 & Original perturbation pilot, XGBoost 20 fits, strategy/architecture/lead bootstrap extensions; L4 augmentation interrupted and resumed. Alias variations created duplicate Chapman experiments.\\
+Nov. 24 00:25 & CPU B V10 snapshot committed: 360 comparisons, 120 new lead comparisons, 16 observed GPU tables.\\
+Nov. 24 00:55 & CPU A V11 audit finished; 987 PASS, one report BLOCKED.\\
+Nov. 24 01:19--02:01 & A100 extraction failure left 75,653 zero-byte headers; incorrect V6 wget fallback ran for 40 minutes, then interrupted. 3,600 nonempty headers recovered, 72,053 still zero-byte.\\
+Nov. 24 02:05:49 & Native RARLAB unrar V7 recovered verified local GCS archive in 3.13 minutes. 75,653 manifest records validated and representative waveforms loaded. No external downloads or GCS writes.\\
+Nov. 24 02:31 & CPU A V12 read-only export captured the current artifact inventory; Ningbo standard Transformer partial checkpoint persisted.\\
+Nov. 24 03:02 & V13 export verifies latest two CPU B snapshot manifests. No changed numerical files versus V12. Standard Ningbo checkpoint advanced; both Ningbo Transformer evaluations still absent.\\
+Nov. 24 17:19 & GPU V8 finite queue completed 154 groups; both Ningbo Transformer augmentation evaluations present. CPU A recovery and CPU B/C final handoffs committed.\\
+Nov. 25 02:38 & Consolidated V15 export finished; all four handoff hashes verified.\\\bottomrule\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+\subsection*{Carry-forward engineering guardrails}
+Colab is disposable compute. Use GCS for durable state, versioned code for provenance, and exact frozen manifests for data. Verify archive against GCS checksum before native RARLAB extraction. Do not use unar/7z methods that previously produced broken placeholders; never enable automatic whole-corpus PhysioNet recovery on a GPU. The 14,711,264,227-byte RAR archive restored to the exact \nolinkurl{training/} root. Distinguish empty from missing files and validate referenced signals. No package reinstalls or runtime reset without a diagnosed need. Before any resume, check completion and alias inventory, checkpoint compatibility, RNG and optimizer state, original worker count, and \nolinkurl{runtime.n_test} guardrail. Do not overwrite original runs or blindly rerun an evaluated model. Ensure child processes stop on interruption and final sync verifies durable payloads. A successful process exit, a marker, a table, a checksum, and a scientific conclusion are different gates.
+\src{Earlier project continuity record, November 24 diagnostic/restore logs, and exported configuration and object metadata. Historical engineering incidents are not new tests of scientific claims.}
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\section{Remaining work and final acceptance gates}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}p{.26\textwidth}X@{}}\toprule
+Owner / priority & Action and acceptance gate\\\midrule
+CPU / RQ1 & Verify prediction chunks, label masks and record alignment; paired unseen-mask intervals and official/unseen interaction. Retain cross-seed and diagnosis scope.\\
+CPU / RQ2 & Verify embedding chunks and group-safe provenance; fit development-only source probes, compare against label-only and feature controls.\\
+CPU / RQ3 & Paired corruption interactions, diagnosis effects and calibration; finish five bootstrap and five diagnostic tasks for structured Ningbo Transformer.\\
+Team / final freeze & Resolve Chapman aliases by provenance; document four absent original and four absent augmented unseen groups and missing embeddings. Do not automatically restart GPU or CPU B.\\
+Report / poster & Claim-to-evidence audit, including uncertainty and clinical limits; retain existing formatting. Verify current course-staff instructions separately.\\
+Repository / release & Verify live branch/PR status and final commit; preserve reviewed protocol and tests.\\\bottomrule\end{tabularx}\end{wideevidence}
+\end{minipage}\par
+\begin{multicols}{2}
+
+\textbf{Stop rule.} No new training or inference is authorized in this revision. CPU workload decisions are deferred. The reported 200.46 CU is the original-research working budget; the additional 500 CU is reserved for explicitly justified extensions; 700.46 CU is the final ceiling. Use standard CPU configurations where practical. Additional inference requires a specific unresolved research need.
+\subsection*{Final export}
+The November 25 consolidated V15 export is collected and verified. Preserve it, earlier exports and exact generation-pinned lineage. Large binary content validation and downstream statistics remain distinct from this export audit.
+\subsection*{Final handoff checklist}
+\begin{itemize}
+\item All 16 augmentation identities evaluated; duplicate lineage remains unresolved.
+\item All 154 GPU V8 groups completed; coverage and binary validation limitations explicit.
+\item Original 40 runs and 360 bootstrap comparisons unchanged; new results append-only.
+\item Final claim-to-evidence audit and submission requirements pending.
+\end{itemize}
+
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\section{Changes to predecessor v16 and claim review}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}p{.24\textwidth}X@{}}\toprule
+Location & Verified update / replacement language\\\midrule
+Abstract and core findings & Preserve 40 original runs; 20/20 official two-lead gains; 158/160 positive four-way macro intervals.\\
+Methods & Frozen source rotations, labels, masks and validation-only thresholds unchanged.\\
+Unseen masks & 97/104 available AUROC contrasts positive; descriptive; not arbitrary-mask invariance.\\
+Source dependence & Four neural probes and engineered-feature evidence; 52 GPU embedding conditions pending analysis. Not memorization.\\
+Augmentation & All 16 unique identities evaluated; mixed clean results; 140 full-cohort corruption interactions, small mean and outstanding paired intervals.\\
+Operations & CPU A 411, B 49, C 636, GPU 154 passing outcomes. CPU B historical failures retained. CPU workloads deferred.\\\bottomrule\end{tabularx}\end{wideevidence}
+\end{minipage}\par
+\begin{multicols}{2}
+
+CPU C audited 26 selected v16 numerical claims: 24 within tolerance, two rounding discrepancies. Mean 12-to-2 AUROC degradation structured CNN .004085406 (rounds .00409) and standard Transformer .206695203 (rounds .20670). The conclusion is unchanged. The PTB-XL record versus group bootstrap sensitivity for four seed-42 contrasts is available; for example, two-lead CNN AP gain .0280, group interval [.0210,.0349], record interval [.0215,.0349]. Group intervals remain primary. This is not a comprehensive audit of the unavailable original ICML source or external citations.
+\subsection*{Abstract wording for the eventual editable ICML source}
+We study reduced-lead ECG classification under cross-dataset shift using PTB-XL, Georgia/G12EC, Chapman-Shaoxing and Ningbo. Across 40 frozen residual CNN and waveform Transformer runs, all 20 matched official two-lead macro-AUROC differences favor structured training (mean +.1379); individual paired group intervals are positive. Direct robustness interactions support reduced degradation (158/160 macro AUROC/AP intervals entirely positive). Unseen-mask gains favor dropout in 97/104 available comparisons, particularly Transformers. Source information is decodable in limited neural and engineered-feature probes. Mild augmentation has mixed clean effects and modest matched corruption effects (mean AUROC interaction +.000498). Unseen and corruption intervals and full neural source probes remain outstanding. Evidence supports tested conditions, not clinical deployment or arbitrary electrodes.
+\subsection*{Defense guidance}
+Lead with the controlled holdout design and original official-mask results. Separate point estimates from fixed-checkpoint intervals, source identifiability from causal reliance, and clean gains from corruption interactions. Negative findings qualify the scope; they do not negate the original result.
+
+
+\section{Evidence map and reproducibility package}
+All source paths below are relative to the exported ZIP's \nolinkurl{artifacts/} directory, except top-level inventory/catalog. The analysis bundle contains reproducible scripts and full source-keyed derived tables; figures are available as PNG and vector PDF.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}\toprule
+Evidence family & Source and derived outputs\\\midrule
+Original / replication & \nolinkurl{production/}, \nolinkurl{replication/}; frozen\_\allowbreak{}run\_\allowbreak{}inventory.csv, metric\_\allowbreak{}table\_\allowbreak{}checks.csv, seed42\_\allowbreak{}macro\_\allowbreak{}means.csv, structured\_\allowbreak{}minus\_\allowbreak{}standard.csv, transformer\_\allowbreak{}minus\_\allowbreak{}rescnn.csv, lead\_\allowbreak{}degradation.csv.\\
+Baseline & \nolinkurl{extensions/cpu_analysis_v1/xgboost/}; xgboost\_\allowbreak{}macro\_\allowbreak{}means.csv, dl\_\allowbreak{}minus\_\allowbreak{}xgboost.csv; V6 native importance.\\
+Bootstrap & CPU V1/V4/V7/V8 source files; V10 \nolinkurl{overnight_synthesis/snapshots/20261124T002557Z_48129d35a1/}; bootstrap\_\allowbreak{}all\_\allowbreak{}metrics.csv and bootstrap\_\allowbreak{}macro\_\allowbreak{}summary.csv.\\
+Calibration and error & CPU V2/V3/V5 and V11; calibration\_\allowbreak{}means.csv, threshold\_\allowbreak{}sensitivity.csv, error\_\allowbreak{}overlap\_\allowbreak{}summary.csv, V11 audit cross-check tables.\\
+Augmentation & \nolinkurl{extensions/augmentation_mild_v1/}; identity inventory, marker reconciliation, all configs, matched primary and alias sensitivity CSVs.\\
+Perturbation pilot & \nolinkurl{extensions/perturbation_pilot_v1/}; perturbation\_\allowbreak{}recomputed.csv and perturbation\_\allowbreak{}summary.csv.\\
+Integrity & \nolinkurl{extensions/cpu_analysis_v11/independent_integrity_audit/}; 988 item checkpoints, summary, handoff, V11 audit hashes. V12 catalog and full object inventory.\\\bottomrule\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+\subsection*{How to reproduce this analysis}
+Unpack the original \nolinkurl{Shift_Happens_Research_Results_20261124T023131Z.zip}. Run \texttt{python recompute.py /path/to/export} and \texttt{python extra\_checks.py /path/to/export}. These scripts use pandas, numpy, scikit-learn and matplotlib; they do not access GCS, retrain models, or alter original outputs. Compile this appendix with \texttt{latexmk -pdf handoff\_v17.tex}; run \texttt{python patch\_core.py} to combine it with the corrected original PDF. Run \texttt{python analyze\_increment.py NEW OLD} against the extracted V13 and V12 archives to reproduce the incremental checks and Figure A7. The companion CSVs preserve source keys and exact floating-point outputs; report display values are rounded only for readability. The original paper's literature references remain authoritative; this supplement makes no new outside literature claims.
+
+\smallskip
+\textbf{Current evidence.} The November 25 export and row-keyed tables in the companion update directory supplement the earlier archives. Run \texttt{python update/recompute.py} with the final export ZIP argument to verify and reconstruct the new tables. Compile \texttt{handoff\_v17.tex}, then run \texttt{python patch\_core.py} against the supplied v16 baseline to reproduce the master. The original ICML LaTeX is still unavailable; the two-column core is revised directly. RQ1 has strong official-mask evidence; unfamiliar-mask and corruption uncertainty and full source probes remain outstanding.
+
+\subsection*{Authoritative final handoffs}
+All paths relative to \nolinkurl{gs://shift-happens-514706-data/}. The four exact SHA-256 values match the user-provided completion logs.
+\begin{small}
+\textbf{CPU A V14:} \nolinkurl{extensions/cpu_analysis_v14/sessions/20261124T152609470099Z_bb4cc101/FINAL_HANDOFF.json}\par
+\nolinkurl{204ab74d507ef19d2c33025b8e340f91022c2e9899d1cc946429ae93853297fe}\par
+\textbf{CPU B V14:} \nolinkurl{extensions/cpu_engineering_v14/sessions/20261124T051707204170Z_recovery/FINAL_HANDOFF.json}\par
+\nolinkurl{bc2009a318e9f4961c2e54d0cd7bf53d5fae833014afd7b09ce17b2877af9fa3}\par
+\textbf{CPU C V14:} \nolinkurl{extensions/cpu_diagnostics_v14/sessions/20261124T053552367495Z/FINAL_HANDOFF.json}\par
+\nolinkurl{6728371323d55e34fafc19f3defe6118ed4294759217686a642d71fd6aba7f18}\par
+\textbf{GPU V8:} \nolinkurl{extensions/gpu_inference_v8/sessions/20261124T073748963314Z/FINAL_HANDOFF.json}\par
+\nolinkurl{cd45fc852cd60a03db144dd42f0a749c16a8308923f0cfb8cd14adb39a2e7494}
+\end{small}
+
+
+
+\section{CPU B final snapshot reconciliation and robustness interactions}
+\textbf{Historical V10/V13 snapshot.} November 24 03:02 UTC: 189 files verified; 153 identical and 36 new relative to V12. The last two CPU B V10 manifests each verified 20 files; 43 committed snapshots, latest \nolinkurl{20261124T002557Z_48129d35a1}. These are earlier evidence, not current execution status. The 160 descriptive robustness interactions were independently matched to 320 component macro-delta values; their direct bootstrap intervals are now reported in A.3.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Macro AUROC interaction}&\multicolumn{2}{c}{Macro AP interaction}\\
+Leads & CNN & Transformer & CNN & Transformer\\\midrule
+6 & .03673 & .11088 & .06055 & .19019\\
+4 & .04442 & .11284 & .06130 & .20170\\
+3 & .04503 & .11690 & .06057 & .21476\\
+2 & .06402 & .19923 & .10230 & .28277\\\bottomrule\end{tabular}\end{wideevidence}
+
+\plot{07_robustness_interaction}{Figure A7. Descriptive matched robustness interactions. Lines are means across ten source/seed cases; shading spans the observed range, not confidence intervals.}
+\begin{multicols}{2}
+\textbf{Current V14/V8 reconciliation.} CPU A completed 410 tasks before a NaN JSON serialization failure in core\_table\_synthesis. The recovery on November 24 at 15:26 UTC verified 40 original pinned tables, 400 finite macro scores, aggregation arithmetic and the original fingerprint; all 411 items are now committed. All 360 nulls are threshold\_source metadata in AUROC/AP rows, not missing performance. Original failed attempt and handoff preserved. The exact object rejected by the later HTTP 412 is not established.
+\par\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrr@{}}\toprule
+Worker & Committed PASS & Historical failures\\\midrule
+CPU A V14 & 411 & 1 recovered\\
+CPU B V14 & 49 & 68\\
+CPU C V14 & 636 & 0\\
+GPU V8 & 154 & 0\\\bottomrule\end{tabular}\end{center}\par
+
+CPU B's recovery session reported 19 failed outcomes. Across its full history, 68 numerical acceptance attempts concern 19 unique checkpoints; all 19 occur in successful GPU V8 groups, but this does not guarantee all intended conditions completed. GPU V8 accepted 122 groups in FP32 and 32 in historical CUDA precision mode without relaxing the gate. The four recovered synthesis tables contain 40 summary, 40 worst-case, 40 equal-source and 320 seed-42/43 rows. CPU B failures remain historical evidence; do not rerun automatically.
+\src{Final export worker reports, cpu\_a\_recovery\_audit.json; update/audit.json and CPU B failed-attempt table.}
+
+
+\section{Operational continuity ledger}
+The scientific protocol is immutable unless a written, development-only change is explicitly approved. The following historical incidents are recovered from the project conversation; the recent A100 restoration is additionally supported by the pasted runtime logs. Do not confuse notebook observations with independent verification of the current repository or live GCS.
+
+\end{multicols}
+\begin{wideevidence}\begin{tabularx}{\textwidth}{@{}p{.31\textwidth}X@{}}\toprule
+Incident & Carry-forward rule\\\midrule
+Colab disconnects and missing local repository & Recover the durable GCS source mirror and exact frozen commit. Inspect local and remote state before starting anything. Do not expect browser connectivity to imply process lifetime.\\
+Private repository authentication & Colab does not inherit GitHub credentials. Never include secrets in code or exports. Use the verified source mirror when available.\\
+Runtime compatibility and AdamW failures & Print actual runtime versions, validate CUDA and smoke tests; do not install or restart blindly. GPU changes are not bitwise-equivalence guarantees.\\
+Import and shell failures & Set repository-root PYTHONPATH for module CLI; use actual script files instead of fragile pasted heredocs. On macOS use rsync --progress rather than unsupported --info=progress2. Resolve known safe-directory ownership explicitly.\\
+Source mirror pollution & Exclude macOS virtual environments, pycache and generated pyc files from source synchronization.\\
+Interrupted checkpoints & Restore only the same experiment's compatible latest.pt with model, optimizer, epoch, history, patience and all global/loader/mask/augmentation RNG state. Preserve original worker count. A missing checkpoint is not recoverable merely because the notebook printed BACKUP.\\
+Incomplete runtime.n\_test & Treat as known clean-restart guardrail, not ordinary resume. Preserve metadata and diagnose before any clean restart.\\
+Diagnostic record\_id absent & Distinguish diagnostic field errors from actual waveform decoding failure.\\
+Numerical differences & Investigate backend/version/preprocessing differences; historical CPU reproduction gap exceeded $10^{-5}$ (about $2.16\times10^{-5}$), and one structured ResCNN clean-output difference reached $3.2\times10^{-4}$. Do not silently relax tolerances. Metric recomputation from saved probabilities is distinct from new inference.\\
+Orphaned processes & On interruption terminate child processes, confirm no competing worker, reconcile queue and durable artifacts. A heartbeat alone is not a progress measurement.\\
+A100 zero-byte extraction incident & Native unrar 7.00 restored a verified 14,711,264,227-byte RAR in 3.13 minutes after earlier unar/7z errors and a 40-minute unnecessary recursive wget recovery. V6 root matching accepted empty files; V7 explicitly validates missing/empty headers and referenced signal files separately. Never automatically bulk-download PhysioNet on GPU.\\
+Duplicate aliases and markers & Canonicalize by architecture, strategy, source, seed and provenance, not basename; preserve both distinct checkpoints. COMPLETE and INCOMPLETE may coexist. Do not resume a partial alias of an already evaluated scientific configuration.\\\bottomrule\end{tabularx}\end{wideevidence}
+\begin{multicols}{2}
+
+\textbf{Historical recovery gate.} V7 Cell 2 passed at 02:05:49 UTC with all 75,653 frozen records and representative canonical waveform loading. The RAR and source mirror remain durable; the old A100 runtime is disconnected. Do not restore the waveform archive merely to analyze saved predictions or embeddings.
+
+\textbf{Current next action.} All workers have stopped. Downstream CPU work is deferred by the team; no new compute authorized. Verify binary inputs when needed, preserve all negative results and require a written hypothesis for any new GPU experiment.
+
+\end{multicols}
+\end{document}

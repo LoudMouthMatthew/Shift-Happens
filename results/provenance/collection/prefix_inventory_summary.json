@@ -1,0 +1,114 @@
+{
+  "AUGMENTATION": {
+    "bytes": 786055352,
+    "objects": 363,
+    "prefix": "extensions/augmentation_mild_v1/",
+    "suffix_counts": {
+      "(none)": 16,
+      ".csv": 18,
+      ".json": 88,
+      ".log": 5,
+      ".npz": 180,
+      ".png": 18,
+      ".pt": 38
+    }
+  },
+  "CPU_A_V14": {
+    "bytes": 391338732,
+    "objects": 417,
+    "prefix": "extensions/cpu_analysis_v14/",
+    "suffix_counts": {
+      ".json": 417
+    }
+  },
+  "CPU_A_V15": {
+    "bytes": 73182355,
+    "objects": 3733,
+    "prefix": "extensions/cpu_analysis_v15_rq1/",
+    "suffix_counts": {
+      ".csv": 4,
+      ".json": 513,
+      ".npy": 3216
+    }
+  },
+  "CPU_B_V14": {
+    "bytes": 242167857,
+    "objects": 3535,
+    "prefix": "extensions/cpu_engineering_v14/",
+    "suffix_counts": {
+      ".json": 1853,
+      ".npz": 1682
+    }
+  },
+  "CPU_B_V15": {
+    "bytes": 7642528,
+    "objects": 159,
+    "prefix": "extensions/cpu_analysis_v15_rq2/",
+    "suffix_counts": {
+      ".json": 159
+    }
+  },
+  "CPU_C_V14": {
+    "bytes": 7630545,
+    "objects": 652,
+    "prefix": "extensions/cpu_diagnostics_v14/",
+    "suffix_counts": {
+      ".csv": 11,
+      ".json": 640,
+      ".png": 1
+    }
+  },
+  "CPU_C_V15": {
+    "bytes": 136642702,
+    "objects": 6043,
+    "prefix": "extensions/cpu_analysis_v15_rq3/",
+    "suffix_counts": {
+      ".csv": 9,
+      ".json": 3206,
+      ".npy": 2828
+    }
+  },
+  "GPU_V8": {
+    "bytes": 2093890226,
+    "objects": 19870,
+    "prefix": "extensions/gpu_inference_v8/",
+    "suffix_counts": {
+      ".json": 10208,
+      ".npz": 9662
+    }
+  },
+  "PERTURBATION_PILOT": {
+    "bytes": 6766627,
+    "objects": 102,
+    "prefix": "extensions/perturbation_pilot_v1/",
+    "suffix_counts": {
+      ".json": 102
+    }
+  },
+  "PRODUCTION": {
+    "bytes": 647253700,
+    "objects": 292,
+    "prefix": "production/",
+    "suffix_counts": {
+      ".csv": 16,
+      ".json": 66,
+      ".jsonl": 1,
+      ".log": 1,
+      ".npz": 160,
+      ".png": 16,
+      ".pt": 32
+    }
+  },
+  "REPLICATION": {
+    "bytes": 977325788,
+    "objects": 432,
+    "prefix": "replication/",
+    "suffix_counts": {
+      ".csv": 24,
+      ".json": 96,
+      ".npz": 240,
+      ".png": 24,
+      ".pt": 48
+    }
+  }
+}

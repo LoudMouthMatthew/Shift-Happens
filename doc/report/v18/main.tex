@@ -1,0 +1,296 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\makeatletter
+\newenvironment{resultstable}{\par\medskip\noindent\begin{minipage}{\columnwidth}\def\@captype{table}}{\end{minipage}\par\medskip}
+\makeatother
+\usepackage[accepted]{icml2021}
+\begin{document}
+\twocolumn[
+\icmltitle{Shifts Happen: Understanding Reduced-Lead ECG Robustness Under Cross-Dataset Shift}
+\begin{icmlauthorlist}
+\icmlauthor{Brandon Tsai}{}
+\icmlauthor{Chien (Aaron) Lee}{}
+\icmlauthor{Yifei Wang}{}
+\icmlauthor{Yinuo (Frank) Chen}{}
+\par\vspace{0.02in}
+\icmlauthor{Calvin Kwong [DEN]}{}
+\icmlauthor{Matthew Montoya [DEN]}{}
+\icmlauthor{Will Liao [DEN]}{}
+\end{icmlauthorlist}
+\vskip 0.3in
+]
+\begin{abstract}
+Electrocardiogram (ECG) classifiers may receive both fewer leads and recordings from a dataset absent during development. We evaluate a residual convolutional neural network (CNN) and a convolution-free waveform Transformer on four held-out dataset rotations, using 75,653 eligible ECGs and four harmonized diagnostic targets. Across 20 matched original and replication comparisons, structured lead-dropout training improves two-lead macro AUROC by a mean of 0.1379; all 20 individual paired 95\% confidence intervals are above zero. On 104 matched comparisons involving lead configurations not used in training, the corresponding mean gain is 0.0783 and 96 intervals are above zero. Development-only source probes show that dataset identity remains decodable, including after diagnosis-pattern centering; missing-lead robustness therefore need not imply dataset invariance. Mild waveform augmentation has heterogeneous effects: across 140 matched corruption comparisons, the mean macro AUROC robustness interaction is 0.00050, and most individual intervals include zero. These results characterize fixed-model performance under simulated reduced-lead conditions, not clinical deployment reliability. This handoff freezes evidence at 25 November 2026, 13:51:46 UTC for the poster presentation.
+\end{abstract}
+
+\section{Introduction and related work}
+The PhysioNet/Computing in Cardiology Challenge 2021 evaluated ECG classification with multiple standardized lead sets \cite{reyna2021}. Reduced-lead recordings and differences between development and test datasets pose distinct challenges. We ask how model family, diagnosis, and available leads affect classification when the test dataset is held out, and whether structured exposure to missing leads during training improves robustness.
+
+The study uses existing methods rather than proposing a new architecture or masking technique. Prior ECG work includes a variable-lead residual CNN ensemble \cite{nejedly2021}, convolution-free waveform Transformers \cite{natarajan2021}, leave-one-dataset-out model selection \cite{han2021}, and random lead masking in self-supervised learning \cite{oh2022}. Our study compares simpler supervised CNN and Transformer backbones under shared splits, masks and evaluation rules. The three research questions are: (1) how much does structured lead dropout improve reduced-lead performance, including on unfamiliar masks; (2) how does performance vary across held-out datasets, and is dataset identity decodable from learned representations; and (3) is mild waveform augmentation associated with improved clean or corrupted-input performance?
+
+\section{Data and experimental design}
+\subsection{Cohorts and targets}
+We use the PTB-XL, Georgia/G12EC, Chapman-Shaoxing and Ningbo datasets from the Challenge collection \cite{reyna2021}. From 77,333 indexed records, 1,609 fail waveform eligibility checks and 71 Ningbo records duplicate Chapman-Shaoxing waveforms, leaving 75,653 included ECGs (Table~\ref{tab:cohort}). These are four datasets, not necessarily four independent hospital populations. The task has four binary, non-mutually-exclusive labels: normal sinus rhythm (NSR), sinus bradycardia (SB), sinus tachycardia (STach) and T-wave abnormality (TAb). NSR requires the designated NSR code and absence of SB, STach, atrial fibrillation and atrial flutter codes. This is our project-specific harmonization rule, not an assertion that it reproduces the Challenge's label definition. Records without the selected codes are encoded as all-zero targets under the frozen mapping; this does not establish absence of every cardiac abnormality.
+
+\begin{table*}[t]
+\caption{Frozen cohort and positive-label counts; a record can contribute to more than one label. Counts are from the project's committed label map.}
+\label{tab:cohort}\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Dataset & ECGs & NSR & SB & STach & TAb\\\midrule
+PTB-XL &21,836&17,461&636&826&2,345\\
+Georgia &10,329&1,749&1,675&1,258&2,304\\
+Chapman-Shaoxing &10,232&1,825&3,889&1,564&1,875\\
+Ningbo &33,256&6,036&12,571&4,979&5,071\\\midrule
+Total &75,653&27,071&18,771&8,627&11,595\\\bottomrule
+\end{tabular}
+\end{table*}
+
+WFDB channels are identified by name, converted to physical millivolts, reordered canonically and median-centered per lead. The loader requires 500 Hz and a valid length no greater than 5,000 samples; it does not resample or truncate overlength records. Shorter valid inputs are right-zero-padded to $12\times 5000$ with a Boolean time mask. Non-finite and flat-channel recordings are rejected. Audited physical-signal hashes are checked on loading. For each rotation, one entire dataset is test-only, and fixed train/validation assignments within the other three form the development pool (Table~\ref{tab:splits}). Known patient identifiers and waveform duplicate groups are kept within split boundaries. Reliable patient identifiers are not available for all sources; unrecognized repeated patients cannot be ruled out.
+\begin{table}[t]
+\caption{Frozen split sizes for each held-out rotation.}\label{tab:splits}\centering\small
+\begin{tabular}{lrrr}\toprule
+Held out & Train & Val. & Test\\\midrule
+PTB-XL&46,128&7,689&21,836\\
+Georgia&55,991&9,333&10,329\\
+Chapman&56,074&9,347&10,232\\
+Ningbo&36,339&6,058&33,256\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models and lead masks}
+The 1D residual CNN uses a 32-channel stem and four downsampling residual blocks of widths 64, 128, 256 and 256, with kernel sizes 15 (stem) and 9 (blocks). Batch normalization and leaky ReLU are used, followed by time-masked global max pooling, dropout (0.2) and a four-output linear head. Masked pooling excludes invalid feature positions but does not remove all padding effects from convolutional boundary fields or batch normalization. The waveform Transformer uses nonoverlapping 50-sample patches across all 12 leads (600 inputs per patch), linear projection to dimension 128, learned positional embeddings, four pre-normalized encoder layers, eight attention heads, feedforward width 256 and dropout 0.1. Padding tokens are masked as attention keys and excluded from mean pooling. Both heads output four logits; coordinatewise sigmoid gives label probabilities. Binary cross-entropy trains the multi-label task without assuming independent diagnoses. Neither model consumes source identity or demographic metadata as input.
+
+\begin{table}[t]
+\caption{Standardized lead configurations. Unavailable channels are zeroed without changing input tensor shape.}\label{tab:masks}\centering\small
+\begin{tabular}{cl}\toprule
+Leads & Available channels\\\midrule
+12 & I, II, III, aVR, aVL, aVF, V1--V6\\
+6 & I, II, III, aVR, aVL, aVF\\
+4 & I, II, III, V2\\
+3 & I, II, V2\\
+2 & I, II\\\bottomrule
+\end{tabular}
+\end{table}
+Standard training uses the full waveform; structured training samples one of the five configurations in Table~\ref{tab:masks} independently per training example, uniformly with probability 0.2 per configuration. This is categorical lead-set masking, not independent Bernoulli dropout over channels. Both strategies are evaluated at all five configurations. Additional tests use the unfamiliar sets I/V2, II/V2, I/II/V3 and I/II/V2/V5; these specific sets are absent from the structured training distribution.
+
+\subsection{Training, baseline and metrics}
+The original scientific commit is \texttt{73a98b5}; the extension implementation is \texttt{4d64b1c}. For each architecture/rotation, two learning-rate candidates were evaluated under standard training using development validation only; the selected rate was reused for structured training. The CNN uses $3\times 10^{-4}$ for PTB-XL and Georgia and $10^{-3}$ for Chapman and Ningbo; the Transformer uses $3\times10^{-4}$ throughout. AdamW, batch size 64, weight decay $10^{-4}$, gradient norm clipping at 1, maximum 30 epochs and early-stopping patience 5 are fixed. Both strategies select checkpoints by mean validation macro AUROC across all five lead counts. The full primary matrix at seed 42 contains 16 models; seed 43 repeats all 16, and seed 44 repeats eight for PTB-XL and Ningbo, for 40 original/replication runs. Seed 42 is the primary matrix; other seeds are replication evidence.
+
+A fixed XGBoost reference \cite{chen2016} uses ten statistics per lead (120 features total): standard deviation, RMS, IQR, fifth and 95th percentiles, mean absolute first difference, zero-crossing rate, and three relative spectral powers (0.5--5, 5--15, 15--40 Hz). Features exclude padded time positions; unavailable leads contribute zeros. Four rotations and five fixed masks yield 20 independently fitted lead-specific baseline bundles; each has one binary estimator per diagnosis. This is a lead-specific reference, not a backbone trained once for all masks, and does not use RR or clinical interval extraction.
+
+We report macro AUROC, average precision (AP, referred to as AUPRC here), and F1 averaged over the four labels. AUROC and AP are threshold-free; F1 cutoffs are fit on development validation for each diagnosis and matching official lead count and then applied unchanged to held-out test predictions. AP and F1 depend on prevalence, so source comparisons require label support context. For a metric $M$, define strategy gain at lead condition $L$ and the reduction in loss relative to 12 leads:
+\begin{align}
+G_L &= M_{\mathrm{structured},L}-M_{\mathrm{standard},L},\\
+R_L &= G_L-G_{12}.
+\end{align}
+A positive $R_L$ means structured training reduces the deterioration relative to full-lead performance; it differs from an absolute score gain. For paired inference, 2,000 group-bootstrap replicates (seed 2026) use the same group draws across compared predictions, with percentile 95\% intervals. Groups use known patient/duplicate links when available and otherwise record-level information. Intervals capture sampling variability conditional on fixed models and observed cohorts, not variation across retraining seeds or independently sampled hospitals. Counts of intervals above or below zero are descriptive, nominal, and not study-wide multiplicity-adjusted tests. Means across comparisons weight each included comparison equally unless specified otherwise; repeated seeds, masks and metrics are not independent experiments.
+
+\subsection{Interpreting the evaluation endpoints}
+The classification target is a vector of four binary indicators, not a choice among four mutually exclusive classes. With logit $z_{ik}$, probability $\hat y_{ik}=\sigma(z_{ik})$ and target $y_{ik}$, the per-label binary cross-entropy is $-y_{ik}\log\hat y_{ik}-(1-y_{ik})\log(1-\hat y_{ik})$. The implementation averages over observed entries (all four labels are observed under the frozen mapping). Masking a lead removes input information; it does not mask the target or change the denominator of this loss. Neither backbone is retrained when switching the test lead configuration. For the XGBoost baseline, by contrast, each mask has its own fitted classifiers.
+
+AUROC assesses ranking across positives and negatives, whereas AP emphasizes precision at retrieved positives. F1 further depends on the selected threshold. Per-lead F1 thresholding therefore measures classification using a validation-selected operating point for that configuration; it is not a fixed-threshold stress test. In particular, PTB-XL has 17,461 NSR positives among 21,836 recordings, while Georgia has 1,749 among 10,329. This prevalence difference matters when interpreting AP and F1 across rotations. We retain all three metrics to distinguish rank discrimination from thresholded decisions. Macro averaging assigns equal weight to the four diagnoses and our rotation means assign equal weight to each held-out dataset rather than each individual ECG.
+
+\section{RQ1: Reduced-lead robustness}
+\subsection{Standardized masks}
+Figure~\ref{fig:core} shows seed-42 scores averaged equally over the four held-out datasets. At two leads, macro AUROC increases from 0.8545 to 0.9235 for the CNN and from 0.7380 to 0.9089 for the Transformer; the corresponding AUPRC gains are 0.1221 and 0.2954. The XGBoost reference attains 0.7664 AUROC and 0.4464 AUPRC at two leads. At 12 leads the CNN changes from 0.9300 to 0.9279, while the Transformer changes from 0.8963 to 0.9179. Thus the intervention has a smaller and nonuniform full-lead tradeoff. The two-lead structured CNN remains ahead of the structured Transformer on the seed-42 four-dataset mean; the larger Transformer gain does not imply a better final Transformer score.
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/core_lead_performance.pdf}
+\caption{Seed-42 mean macro AUROC and AUPRC over four held-out rotations, plus lead-specific XGBoost. Lines connect discrete masks for readability; the intermediate masks are not a nested lead-count continuum.}\label{fig:core}
+\end{figure*}
+Across all 20 seed-specific strategy pairs, every two-lead macro AUROC gain is positive (range 0.0118--0.3074), with every nominal 95\% interval above zero. Table~\ref{tab:core} shows the full mask comparison and AP results, including less consistent results at 12 leads. For the direct four-way comparison $R_L$ over 2, 3, 4 and 6 leads, all 160 macro AUROC/AP point estimates are positive, with 158 intervals above zero. This directly addresses loss relative to each model's own 12-lead performance.
+\begin{table}[t]
+\caption{Original/replication strategy gain. Each metric and lead count contains 20 matched architecture/rotation/seed comparisons. ``Pos.'' counts nominal 95\% intervals entirely above zero.}\label{tab:core}\centering\small
+\begin{tabular}{crrrr}\toprule
+&\multicolumn{2}{c}{AUROC}&\multicolumn{2}{c}{AUPRC}\\
+Lead & Mean $G_L$ & Pos. & Mean $G_L$ & Pos.\\\midrule
+12 & .0063 &11& .0194 &11\\
+6  & .0801 &18& .1448 &18\\
+4  & .0849 &20& .1509 &19\\
+3  & .0872 &20& .1571 &19\\
+2  & .1379 &20& .2120 &19\\\bottomrule
+\end{tabular}
+\end{table}
+
+Diagnosis-level results clarify the macro average. At two leads, mean AUROC gains over 20 comparisons are 0.1845 (NSR), 0.0697 (SB), 0.1460 (STach) and 0.1513 (TAb). NSR and TAb intervals are entirely positive in 20/20 comparisons, versus 18/20 for SB and STach. One SB interval is entirely negative; this prevents interpreting the macro result as a uniform improvement across diagnoses. Architectural differences in gain are empirical; the design does not isolate attention, parameter count or inductive bias as a causal mechanism.
+
+\subsection{Thresholded performance and replication}
+\input{appendix/main_f1.tex}
+Macro F1 follows the overall improvement observed in rank metrics at two leads: CNN standard and structured scores are 0.5948 and 0.7145; the corresponding Transformer scores are 0.4511 and 0.6608 (Table~\ref{tab:f1}). The lead-specific XGBoost result is 0.4427. The structured CNN remains near its full-lead macro F1 of 0.7209 even with only I and II. These scores use independently fitted validation thresholds per mask, so the comparison does not demonstrate that a single threshold would retain its performance when leads disappear. The complete per-rotation AUROC, AP and F1 matrices appear in Appendix~\ref{app:official}.
+
+\input{appendix/main_replication.tex}
+Table~\ref{tab:replication} separates the primary seed from the replication seeds. In both complete four-rotation seeds, the Transformer gains exceed the CNN gains on average, while the absolute gains vary by seed. In the smaller seed-44 subset the mean AUROC changes are 0.0366 (CNN) and 0.2704 (Transformer). This is an available two-rotation mean rather than evidence that changing the seed alone increases the effect: the rotation mixture differs. Every individual two-lead macro AUROC interval is positive across the full set of 20 pairs (Figure~\ref{fig:appforest}). The replication is evidence for consistency within these trained configurations, not a distribution over all retraining outcomes. Appendix~\ref{app:official} also reports the diagnosis-level gains for every official mask.
+
+\subsection{Unseen lead sets}
+The poster evidence contains 104 paired unseen-mask comparisons: 100 from GPU V8 and four from the recovered CPU inference results, with original/replication and augmented checkpoints distinguished. The four named masks are not in the training menu. Table~\ref{tab:unseen} shows the updated counts after recovery. The mean macro AUROC gain is 0.0783, with 97/104 positive point estimates, 96/104 entirely positive intervals, four intervals including zero, and four entirely negative intervals. Mean AUPRC gain is 0.1392 (98/104 intervals entirely positive). All 56 Transformer AUROC intervals are positive; CNN results are mixed. Comparing unseen inputs to full-lead inputs, mean AUROC loss is 0.1004 for standard training versus 0.0298 for structured training. The corresponding four-way robustness interaction has 95/104 positive intervals (AUPRC: 100/104).
+\begin{table}[t]
+\caption{Unseen-mask macro AUROC gain: structured minus standard. Original includes replication; Aug. denotes augmentation. Counts refer to available matched groups, not independent training runs.}\label{tab:unseen}\centering\small
+\begin{tabular}{lrrrr}\toprule
+Condition & $n$ & Mean & Pos. CI & Neg. CI\\\midrule
+Original CNN&36&.0279&31&2\\
+Original TF&40&.1278&40&0\\
+Aug. CNN&12&.0255&9&2\\
+Aug. TF&16&.1079&16&0\\\midrule
+All&104&.0783&96&4\\\bottomrule
+\end{tabular}
+\end{table}
+However, for the same number of leads, structured models lose on average 0.0248 AUROC when moving from an official to an unseen configuration, while standard models gain 0.0097 on average. The difference in these changes is $-0.0345$, with 81/104 intervals entirely negative (AUPRC: $-0.0502$, 83/104 negative). This indicates that the benefit of structured masking depends partly on the exact lead set encountered during training. The unseen-mask results support broader robustness than the official-mask tests alone, but do not establish robustness to arbitrary lead sets or actual two-lead devices. Four original seed-42 CNN three-/four-lead mask pairs (PTB-XL and Georgia) are missing and four augmented Chapman CNN groups are excluded due to ambiguous checkpoint provenance. Results summarize the available groups; CPU/GPU precision and coverage are not identical in every comparison.
+
+\input{appendix/main_unseen.tex}
+The mask-specific breakdown (Table~\ref{tab:maskidentity}) shows why grouping by lead count alone can hide differences. Among available CNN comparisons, mean AUROC gain is 0.0488 for II/V2 versus 0.0137 for I/V2; among Transformer comparisons the respective gains are 0.1621 and 0.1263. For I/II/V2/V5 the mean CNN gain is only 0.0061, compared with 0.0804 for the Transformer. These are group means for available comparisons and do not isolate a causal effect of adding or replacing one lead. The detailed diagnosis results in Appendix~\ref{app:unseen} further show that TAb has fewer entirely positive intervals than NSR for unfamiliar masks, so the average gain cannot substitute for a diagnosis-specific evaluation.
+
+\section{RQ2: Dataset dependence and held-out performance}
+\subsection{Performance heterogeneity}
+Seed-42 two-lead AUROC varies with the held-out source (Table~\ref{tab:source}). Structured masking improves both architectures at each of the four sources, but performance remains different across them. Each rotation changes the test cohort, development mixture and fitted checkpoint. The across-rotation differences are therefore not a matched estimate of a pure domain-shift penalty and do not identify whether prevalence, acquisition, annotation or another variable causes the differences.
+\begin{table}[t]
+\caption{Seed-42 held-out two-lead macro AUROC by dataset. S = standard; D = structured dropout.}\label{tab:source}\centering\small
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{CNN}&\multicolumn{2}{c}{Transformer}\\
+Dataset&S&D&S&D\\\midrule
+PTB-XL&.8314&.8791&.7147&.8770\\
+Georgia&.8169&.8912&.6961&.8680\\
+Chapman&.8837&.9701&.7577&.9610\\
+Ningbo&.8860&.9534&.7838&.9296\\\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Development-only source probes}
+To assess source information rather than infer it from diagnostic accuracy, we use a frozen-backbone linear probe. The extension implementation adds a pooled pre-dropout feature interface (256-dimensional CNN and 128-dimensional Transformer embeddings). Source labels are joined from the manifest, not passed into the backbone. The probe learns to classify the three development sources using development training embeddings and evaluates on the corresponding development validation records. No held-out test-source labels or embeddings enter the source classifier. Standardization is fit on training only, with logistic regression ($C=1$, L-BFGS, tolerance $10^{-4}$, seed 42). Validation was also used for backbone selection; the probe is a descriptive analysis of development representations, not an independent external test.
+
+Four diagnosis-only controls (one per rotation) use the binary diagnosis vector. The embedding-plus-diagnoses probe appends that vector; the diagnosis-pattern-centered probe subtracts the train-estimated embedding mean for each observed four-label pattern (global train mean for an unobserved pattern). These controls examine the role of label composition but do not eliminate all diagnosis-related or other confounders. Balanced accuracy is mean recall across the three development sources, with chance reference $1/3$. We analyze 56 available backbone/lead conditions and 102 matched comparisons. For one recovered Chapman standard two-lead Transformer condition, the L-BFGS ceiling was increased from 1,000 to 10,000 iterations with other settings fixed; the neural-only, combined and centered fits converged in 1,006, 1,061 and 927 iterations respectively. Four associated comparisons were then completed.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/source_probes.pdf}
+\caption{Mean validation source-probe balanced accuracy across 56 representation conditions. Diagnosis-only scores repeat the corresponding rotation control. Dashed line: three-source chance. These are descriptive condition means, not a pooled confidence interval.}\label{fig:probe}
+\end{figure}
+The neural-only mean is 0.6653 versus 0.5127 for the diagnosis-only control; the diagnosis-centered mean is 0.6137 and the combined mean 0.6880 (Figure~\ref{fig:probe}). All 56 neural and centered intervals are above chance. Neural-only intervals exceed the diagnosis-only control in 50/56 comparisons, and combined intervals do so in 56/56. Thus source information is linearly decodable even after subtracting diagnosis-pattern means. This is evidence of source identifiability, not proof of memorization, membership inference or causal reliance on source information for diagnosis.
+
+\begin{table}[t]
+\caption{Matched source-probe changes in balanced accuracy (candidate minus reference). Counts and means use neural-only probes, except the centered strategy row.}\label{tab:probe}\centering\small
+\begin{tabular}{lrrrr}\toprule
+Contrast&$n$&Mean&Pos. CI&Neg. CI\\\midrule
+Structured $-$ standard&28&+.0955&24&2\\
+Same, centered&28&+.1127&26&2\\
+2 $-$ 12 leads&26&-.0864&0&25\\
+TF $-$ CNN&24&-.0655&1&21\\
+Aug. $-$ original&24&-.0021&9&10\\\bottomrule
+\end{tabular}
+\end{table}
+Structured dropout increases mean source balanced accuracy by 0.0955, and by 0.1127 after diagnosis-pattern centering (Table~\ref{tab:probe}); all 28 strategy comparisons have matching extraction backends. Missing-lead robustness and source invariance are therefore distinct properties in our results. Reducing input from 12 to two leads lowers source balanced accuracy in all 26 available matched neural-only comparisons. Architecture and augmentation comparisons include four cross-backend pairs each; these are descriptive rather than controlled causal comparisons. Four original CNN 12-lead representation conditions are missing, so the 56-condition analysis is not a complete factorial design.
+
+\input{appendix/main_source.tex}
+The rotation-level breakdown in Table~\ref{tab:sourcecontrols} clarifies the role of the diagnosis-only control. When PTB-XL is held out, the control has balanced accuracy 0.3333, compared with 0.6263 when Ningbo is held out. The three source categories and their development label distributions differ between those rotations. Thus a raw neural-probe score should not be compared against a common diagnosis-only value across all four rotations. For example, the mean neural score is 0.5051 for the PTB-XL rotation and 0.7859 for Ningbo; the corresponding diagnosis-centered means are 0.5062 and 0.6956. Centering does not guarantee that source-specific information is absent and can even increase linear separability for some conditions. The complete available probe-condition matrix is in Appendix~\ref{app:probes}. These results concern the information accessible in a linear probe; a different classifier or a different split would be a different experiment.
+
+\section{RQ3: Mild augmentation and corruption}
+\subsection{Protocol and clean-input performance}
+The augmentation extension uses one training seed (42), the same frozen splits and official masks, and a deterministic mild perturbation recipe (Table~\ref{tab:pert}). Masking precedes perturbation and is reapplied afterward so inactive leads and invalid padded samples remain zero. Eighteen evaluated directories represent 16 logical augmentation identities. Two Chapman CNN identities (standard and structured) each have two different checkpoint hashes. We exclude both identities from the primary augmentation analysis instead of choosing a checkpoint by test performance. Fourteen unambiguous original/augmented pairs remain. The extension changes the implementation commit and some DataLoader worker counts; augmentation-associated differences cannot be interpreted as a fully isolated randomized treatment effect.
+\begin{table}[t]
+\caption{Mild perturbation parameters, from the frozen extension configuration.}\label{tab:pert}\centering\small
+\begin{tabular}{lp{.52\columnwidth}}\toprule
+Perturbation&Configuration\\\midrule
+Time shift& Up to $\pm25$ samples (50 ms), edge-value fill\\
+Gain& Record-wide factor 0.9--1.1\\
+Baseline wander& Per-lead sinusoid, amplitude up to 0.1 mV, 0.05--0.5 Hz\\
+Gaussian noise& Standard deviation 0.02 mV\\
+Lead corruption& Zero segment of one available lead, up to 250 samples (0.5 s)\\\bottomrule
+\end{tabular}
+\end{table}
+At two leads, eight of 14 unambiguous augmentation pairs improve clean macro AUROC, but their mean change is $-0.00217$; macro AP changes by $-0.00314$ and F1 by $+0.00828$. These are descriptive point estimates; they do not show a consistent clean-input discrimination benefit. As a specific positive result, the structured Ningbo Transformer has positive clean AUROC and AP changes with intervals above zero at all five official lead counts (Table~\ref{tab:ningbo}). This does not remove the mixed findings across other model/source conditions. Across the four possible choices of the two unresolved checkpoint aliases, the 16-identity clean two-lead mean AUROC change ranges from approximately $-0.00144$ to $-0.00029$; the primary analysis excludes these aliases.
+\begin{table}[t]
+\caption{Ningbo structured Transformer: clean augmentation-associated changes, with nominal paired 95\% AUROC intervals. All corresponding AUPRC intervals are positive.}\label{tab:ningbo}\centering\small
+\begin{tabular}{crrr}\toprule
+Leads&$\Delta$AUROC&95\% CI&$\Delta$AUPRC\\\midrule
+12&.00844&[.00745,.00944]&.02205\\
+6&.01215&[.01112,.01318]&.03458\\
+4&.00473&[.00373,.00574]&.01167\\
+3&.00319&[.00223,.00421]&.00846\\
+2&.00741&[.00632,.00850]&.02380\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matched corruption analysis}
+We compare clean and singly perturbed test inputs for the same 14 unambiguous model pairs at two and 12 leads: 28 groups times five perturbations, or 140 comparisons. Per-record perturbation seeds are deterministic functions of record identity, perturbation and lead count, so original and augmented models see the same corruption. Each pair uses clean and corrupted predictions generated by the same GPU inference protocol rather than mixing new corrupted outputs with historical clean outputs. Clean validation-derived thresholds are unchanged for the F1 diagnostics. For metric $M$ and perturbation $p$, the robustness interaction is
+\begin{align}
+I_p={}&(M_{\mathrm{aug},p}-M_{\mathrm{aug},\mathrm{clean}})\nonumber\\
+&-(M_{\mathrm{orig},p}-M_{\mathrm{orig},\mathrm{clean}}).
+\end{align}
+Positive values mean less metric deterioration (or a more favorable change) in the augmented model; they need not imply higher absolute corrupted performance. All four predictions are resampled together. Across the 140 comparisons, the mean interaction is 0.000498 for macro AUROC (86 positive points; 38 positive, 87 zero-containing and 15 negative nominal intervals) and 0.001117 for macro AP (84 positive points; 28 positive, 105 zero-containing and seven negative intervals). Most intervals include zero; these results do not support a general corruption-robustness improvement.
+\begin{table}[t]
+\caption{Mean four-way robustness interaction per perturbation, across 28 model-pair/lead conditions. Positive values favor augmentation-associated resilience.}\label{tab:corruption}\centering\small
+\begin{tabular}{lrrr}\toprule
+Perturbation&AUROC&AUPRC&Pos. AUROC CI\\\midrule
+Baseline wander&.002189&.004721&17\\
+Gain&.000016&.000095&3\\
+Gaussian noise&.000098&.000645&11\\
+Lead corruption&.000087&.000186&6\\
+Time shift&.000101&-.000059&1\\\bottomrule
+\end{tabular}
+\end{table}
+Baseline wander has the largest mean positive interaction for both metrics (Table~\ref{tab:corruption}, Figure~\ref{fig:corruption}). A nominal 99\% percentile interval sensitivity analysis, corresponding to a five-perturbation Bonferroni adjustment within each fixed model-pair/lead/diagnosis/metric family, leaves 16/28 baseline-wander AUROC and 14/28 AP intervals entirely positive. This is not a study-wide adjustment or evidence of improvement for more severe or real clinical artifacts. Gaussian noise has both beneficial and adverse intervals. The fixed mild perturbations and single augmentation training seed constrain interpretation.
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/corruption_intervals.pdf}
+\caption{Nominal 95\% paired interaction intervals by corruption type. Each bar contains 28 comparisons. Zero-containing intervals do not demonstrate equivalence; they indicate uncertainty about the direction of the interaction.}\label{fig:corruption}
+\end{figure*}
+
+\input{appendix/main_corrupt.tex}
+Absolute corrupted-input performance and the four-way interaction can lead to different conclusions. Table~\ref{tab:abscorrupt} separates them at two and 12 leads. For two-lead macro AUROC the mean interaction is positive (0.000709), yet augmented models have lower mean absolute corrupted-input performance than their original counterparts ($-0.001460$). At 12 leads both means are positive (0.000288 and 0.002532 respectively). The interaction therefore addresses sensitivity to the imposed perturbation rather than declaring the augmented model superior in every respect. At each lead count the mean includes five perturbations for each of 14 model pairs, so the clean difference is repeated five times; these are not 70 independent training runs. The full clean pair results and perturbation-specific interactions are given in Appendix~\ref{app:augmentation}, with the secondary matched contrasts summarized separately.
+
+\section{Discussion and limitations}
+The same-count mask results suggest reporting both lead number and lead identity. Comparisons between architectures do not isolate internal mechanisms. A larger strategy gain is not necessarily a higher absolute score.
+
+Source decodability and diagnostic performance are distinct endpoints. The probes cannot determine whether the diagnosis classifier relies on source-specific information. Similarly, clean-score gains and reduced corruption-induced losses are distinct endpoints.
+
+The analysis is limited to four selected labels and source cohorts, with a project-specific NSR rule and residual annotation differences. Unknown patient links, partial replication and incomplete extension coverage constrain generalization. Simulated reduced-lead inputs are not independently collected devices. No clinical operating-point safety or effectiveness claim follows from these discrimination results.
+
+\subsection{Implications for reporting and remaining coverage}
+For a model choice under the specific frozen evaluation, the primary seed gives a higher absolute mean two-lead AUROC for the structured CNN than the structured Transformer. The relative improvement from structured training is larger for the Transformer, but this is a different criterion. In the absence of an external deployment cohort, the present work supports reporting both the absolute score and the loss relative to the corresponding full-lead condition, with diagnosis and source breakdowns. It does not establish a preferred architecture for every acquisition setting.
+
+The original matrix and available extensions address distinct questions. The original/replication runs cover the five official masks; the unseen-mask extension is restricted to four named alternatives; the source-probe extension covers only the development pools at two and 12 leads; the corruption extension uses the mild recipe, two lead counts and one augmentation training seed. Four original unseen-mask pairs and four original CNN embedding conditions remain unavailable, and the two ambiguous augmented CNN identities are excluded from primary matched extension results. Resolving these gaps or testing other masks, additional training seeds, independently sampled perturbations and naturally acquired reduced-lead ECGs would extend the scope; none is necessary to interpret the completed comparisons as stated. No results from such additional experiments are included at the poster cutoff.
+
+\section{Evidence freeze and reproducibility}
+The poster snapshot ends at the CPU B recovery handoff on 25 November 2026 at 13:51:46 UTC. All 451 scheduled V15 tasks are accounted for: 109 RQ1 groups (104 unseen, five clean augmentation), 162 RQ2 tasks (four controls, 56 probe conditions, 102 matched comparisons), and 180 RQ3 tasks (140 primary, 40 matched secondary groups). Four RQ1 tasks were recovered after correcting an expected digest typo, and five RQ2 tasks after correcting the solver iteration ceiling. These are analysis tasks, not independent experiments.
+
+The repository is \url{https://github.com/LoudMouthMatthew/Shift-Happens}. The original and extension commits, frozen label/split manifests, result hashes, and exact five V15 handoff hashes are in the accompanying verification record. Tables and figures in this handoff were regenerated from saved evaluation files and verified V15 task records; original/replication strategy gains, four-way official-mask interactions, V15 primary and secondary contrast arithmetic, and RQ2 probe scores and paired point differences were independently reconciled. This audit does not rerun model inference or independently recompute every bootstrap draw from the underlying binary arrays. Additional experiments after this cutoff are reserved for the final course report and are not included in poster claims.
+
+\section{Conclusion}
+Under the tested held-out rotations, structured lead dropout improves reduced-lead discrimination, including many unfamiliar lead sets, but its benefit is lead-set- and architecture-dependent. Dataset origin remains accessible in the learned embeddings. Mild waveform augmentation gives heterogeneous results rather than a reliable overall improvement; baseline wander is the most promising tested corruption condition. These findings support careful reporting of lead identities, source-specific results and uncertainty rather than an unrestricted robustness or domain-invariance claim.
+
+\bibliographystyle{icml2021}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Official-mask results}\label{app:official}
+Tables~\ref{tab:appauroc}--\ref{tab:appf1} report the complete seed-42 macro test matrices for all four held-out rotations, five official masks and five methods. The diagnosis-level strategy contrasts (Table~\ref{tab:appdiag}) include all available original and replication pairs. Figure~\ref{fig:appforest} displays every two-lead macro AUROC contrast and its paired interval. All tables derive from the same frozen result files used in the manuscript. S/D denote standard/structured training; TF denotes the waveform Transformer. These summaries retain the rotation and mask identities rather than combining records across cohorts.
+\input{appendix/scores_auroc.tex}
+\input{appendix/scores_auprc.tex}
+\input{appendix/scores_f1.tex}
+\input{appendix/official_diagnosis.tex}
+\begin{figure*}[!t]
+\centering\includegraphics[width=.79\textwidth]{figures/core_two_lead_intervals.pdf}
+\caption{Every available original/replication two-lead macro AUROC strategy comparison (20 pairs). Dots are structured-minus-standard point estimates, bars are nominal paired 95\% group-bootstrap intervals. Seed 44 is only available for PTB-XL and Ningbo.}\label{fig:appforest}
+\end{figure*}
+\section{Unseen-mask diagnosis results}\label{app:unseen}
+Table~\ref{tab:appunseen} separates the 104 available unseen-mask groups by named mask and diagnosis. Each row is an equal-weight average over its groups. The P/N counts classify individual nominal intervals and do not constitute a global hypothesis test. The original and augmented model conditions are combined in this table; the architecture/condition breakdown is given in Table~\ref{tab:unseen} in the manuscript. Complete per-group intervals for all seven contrasts are retained in the accompanying \texttt{tables/rq1.csv}.
+\input{appendix/unseen_diagnosis.tex}
+\section{Development representation results}\label{app:probes}
+Tables~\ref{tab:appprobe0}--\ref{tab:appprobe3} show all 56 available representation conditions. Each row uses three-source development validation balanced accuracy. The four diagnosis-only rotation controls repeat within the corresponding rotation; they are not 56 independent control fits. Missing combinations are not filled in. The exact condition identities, backend and intervals are retained in \texttt{tables/rq2\_probes.csv}; matched differences appear in \texttt{tables/rq2\_pairs.csv}.
+\input{appendix/probe_0.tex}
+\input{appendix/probe_1.tex}
+\input{appendix/probe_2.tex}
+\input{appendix/probe_3.tex}
+\section{Augmentation and corruption results}\label{app:augmentation}
+Table~\ref{tab:appclean} lists the clean two-lead changes for every unambiguous original/augmented model pair. Tables~\ref{tab:appcorrauroc0}--\ref{tab:appcorrauprc1} provide the corresponding four-way interactions by perturbation and lead count, using matched fresh clean and perturbed predictions. Positive interaction values indicate a more favorable change from clean to corrupted input for the augmented checkpoint. A positive value alone does not imply that the augmented model achieves a higher absolute corrupted-input score. The detailed point estimates, intervals and 99\% sensitivity endpoints are in \texttt{tables/rq3.csv}.
+\input{appendix/augmentation_clean.tex}
+\input{appendix/secondary.tex}
+\paragraph{Perturbation-specific interactions.} In the four following tables, Chap. = Chapman-Shaoxing, GA = Georgia, NB = Ningbo, PTB = PTB-XL. CNN/TF and S/D have the same meanings as above. A positive unmarked number may still have an interval including zero.
+\input{appendix/corrupt_auroc_0.tex}
+\input{appendix/corrupt_auroc_1.tex}
+\input{appendix/corrupt_auprc_0.tex}
+\input{appendix/corrupt_auprc_1.tex}
+
+\end{document}

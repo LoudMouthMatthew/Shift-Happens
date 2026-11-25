@@ -1,0 +1,13 @@
+{
+  "v13_artifact_count": 189,
+  "v13_vs_v12": {
+    "same": 153,
+    "changed": 0,
+    "new": 36
+  },
+  "latest_two_snapshot_files_verified": 40,
+  "robustness_interactions": 160,
+  "positive_macro_auroc_interactions": 80,
+  "positive_macro_auprc_interactions": 80,
+  "interpretation": "Descriptive matched difference in within-checkpoint lead degradation; no joint bootstrap interval."
+}

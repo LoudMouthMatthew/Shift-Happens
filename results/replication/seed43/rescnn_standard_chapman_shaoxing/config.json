@@ -1,0 +1,74 @@
+{
+  "project": "shift-happens",
+  "stage": "development",
+  "seed": 43,
+  "device": "cuda",
+  "training": {
+    "epochs": 30,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "optimizer": "adamw",
+    "monitor": "mean_macro_auroc_5lead",
+    "monitor_mode": "max",
+    "early_stopping_patience": 5,
+    "validation_lead_count": null,
+    "validation_lead_counts": [
+      12,
+      6,
+      4,
+      3,
+      2
+    ]
+  },
+  "structured_lead_dropout": {
+    "configurations": [
+      12,
+      6,
+      4,
+      3,
+      2
+    ],
+    "probabilities": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ]
+  },
+  "labels": {
+    "names": null
+  },
+  "split_manifest": null,
+  "holdout_dataset": "Chapman-Shaoxing",
+  "architecture": "residual_cnn",
+  "model": {
+    "num_classes": null,
+    "stem_channels": 32,
+    "channels": [
+      64,
+      128,
+      256,
+      256
+    ],
+    "stem_kernel_size": 15,
+    "kernel_size": 9,
+    "dropout": 0.2
+  },
+  "training_strategy": "standard",
+  "smoke": false,
+  "runtime": {
+    "mode": "production",
+    "device": "cuda",
+    "num_workers": 2,
+    "git_commit": "73a98b52d4013ce0c06640b3518286d003236348",
+    "n_train": 56074,
+    "n_validation": 9347,
+    "manifest_sha256": "b0aaaeda194e625f23f15de939814eb42b5eb6254265e78a1e49888a70f7328d",
+    "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
+    "threshold_policy": "per-lead",
+    "n_test": 10232
+  }
+}

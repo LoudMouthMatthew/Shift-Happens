@@ -1,0 +1,576 @@
+[
+  {
+    "page": 1,
+    "block": 13,
+    "before": "We study reduced-lead ECG classification under\ncross-dataset \nshift \nusing \nPTB-XL,\nGeorgia/G12EC, \nChapman-Shaoxing, \nand\nNingbo. Residual CNNs and convolution-free\nwaveform \nTransformers \nare \ntrained \nwith\nstandard input or structured lead dropout and\nevaluated at five official lead counts. Across 40\nfrozen runs (seeds 42-44), all 20 matched\ntwo-lead macro-AUROC gains favor structured\ntraining (mean +0.1379); all individual 95%\npaired group-bootstrap intervals exclude zero\npositively. The full 360-comparison bootstrap\nanalysis covers 100 strategy, 100 architecture\nand 160 lead-degradation contrasts, with 2,000\nheld-out group resamples per fixed checkpoint.\nStructured training sharply reduces lead-removal\nlosses, particularly for the Transformer. CPU A\nindependently audited 987 items successfully,\nwith one report check blocked. Fourteen of\nsixteen unique augmentation configurations are\nevaluated; two-lead effects remain mixed (eight\npositive, \nsix \nnegative, \nnear-zero \nmean).\nDuplicate run identities and completion markers\nrequire reconciliation. Unfamiliar masks, source\nprobes and matched corruption comparisons\nremain \nunverified. \nEvidence \nsupports \nthe\nspecified masks and held-out sources, not\narbitrary electrodes or clinical deployment.\n",
+    "after": "We study reduced-lead ECG classification under cross-dataset shift using PTB-XL, Georgia/G12EC, Chapman-Shaoxing, and Ningbo. Residual CNNs and convolution-free waveform Transformers are trained with standard input or structured lead dropout and evaluated on five official lead masks. Across 40 frozen runs (seeds 42-44), all 20 matched two-lead macro-AUROC differences favor structured training (mean +0.1379); all individual paired group-bootstrap intervals are positive. The 360 original bootstrap comparisons are complete; 158 of 160 new four-way macro AUROC/AUPRC robustness interaction intervals exclude zero positively. Across 104 available unseen-mask pairs, 97 favor structured training in AUROC, particularly Transformers. Four neural source probes and engineered-feature probes indicate source identifiability, not memorization. All 16 unique augmentation configurations are evaluated; clean effects are mixed. Across 140 matched full-cohort corruption comparisons, mean macro AUROC robustness interaction is +0.000498. Unseen-mask and corruption intervals and full neural source probes remain outstanding. Evidence supports the tested conditions, not arbitrary electrodes or clinical deployment.",
+    "fontsize": 10,
+    "rect": [
+      74.06799774169922,
+      221.0362976074219,
+      272.1061706542969,
+      570.3120727539062
+    ],
+    "remaining": 16.47577514648441
+  },
+  {
+    "page": 6,
+    "block": 12,
+    "before": "no effect. The pilot verifies the robustness-testing workflow;\nfull held-out-sample evaluation remains outstanding.\n",
+    "after": "no effect. The full-cohort corruption extension is reported in Appendix A.6.",
+    "fontsize": 8.4,
+    "rect": [
+      55.23999862670898,
+      400.58140258789064,
+      290.7680969238281,
+      422.87408447265625
+    ],
+    "remaining": 0.10828198289868851
+  },
+  {
+    "page": 6,
+    "block": 14,
+    "before": "The team additionally trained four PTB-XL-held-out mod-\nels with a fixed mild training-time perturbation envelope.\nThese are separate extension runs, not replacements for the\n40 frozen core runs. The four PTB-XL checkpoints were\nevaluated using the same full held-out test protocol. Addi-\ntional rotations have produced preliminary results, discussed\nin the handoff, but the full augmentation experiment set is\nnot yet complete.\n",
+    "after": "The team trained four PTB-XL-held-out models with a fixed mild training-time perturbation envelope. These are separate extension runs, not replacements for the 40 frozen core runs. The four PTB-XL checkpoints use the same full held-out test protocol. The subsequent four-source augmentation matrix now has evaluations for all 16 unique configurations (18 directories).",
+    "fontsize": 10,
+    "rect": [
+      54.891999053955075,
+      456.2125671386719,
+      291.68487548828125,
+      550.3450317382812
+    ],
+    "remaining": 8.722464716434473
+  },
+  {
+    "page": 6,
+    "block": 32,
+    "before": "For interpretation, two different questions must be kept sep-\narate. The table above compares models on the clean, full\nPTB-XL held-out test set; it does not establish whether\naugmentation improves resilience when the test waveforms\nare perturbed. Meanwhile, the 128-record perturbation\npilot evaluated the original frozen models, not a paired\naugmented-versus-unaugmented comparison. The extension\ntherefore has a specific next step: apply the same perturba-\ntions, records, label definitions, and lead masks to matched\noriginal and augmented checkpoints. This will test whether\naugmentation offers benefits that the clean-test metrics can-\nnot reveal. The other three augmentation rotations may also\noverturn the PTB-XL-only pattern; neither explanation is\naccepted before those results are audited.\n",
+    "after": "The clean PTB-XL comparison measures discrimination on unchanged waveforms, whereas the 128-record pilot tests the original models only. The later GPU V8 matched evaluation uses identical held-out ECGs, masks and perturbation draws for 14 unambiguous original/augmented pairs at 2 and 12 leads. Across five perturbations, the 140 macro AUROC robustness interactions average +0.000498; the mean absolute corrupted-input gain is +0.000536. Paired uncertainty remains outstanding. Mild augmentation yields modest, heterogeneous effects rather than a universal benefit.",
+    "fontsize": 10,
+    "rect": [
+      307.24000244140626,
+      352.62156372070314,
+      543.5973510742188,
+      518.3980102539062
+    ],
+    "remaining": 33.166446650028234
+  },
+  {
+    "page": 6,
+    "block": 34,
+    "before": "The 16 production runs and 24 seed replications form the\nfrozen core of the study. The remaining work looks at\nunfamiliar lead sets, dataset-origin effects, and waveform\nperturbations. The XGBoost and bootstrap analyses are\ncomplete; the augmentation runs are still underway. None\nof these extensions changes how the original checkpoints or\ntest results were selected.\n",
+    "after": "The 16 production runs and 24 seed replications form the frozen core. XGBoost and all 360 original bootstrap comparisons are complete. The augmentation matrix and GPU V8 inference queue are evaluated; the remaining work is analysis of persisted unseen-mask, source-embedding and matched corruption outputs. The original selection protocol is unchanged.",
+    "fontsize": 9.6,
+    "rect": [
+      306.93101196289064,
+      555.8482788085937,
+      542.114013671875,
+      638.0670776367188
+    ],
+    "remaining": 0.2251989402771386
+  },
+  {
+    "page": 7,
+    "block": 1,
+    "before": "RQ2 \u2014 What are the boundaries of that robustness, and\nhow source-dependent are the representations? Open.\nThe structured strategy trains on the same five standard-\nized 12/6/4/3/2-lead masks used in the primary test. An\nunseen-mask evaluation will test transfer beyond these par-\nticular masks. A separate frozen-embedding probe will\ntest whether a source classifier can decode dataset identity.\nNeither experiment alone identifies the causal mechanism\nbehind lead-dropout gains: different lead subsets carry dif-\nferent diagnostic information, while source predictability\ncan reflect acquisition conditions, prevalence, or annota-\ntion differences. Source dependence is also not proof of\nliteral patient- or recording-level memorization. This com-\nbines the main limitation found in the core results with the\nTA-inspired concern about dataset-specific learning.\n",
+    "after": "RQ2 - What are the boundaries of that robustness, and how source-dependent are the representations? Partially answered. Across 104 matched unseen-mask comparisons, 97 favor structured dropout in macro AUROC. The Transformer gains are particularly consistent (56/56 GPU groups), but seven CNN contrasts are negative. The available four neural CNN source probes and engineered-feature controls decode development-source identity above chance. This does not establish memorization or causal reliance; 52 GPU-extracted model/lead embedding conditions still need downstream probes. Paired unseen-mask intervals remain outstanding. Different lead subsets carry different diagnostic information, so transfer to these masks cannot establish arbitrary-lead invariance.",
+    "fontsize": 10,
+    "rect": [
+      54.931000518798825,
+      254.55836181640626,
+      291.6878662109375,
+      432.3580627441406
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 7,
+    "block": 2,
+    "before": "RQ3 \u2014 Does synthetic waveform diversity add robust-\nness beyond lead dropout? Partially tested, not settled.\nA deterministic pilot evaluates four original frozen PTB-\nXL checkpoints under 100 scenarios (four models times\nfive official lead counts times five mild perturbations) on\n128 held-out ECGs. The mean macro-AUROC effects are\nnear zero, but positive support is small for some diagnoses.\nThe PTB-XL augmentation checkpoints show mixed clean\nresults, and newer augmentation evaluations remain provi-\nsional. Finishing the other rotations and, crucially, testing\nboth original and augmented models on the same perturbed\nheld-out ECGs will address the TA-motivated synthetic-\ndiversity question. Clean-test augmentation differences and\nsignal-corruption resilience must not be conflated.\n",
+    "after": "RQ3 - Does synthetic waveform diversity add robustness beyond lead dropout? Mixed evidence. All sixteen unique augmentation configurations are evaluated (18 directories; two ambiguous Chapman CNN identities). Nine of sixteen two-lead clean AUROC comparisons improve; mean -0.000314 using the earliest evaluated alias per identity. The 17 physical run bootstrap comparisons have seven positive and six negative two-lead AUROC intervals. GPU V8 completed 140 matched full-cohort corruption interactions across two and twelve leads. The mean macro AUROC interaction is +0.000498; baseline wander has the strongest descriptive effect. Paired corruption intervals are pending. The result does not imply resilience to severe or realistic device corruption.",
+    "fontsize": 10,
+    "rect": [
+      54.49300079345703,
+      439.71522216796876,
+      291.6881103515625,
+      605.7080688476562
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 7,
+    "block": 5,
+    "before": "Unseen lead subsets are not supported by the exist-\ning official-mask API. The frozen implementation in\nsrc/masking/lead masks.py accepts only five lead-\ncount configurations; for instance, the official two-lead mask\nmeans I and II. Supplying a new pair of lead names to\nthat API would not work. Implement a separate, tested\nevaluation-only mask adapter over the canonical 12-channel\nwaveform and give each alternate subset an explicit lead-\nname identifier. Do not change the five official masks, over-\nwrite original prediction bundles, or present an alternate\ntwo-lead mask as if it were the original I/II test. The new\nevaluator must retain record IDs, valid-time masks, exact\ncheckpoint identity, and the canonical label order.\n",
+    "after": "Unseen lead subsets are not supported by the original official-mask API. The frozen implementation accepts only five lead-count configurations; the official two-lead mask means I and II. The separate GPU V8 evaluation-only adapter evaluates I/V2, II/V2, I/II/V3 and I/II/V2/V5 without changing the five official masks or overwriting original prediction bundles. Exact mask names, checkpoint identity and record coverage must be retained. Compare matched strategies on the same alternate mask; comparison to the official same-cardinality mask is descriptive and does not isolate a causal effect of electrode identity.",
+    "fontsize": 10,
+    "rect": [
+      306.8820007324219,
+      99.70840911865234,
+      543.5936279296875,
+      253.75009155273438
+    ],
+    "remaining": 9.63168255090713
+  },
+  {
+    "page": 7,
+    "block": 9,
+    "before": "1.\nComplete and audit the existing augmentation\nqueue (GPU already in use). The 16-run extension is\ntwo architectures times two training strategies times four\nheld-out datasets. Verify completion against actual GCS\n",
+    "after": "1. Verify the completed augmentation matrix. All 16 unique model/strategy/source configurations have evaluations. Preserve both Chapman CNN aliases and validate actual payloads, not only",
+    "fontsize": 9.9,
+    "rect": [
+      306.4929931640625,
+      669.5213745117187,
+      542.1097412109375,
+      715.9900512695312
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 8,
+    "block": 3,
+    "before": "4. Predefine and evaluate unfamiliar lead sets (new\noperator-owned task). Before computing any new test\nscore, publish the chosen lead names, counts, clini-\ncal/engineering motivation, sample, checkpoint set, and\nanalysis rule. Candidate diagnostic contrasts include two-\nlead pairs I/V2 and II/V2, three-lead I/II/V3, and four-lead\nI/II/V2/V5; these are illustrative proposals requiring team\nreview, not a claim of clinical equivalence. Start with frozen\nseed-42 checkpoints and unchanged full held-out datasets.\nUse AUROC as the primary threshold-free outcome, re-\nport AUPRC and per-label support, and compare structured-\nminus-standard scores on the same alternate mask. Also\ncompare each alternate mask with the official mask at the\nsame cardinality, explicitly noting that the two masks con-\ntain different information. If F1 is reported, its thresholds\nmust be fitted on a matching development-validation mask,\nor a frozen transferred threshold must be labeled as a sen-\nsitivity analysis. Save results in a separately versioned ex-\ntension schema with lead names so canonical artifacts are\nnot overwritten. These data characterize generalization to\nselected masks; they cannot alone isolate an internal causal\nmechanism.\n",
+    "after": "4. Analyze unfamiliar lead sets. GPU V8 completed 100 matched groups using I/V2, II/V2, I/II/V3 and I/II/V2/V5; CPU B adds four compatible two-lead pairs. Macro AUROC favors structured training in 97/104 available comparisons. Verify the saved predictions, exact checkpoint identity and aligned held-out labels and observation masks before paired group resampling. Compare strategies on the same alternate mask and to the official mask of the same cardinality, explicitly noting different physiological information. Use AUROC and AUPRC as primary threshold-free outcomes, with per-label support. F1 requires matching development-validation thresholds or a labeled transferred-threshold sensitivity. Original coverage is 76/80 groups; augmented coverage is 28/32. Do not mix CPU and GPU outputs as if they were numerically interchangeable. All new results remain separate from the canonical artifacts. No additional inference is authorized yet.",
+    "fontsize": 10,
+    "rect": [
+      54.891999053955075,
+      445.688427734375,
+      291.6803894042969,
+      707.3270263671875
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 8,
+    "block": 4,
+    "before": "5.\nRun the development-only dataset-source probe\n(depends on embedding integration). Freeze residual-\nCNN and Transformer checkpoint weights, define their pre-\nclassifier embeddings, and preserve unique record identi-\nfiers. For each rotation, use group-disjoint development\ntrain/validation identities for a three-class dataset-source\nprobe; fit no probe parameters, choose no probe hyperpa-\nrameters, and compute no probe baseline from the held-out\ndiagnosis test set. Report balanced accuracy, macro-F1\nand confusion matrices, the natural-class-frequency major-\nity baseline, and the balanced three-way chance level. A\nsimple label-only source predictor is a useful confounding\ncontrol. Compare probe results across training strategies\nand lead conditions while treating correlations with diag-\nnosis AUROC as descriptive, not causal. If literal mem-\norization is later the target, it needs a separate, explicitly\ndesigned record-level membership or nearest-neighbor anal-\nysis; source-identification accuracy is insufficient.\n",
+    "after": "5. Analyze development-only dataset-source probes. CPU B completed four two-lead CNN probes (PTB-XL and Georgia holdouts, both strategies); GPU V8 extracted 52 model/lead embedding conditions. Fit source probes only on the canonical development train partition and evaluate on group-disjoint development validation. Preserve record IDs, checkpoint identity and frozen pooled embeddings. Report balanced accuracy, macro-F1, confusion matrix, majority baseline and label-only source control. Three-way chance balanced accuracy is one-third. Compare with CPU C engineered-feature and acquisition controls. Source information remains decodable after exploratory diagnosis-pattern centering in full-lead features. Probe accuracy does not establish record memorization or causal use of source information. The fourth source remains quarantined from probe fitting and model selection.",
+    "fontsize": 10,
+    "rect": [
+      306.91199951171876,
+      69.10043792724609,
+      543.5962524414062,
+      282.9180603027344
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 8,
+    "block": 5,
+    "before": "6. Extend perturbation evaluation with genuinely paired\naugmented controls. The preliminary 128-record PTB-XL\npilot established an executable perturbation procedure, not\na broad robustness conclusion. Freeze the reviewed mild\ngain, baseline-wander, noise, temporal-shift, and controlled\nlead-corruption envelope and deterministic per-record per-\nturbation seeds. At a minimum, first compare original and\naugmentation-trained checkpoints on matched clean and cor-\nrupted full held-out test sets at two and 12 leads, then expand\nto 3/4/6 leads if the analysis and compute budget justify it.\nFor a given model/strategy/holdout/mask, compare both per-\nturbed AUROC and the change from that model\u2019s own clean\nAUROC; the latter avoids mistaking different clean baselines\n",
+    "after": "6. Analyze the matched augmentation corruption outputs. GPU V8 completed 14 unambiguous original/augmented pairs at two and twelve leads, with five matched mild perturbations. Clean and corrupted predictions are generated on the same backend within each pair using matched draws and frozen development thresholds. Preserve the absolute perturbed score and degradation from that model's own clean score. The four-way interaction distinguishes reduced degradation from a higher clean baseline. Across 140 comparisons mean macro AUROC interaction is +0.000498. Use paired group resampling on aligned held-out records to establish uncertainty; do not treat the small observed mean or correlated scenarios as independent proof",
+    "fontsize": 9.6,
+    "rect": [
+      306.6330078125,
+      290.4243591308594,
+      543.681640625,
+      444.28887939453125
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 9,
+    "block": 13,
+    "before": "The 40 original and replication checkpoints and their\nscientific \nsource \ncommit \nare \nfrozen. \nThe \n16-run\naugmentation matrix remains the only approved additional\nfull deep-learning training. All architecture, strategy and\nwithin-checkpoint lead-degradation bootstraps are now\ncomplete \n(360/360). \nXGBoost, \ncalibration, \nthreshold\nsensitivity and disagreement analyses are also complete.\nPrioritize the two missing Ningbo Transformer augmentation\nconfigurations and frozen-checkpoint inference for the\nunfamiliar-mask, source-probe and matched corruption\nquestions. Do not launch another 16-run sweep by default.\nAny additional deep training needs a written hypothesis, a\ncomparison that cannot be answered using the existing\ncheckpoints, fixed training/selection protocol, resource\nbudget and stopping gate. No frozen-test metric may be\nrecycled for learning-rate, mask, perturbation-strength, or\ncheckpoint tuning. A Colab compute balance is not a\nguarantee of uninterrupted runtime; storage checkpoints and\ncompletion markers are separate from compute availability.\n",
+    "after": "The 40 original and replication checkpoints and their scientific source commit remain frozen. The sixteen unique augmentation configurations are now evaluated; duplicate Chapman CNN identities remain a provenance issue. All 360 original bootstraps and 80 new direct robustness interaction bootstraps are complete. GPU V8 finished 154 groups; CPU A V14 committed 411 tasks, CPU B 49 and CPU C 636. The remaining analysis uses persisted predictions and embeddings, including four-way corruption intervals and development-only probes. Do not restart the A100 or CPU B automatically. Any additional deep training needs a written hypothesis, a comparison not answered by existing artifacts, a frozen protocol, budget and stopping rule. No held-out metric may be reused to tune learning rates, masks, strengths or checkpoints. Current budget is 200.46 CU, with a conditional additional 500 CU for justified extensions beyond the original research questions. CPU workload decisions are deferred.",
+    "fontsize": 10,
+    "rect": [
+      54.58100204467773,
+      110.68533782958984,
+      291.9473876953125,
+      338.6526184082031
+    ],
+    "remaining": 13.167280578613287
+  },
+  {
+    "page": 9,
+    "block": 12,
+    "before": "The research question has stayed the same: what happens\nwhen an ECG classifier sees fewer leads and is tested on\na source absent from training? The original model com-\nparison is finished. The abstract and this handoff now dis-\ntinguish the finished core study from the new CPU diag-\nnostics and the unfinished augmentation matrix. We have\n",
+    "after": "The research question has stayed the same: what happens when an ECG classifier sees fewer leads and is tested on a source absent from training? The original model comparison is finished. This handoff distinguishes the frozen core study from completed augmentation and inference extensions and their remaining statistical analyses. We have",
+    "fontsize": 9.6,
+    "rect": [
+      306.8820007324219,
+      639.1232421875,
+      543.5936279296875,
+      709.4100341796875
+    ],
+    "remaining": 0.014791992187539904
+  },
+  {
+    "page": 10,
+    "block": 10,
+    "before": "also completed the repeated-seed runs, XGBoost baseline,\nall-lead strategy bootstrap, calibration, threshold-sensitivity\nand error-overlap analyses. Together these give us a much\nfirmer answer than we had at midterm. The team still has\nwork to finish on waveform augmentation, alternative lead\nsets, and source-specific representations.\n",
+    "after": "also completed the repeated-seed runs, XGBoost baseline, all-lead strategy bootstrap, calibration, threshold-sensitivity and error-overlap analyses. New GPU inference and CPU diagnostics extend the evidence to selected unseen masks, source information and full-cohort matched corruption.",
+    "fontsize": 9.9,
+    "rect": [
+      54.88200073242187,
+      358.60227661132814,
+      291.1854553222656,
+      428.85107421875
+    ],
+    "remaining": 9.462797607421862
+  },
+  {
+    "page": 10,
+    "block": 14,
+    "before": "Training with missing-lead configurations appears to help\nthese two model families cope with the five configurations\nwe actually tested. That is consistent with a model relying\nless on channels that may be absent, but we have not isolated\nthe internal mechanism. The augmentation results are less\nclear: eight of fourteen evaluable clean-test runs improve\nat two leads, while six decline. None of this demonstrates\nperformance on an arbitrary wearable lead pair or an unseen\nfifth hospital.\n",
+    "after": "Structured training improves robustness on the official masks and 97/104 available unseen-mask pairs. The benefit is larger for Transformers; source-probe evidence does not establish invariance. Clean augmentation effects are mixed (9/16 positive at two leads, mean -0.000314); mild corruption effects are modest. These findings do not establish performance on an arbitrary wearable or a clinical deployment population.",
+    "fontsize": 10,
+    "rect": [
+      306.8820007324219,
+      194.72227172851564,
+      541.9431762695312,
+      300.85107421875
+    ],
+    "remaining": 9.328802490234366
+  },
+  {
+    "page": 10,
+    "block": 15,
+    "before": "Current conclusion. The original question has a positive\nanswer within the tested four-source, official-mask setting:\nstructured dropout improves two-lead discrimination in ev-\nery matched primary and repeated-seed comparison. Its\neffect is not equally large for every source or diagnosis,\nand the unfinished augmentation and unfamiliar-mask ex-\nperiments may narrow or qualify the interpretation. See\nSection 13.2 for the evidence and limits in one place.\n",
+    "after": "Current conclusion. Structured dropout improves official two-lead discrimination in all twenty matched comparisons, with direct four-way robustness intervals supporting reduced degradation. Benefits on selected unseen masks are promising but not universal; source dependence and mild augmentation effects require separate interpretation. Full downstream probe and paired corruption/unseen-mask uncertainty analyses remain outstanding.",
+    "fontsize": 9.8,
+    "rect": [
+      307.24000244140626,
+      308.20444946289064,
+      543.5978393554688,
+      402.4700622558594
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 10,
+    "block": 19,
+    "before": "Table 6. Audited work as of November 24, 03:02 UTC. All\nlead-expansion comparisons are complete.\n",
+    "after": "Table 6. Audited work as of November 25, 02:38 UTC. Current extension results are detailed in the appendix.",
+    "fontsize": 9,
+    "rect": [
+      54.34300308227539,
+      75.78796844482422,
+      291.85528564453125,
+      98.19483184814453
+    ],
+    "remaining": 0.4468634033203145
+  },
+  {
+    "page": 10,
+    "block": 20,
+    "before": "The current CPU export validates 360 completed paired\nbootstrap comparisons: 100 strategy, 100 architecture, and 160\nwithin-checkpoint lead-degradation contrasts (40 per reduced\nlead count). Every comparison has ten AUROC/AUPRC metric\nrows, for 3,600 rows in total, and uses 2,000 held-out group\nresamples. Earlier extensions include 40 calibration evaluations,\n40 threshold-policy comparisons, 100 architecture disagreement\nanalyses and native feature importance for 20 XGBoost fits.\nCPU A V11 committed 987 PASS items, no FAIL and one\nBLOCKED report item. CPU B's latest committed snapshot is\n00:25:57 UTC. Its 16 augmentation evaluation directories are\nonly 14 unique scientific configurations: duplicate Chapman\nCNN aliases inflate the count. Twelve physical directories have\ncompletion markers and retained INCOMPLETE objects; four\nevaluated directories lack a completion marker. Both missing\nconfigurations are Ningbo Transformers. The appendix reports\ndeduplicated results and the remaining validation gates.\n",
+    "after": "All 360 original paired bootstrap comparisons are complete: 100 strategy, 100 architecture, and 160 within-checkpoint lead-degradation contrasts; ten AUROC/AUPRC rows per comparison and 2,000 held-out group draws. CPU A V14 adds 80 four-way interactions (160 macro metric rows; 158 positive intervals). Its recovered synthesis verifies 40 input tables and 400 finite macro scores. The final collection verifies all four handoff hashes, 13,675 manifest entries and 58 matching run config hashes. GPU V8 finished 154 groups (100 unseen, 26 embedding, 28 corruption); CPU A/B/C committed 411/49/636 PASS. CPU B has 68 historical numerical acceptance failures affecting 19 checkpoints, all used successfully by GPU V8. The exact remaining coverage and binary verification gates are in the appendix. No new computation is authorized in this handoff.",
+    "fontsize": 10,
+    "rect": [
+      54.143002319335935,
+      435.854443359375,
+      292.0350036621094,
+      631.4791259765625
+    ],
+    "remaining": 4.4246826171875
+  },
+  {
+    "page": 10,
+    "block": 22,
+    "before": "360/360 comparisons\naudited\n14/16 unique; 16 dirs\n",
+    "after": "360/360 audited\n16/16 unique; 18 dirs",
+    "fontsize": 8.7,
+    "rect": [
+      187.60000305175782,
+      268.03892211914064,
+      262.9721374511719,
+      299.99468994140625
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 10,
+    "block": 23,
+    "before": "Not yet verified\n",
+    "after": "104 pairs; 4 probes",
+    "fontsize": 8.9,
+    "rect": [
+      187.60000305175782,
+      307.8389099121094,
+      283,
+      319.89471435546875
+    ],
+    "remaining": 0.1298044433593617
+  },
+  {
+    "page": 15,
+    "block": 48,
+    "before": "Eight of fourteen observed two-lead differences are posi-\ntive and six negative, ranging from \u2212.0380 to +.0266; the\nunweighted mean is \u2212.000095. The effect changes sign by\nmodel, source and lead count, including modest average\n",
+    "after": "The original fourteen-run snapshot had eight positive and six negative two-lead AUROC differences. The final 16-identity matrix now has nine positive and seven negative differences, with mean -0.000314.",
+    "fontsize": 9.3,
+    "rect": [
+      307.24000244140626,
+      669.0802734375,
+      543.5935668945312,
+      715.45703125
+    ],
+    "remaining": 0.24875781250003826
+  },
+  {
+    "page": 15,
+    "block": 49,
+    "before": "The November 24, 03:02 UTC inventory contains 16 observed\naugmentation evaluation directories, representing 14 of the 16\nunique \narchitecture/strategy/source \nconfigurations. \nTwo\nChapman CNN configurations have duplicate evaluated\naliases with different checkpoints. We provisionally retain the\nearliest evaluated run for each identity, independently of\nheld-out performance, and report alias sensitivity in the\nappendix. Only the standard and structured Ningbo\nTransformers lack evaluation tables. All 14 retained\nevaluations match original seed-42 model/strategy/source\ncombinations. Their clean-test macro AUROC and AUPRC\ndifferences were recomputed from the source tables; this is not\nyet a matched corrupted-test comparison.\n",
+    "after": "The November 25 export contains 18 augmentation evaluation directories, representing all 16 unique architecture/strategy/source configurations. Two Chapman CNN identities have duplicate evaluated aliases with distinct checkpoints. The earliest evaluated alias is an outcome-independent descriptive choice, not a final provenance decision. Both Ningbo Transformer evaluations are now present. All 16 retained comparisons use matched seed-42 original identities. The appendix gives the full clean-test contrasts and confidence intervals from 17 physical comparisons; the structured Ningbo Transformer paired analysis remains outstanding.",
+    "fontsize": 10,
+    "rect": [
+      306.1429870605469,
+      405.6244323730469,
+      543.9476318359375,
+      558.7725830078125
+    ],
+    "remaining": 9.148150634765614
+  },
+  {
+    "page": 15,
+    "block": 50,
+    "before": "Run-finalization is separate. Twelve of the 16 physical\nevaluated directories have COMPLETE.json and all twelve\nretain INCOMPLETE; four lack COMPLETE.json. Among\nthe 14 provisionally selected unique configurations, ten have\na marker and four do not. No marker was removed. Finalize\nprovenance and independently verify payloads, not just\nmarker \ncounts. \nThe \nnumerical \ncomparisons \nremain\ndescriptive; the sweep is not operationally closed.\n",
+    "after": "Run finalization is separate. Fourteen of 18 evaluated directories have COMPLETE.json and retained INCOMPLETE markers; four lack COMPLETE.json. All 18 have matching config hashes and ten prediction objects inventoried. Verify actual payload contents and resolve duplicate lineage before the final freeze. The clean augmentation comparisons remain mixed.",
+    "fontsize": 10,
+    "rect": [
+      306.53199462890626,
+      567.2623413085937,
+      544.0357055664062,
+      664.0174560546875
+    ],
+    "remaining": 11.755114746093795
+  },
+  {
+    "page": 16,
+    "block": 2,
+    "before": "gains at three and four leads and little aggregate change\nat twelve leads. These are descriptive clean-test contrasts\nfrom a non-randomly incomplete, single-seed augmentation\nmatrix. They do not isolate a causal augmentation effect:\noriginal and augmentation runs also differ in implemen-\ntation commit and DataLoader setting, and we have not\nestablished an identical clean/perturbed inference protocol\nacross the checkpoints. The proposed matched full-cohort\ncorruption comparison remains unrun.\n",
+    "after": "Gains vary by lead count. The complete 16-identity clean matrix shows mean gains of +0.00434 at four leads and +0.00456 at three leads. Original and augmentation runs also differ in implementation and some DataLoader settings, limiting causal attribution. Full-cohort matched corruption point estimates are now available for 14 unambiguous pairs; their intervals remain outstanding.",
+    "fontsize": 10,
+    "rect": [
+      55.23999862670898,
+      294.9222839355469,
+      291.5934143066406,
+      401.05108642578125
+    ],
+    "remaining": 21.128802490234364
+  },
+  {
+    "page": 16,
+    "block": 11,
+    "before": "Table 9. Clean two-lead macro AUROC for 14 unique augmentation configurations versus matched seed-42 originals. Delta is\naugmented minus original; dagger indicates historical November 23 marker status. Updated reconciliation is in the appendix. Point\nestimates, not confidence intervals.\n",
+    "after": "Table 9. Clean two-lead macro AUROC for all sixteen unique augmentation configurations versus matched seed-42 originals. Delta is augmented minus original; dagger indicates historical November 23 marker status.",
+    "fontsize": 9,
+    "rect": [
+      54.34300308227539,
+      75.59253387451172,
+      542.4391479492188,
+      107.95020294189453
+    ],
+    "remaining": 10.397669067382814
+  },
+  {
+    "page": 17,
+    "block": 38,
+    "before": "Figure 7. Fourteen unique clean two-lead AUROC comparisons. Marker colors show historical November 23 status. Both Ningbo\nTransformer evaluations remain absent as of November 24, 03:02 UTC. See the appendix for current markers and alias sensitivity.\n",
+    "after": "Figure 7. Historical fourteen-identity clean two-lead augmentation snapshot (November 23 marker colors). Both Ningbo Transformer results are now included in the complete Appendix A.6 analysis.",
+    "fontsize": 9,
+    "rect": [
+      54.3880012512207,
+      355.36097412109376,
+      542.29150390625,
+      377.7677917480469
+    ],
+    "remaining": 0.4468176269531128
+  },
+  {
+    "page": 18,
+    "block": 36,
+    "before": "Figure 8. Augmented-minus-original clean-test macro AUROC at each official lead count for fourteen observed training runs. A positive\ncell means higher discrimination on unchanged clean held-out data, not demonstrated robustness to added corruption. Unavailable Ningbo\nTransformer results are not imputed.\n",
+    "after": "Figure 8. Historical fourteen-identity clean-test augmentation heatmap; Ningbo Transformer results were absent in this snapshot, not imputed. Appendix A.6 contains all sixteen unique configurations and full-cohort corruption results.",
+    "fontsize": 9,
+    "rect": [
+      54.737999725341794,
+      392.68897705078126,
+      541.9441528320312,
+      424.02337646484375
+    ],
+    "remaining": 9.005399519205081
+  },
+  {
+    "page": 28,
+    "block": 7,
+    "before": "four PhysioNet datasets, keeping one entire source unseen\nduring each model\u2019s training and validation. We compared\na residual CNN and a waveform Transformer, each trained\neither on twelve leads or with structured dropout over five\nstandard lead sets. Across our primary eight matched tests\nand all twenty available seed comparisons, structured train-\ning improved two-lead AUROC. That is the core result; it\ndoesn\u2019t prove clinical deployment readiness or generaliza-\ntion to any arbitrary electrodes. We completed the XGBoost\ncontrol and paired bootstrap; augmentation and tests of\nunfamiliar masks and source-specific representations are\nthe open pieces. Our goal is to know what improved, where\nthe improvement holds, and where it stops.\u201d\n",
+    "after": "four PhysioNet datasets, keeping one entire source unseen during training and validation. We compared a residual CNN and a waveform Transformer, each trained with twelve leads or structured dropout over five named masks. Across all twenty matched source/seed comparisons, structured training improved official two-lead AUROC; direct robustness intervals support reduced degradation. New unseen-mask results favor dropout in 97/104 available pairs. Source probes and augmentation results qualify the limits of the intervention. None demonstrates clinical deployment readiness.",
+    "fontsize": 10,
+    "rect": [
+      55.23999862670898,
+      345.03126220703126,
+      291.59796142578125,
+      498.9405822753906
+    ],
+    "remaining": 21.299320185184484
+  },
+  {
+    "page": 28,
+    "block": 9,
+    "before": "Begin by pointing to the dataset/source design: four public\ndatasets, 75,653 retained records, four labels, frozen group-\naware development splits, whole-source held-out test. Next\nexplain the controlled experiment: CNN versus convolution-\nfree Transformer, each standard versus uniformly sampled\nofficial lead-mask training; identical official 12/6/4/3/2 eval-\nuation masks. Then point to Figure 1 and Table 3: define\nmacro AUROC and the sign of structured-minus-standard\ngain, and call out one precise source/model comparison.\nShow Figure 5 to establish replication direction and its\nvariability. Explain the official-mask limitation before a\nTA raises it. Then use the XGBoost comparison and the\nhundred-pair lead-count summary to show what the added\nanalysis contributes. Mention that the fourteen clean-test\naugmentation results are mixed and their completion book-\n",
+    "after": "Begin with the four-source design: 75,653 retained records, four labels, frozen group-aware development splits and whole-source held-out tests. Explain the CNN versus convolution-free Transformer, standard versus uniformly sampled official-mask training, and the five identical evaluation masks. Point to Figure 1 and Table 3; define macro AUROC and the direction of the gain. Show Figure 5 for replication and variation. Then use XGBoost, the official-mask bootstrap and the new four-way intervals to establish the main result. The sixteen-identity augmentation matrix has mixed clean-test effects. Duplicate checkpoint lineage remains unresolved.",
+    "fontsize": 10,
+    "rect": [
+      54.931000518798825,
+      532.4904296875,
+      291.684814453125,
+      710.2774658203125
+    ],
+    "remaining": 33.377036249637655
+  },
+  {
+    "page": 28,
+    "block": 10,
+    "before": "keeping is unresolved. Finish with the three diagnostic\nquestions: unusual named masks, source information in\nfrozen embeddings, and truly paired augmented-vs-original\ncorruption tests. Keep uncertainties explicit.\n",
+    "after": "Finish with selected unseen masks, development-source probe evidence and matched corruption results. Emphasize their coverage limitations and outstanding paired uncertainty.",
+    "fontsize": 9.5,
+    "rect": [
+      307.24000244140626,
+      345.1672790527344,
+      541.9379272460938,
+      391.5210876464844
+    ],
+    "remaining": 10.054308704733835
+  },
+  {
+    "page": 29,
+    "block": 23,
+    "before": "Q: Are you claiming all possible two-lead pairs work?\nA: No. The tested official two-lead pair is I/II. Structured\ntraining sampled only five named official masks. Unseen\nnamed-pair evaluation is a separate, pending test.\n",
+    "after": "Q: Are you claiming all possible two-lead pairs work? A: No. Official two-lead means I/II. Four alternate masks were evaluated; the available gains are positive in 97/104 groups, not universal.",
+    "fontsize": 9.9,
+    "rect": [
+      306.8820007324219,
+      524.6885498046875,
+      541.9449462890625,
+      571.0570678710938
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 29,
+    "block": 24,
+    "before": "Q: Did the model memorize the original dataset?\nA: That is not established. A proposed frozen-embedding\nprobe can detect whether three development sources are\ndecodable from representations, but it is not a membership-\ninference test or proof of a causal domain failure.\n",
+    "after": "Q: Did the model memorize the original dataset? A: Not established. Four completed development-only CNN source probes and engineered-feature probes decode source identity. This is neither membership inference nor proof of causal reliance on source information.",
+    "fontsize": 9.9,
+    "rect": [
+      306.8820007324219,
+      586.0634887695312,
+      543.59765625,
+      644.3880615234375
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 30,
+    "block": 4,
+    "before": "Q: What is the largest unresolved weakness?\nA: Generalization is supported on four sources and five\npredefined masks, with a small number of training seeds.\nSource identity, arbitrary lead combinations and clinical\ndevice shifts remain distinct unverified questions. We should\nnot call our system source-invariant or clinically deployable.\n",
+    "after": "Q: What is the largest unresolved weakness? A: Four sources and a few seeds limit generalization. Unseen-mask and corruption intervals and full neural source probes remain outstanding. Source invariance, arbitrary electrodes and clinical device shifts are not established.",
+    "fontsize": 10,
+    "rect": [
+      54.88200073242187,
+      535.121533203125,
+      291.68585205078125,
+      605.3768920898438
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 30,
+    "block": 5,
+    "before": "Q: What would you do with another month?\nA: Predefine and complete unseen named-mask evaluation,\ndevelopment-only source probes with prevalence controls,\nfully paired clean/perturbed comparisons for original and\naugmented models, additional independent external sources,\nand stronger calibration/decision-threshold studies. More\nexpensive retraining is justified only when frozen inference\ncannot answer the hypothesis.\n",
+    "after": "Q: What would you do with another month? A: Complete paired unseen-mask and corruption intervals and source probes from saved artifacts. Then assess independent external sources, severity-response curves and controlled replications only if justified. New training is not necessary for the immediate analyses.",
+    "fontsize": 10,
+    "rect": [
+      54.88199691772461,
+      623.528515625,
+      291.18792724609375,
+      717.718017578125
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 30,
+    "block": 8,
+    "before": "Figure 14 and Figure 15 explain two different aspects of\nthe result: probability calibration and the dependence of\nF1 on validation-threshold policy. The XGBoost compar-\nison is useful as a compact baseline, not another headline.\nThe updated fourteen-run augmentation chart and five-lead\nheatmap show mixed clean-test effects and do not establish\nresistance to corrupted ECGs. The complete architecture\nand twelve-to-two-lead bootstrap figures quantify comple-\nmentary failure modes.\n",
+    "after": "Figure 14 and Figure 15 illustrate calibration and F1 threshold sensitivity. XGBoost is a useful compact baseline. Figures 7 and 8 retain the historical fourteen-run clean snapshot; Appendix A.6 updates all sixteen identities and reports matched corruption interactions. The direct four-way bootstrap results in Appendix A.3 complement the original degradation analysis.",
+    "fontsize": 10,
+    "rect": [
+      306.93101196289064,
+      178.2292907714844,
+      543.68505859375,
+      284.35906982421875
+    ],
+    "remaining": 21.129779052734364
+  },
+  {
+    "page": 30,
+    "block": 15,
+    "before": "Q: Does your augmentation help?\nA: Not consistently on clean tests. Eight of fourteen unique\ncomparisons improve and six decline; two Ningbo\nTransformer evaluations are absent. Sixteen evaluated\ndirectories include two duplicate Chapman CNN identities;\ntwelve have both COMPLETE and INCOMPLETE markers.\nNo matched full-cohort corruption comparison has been\nverified, so clean-test changes cannot establish corruption\nrobustness.\n",
+    "after": "Q: Does augmentation help? A: Not universally. Nine of sixteen clean two-lead comparisons improve, with mean AUROC change -0.000314. Seven of 17 physical run intervals are positive and six negative. Across 140 matched full-cohort corruption interactions mean AUROC improvement in robustness is +0.000498. Intervals are pending; retain duplicate Chapman identities as sensitivity cases.",
+    "fontsize": 10,
+    "rect": [
+      54.53200225830078,
+      197.8195007324219,
+      292.029296875,
+      306.50299072265625
+    ],
+    "remaining": 0
+  },
+  {
+    "page": 30,
+    "block": 16,
+    "before": "The cumulative package preserves this 32-page handoff and\nincludes \nthe \nNovember \n24 \nV12/V13 \nevidence \nexports,\ndeduplicated augmentation comparison, new figures, numerical\ntables, claim-to-evidence index and reproducible analysis scripts.\nThe V13 snapshot confirms 43 committed CPU B snapshots and\nverifies all 40 files across the latest two manifests. Its inventory is\ntime-specific, not live status. Raw waveforms, saved prediction\narrays and model weights remain in GCS. The original V15\nLaTeX source has not been recovered; this revision preserves its\nrendered ICML pages and updates affected passages directly.\n",
+    "after": "The cumulative package retains the original ICML layout and includes the November 25 consolidated evidence, prior snapshots, row-keyed tables, figures, analysis scripts and final handoff hashes. Saved predictions, embeddings and weights remain in GCS. Their inventories and manifest references are verified; binary content checks remain necessary. The original ICML LaTeX source is unavailable, so targeted PDF text revisions are used.",
+    "fontsize": 10,
+    "rect": [
+      306.53199462890626,
+      497.47031860351564,
+      542.6489868164062,
+      608.068603515625
+    ],
+    "remaining": 13.798284912109366
+  },
+  {
+    "page": 31,
+    "block": 5,
+    "before": "Two further questions remain separate from the current re-\nsults: performance on lead combinations outside the five\ntraining masks, and whether frozen embeddings encode\ndevelopment-source identity. Both need their evaluation\nprotocol fixed before looking at new test outcomes. Neither\nrequires revising the primary results.\n",
+    "after": "Selected unseen masks now have point estimates, and source probes decode development-source information in limited conditions. Complete paired unseen-mask and corruption uncertainty and remaining neural probes without changing original results.",
+    "fontsize": 10,
+    "rect": [
+      54.931000518798825,
+      629.6305053710937,
+      291.5946960449219,
+      699.8680419921875
+    ],
+    "remaining": 8.837536621093804
+  },
+  {
+    "page": 31,
+    "block": 20,
+    "before": "All 360 fixed-checkpoint paired bootstrap comparisons are\ncomplete: 100 architecture, 100 strategy, and 160\nlead-degradation contrasts (40 at each of 2/3/4/6 leads\nrelative to 12). The separate 120-comparison expansion is\npersisted under extensions/cpu_analysis_v8/ and verified\nby CPU A V11. CPU B V10's latest committed snapshot is\n20261124T002557Z_48129d35a1; its 20-file manifest\npasses. Do not recompute or overwrite completed\ncomparisons. CPU A's 987 PASS checkpoints and one\nBLOCKED report check are recorded in the appendix.\nFuture audit work is incremental.\n",
+    "after": "All 360 original paired bootstrap comparisons are complete (100 strategy, 100 architecture and 160 lead degradation). CPU A V14 adds 80 four-way interactions and the remaining original prediction transition analysis. All 160 macro interaction point estimates favor structured training and 158 individual intervals are entirely positive. The new comparisons use the same fixed-checkpoint group resampling framework. CPU A's recovered synthesis and CPU C diagnostics are complete for their recorded queues. Reuse existing verified artifacts; do not repeat the frozen bootstrap plan.",
+    "fontsize": 10,
+    "rect": [
+      54.58100204467773,
+      318.42030029296876,
+      291.9434814453125,
+      456.46429443359375
+    ],
+    "remaining": 5.843994140625
+  },
+  {
+    "page": 31,
+    "block": 21,
+    "before": "The augmentation analysis contains 14 unique evaluated\nconfigurations in 16 physical directories. Two Chapman\nCNN aliases have different checkpoints; select by\nprovenance rather than held-out performance. Twelve\nevaluated directories have both COMPLETE.json and\nINCOMPLETE; four have no completion marker. Finish\nonly \nthe \ntwo \nNingbo \nTransformers, \nverify\ncheckpoint/config/label/split \nidentities \nand \nprediction\ncoverage, then independently recompute new metrics. Next\ncompare matched original and augmented models on\nidentical held-out ECGs and perturbation draws. The\ncurrent \nclean-test \ntables \ncannot \nanswer \ncorruption\nrobustness. No additional broad training sweep is approved.\n",
+    "after": "All sixteen unique augmentation configurations are evaluated in 18 directories. Two Chapman CNN identities require provenance adjudication, never selection by test score. GPU V8 finished 154 groups, including 100 unseen-mask, 26 embedding and 28 matched corruption groups. The next tasks are binary verification and downstream CPU statistical analysis, including the missing structured Ningbo augmentation comparisons, paired unseen-mask and corruption intervals, and development-only source probes. Four original and four augmented unseen groups remain absent; document these gaps. No automatic GPU restart or new training is approved.",
+    "fontsize": 10,
+    "rect": [
+      54.53200225830078,
+      467.8602722167969,
+      291.9452819824219,
+      627.5061645507812
+    ],
+    "remaining": 3.8458923339843807
+  }
+]

@@ -1,0 +1,12 @@
+task,status,count
+01_matrix,PASS,40
+02_bootstrap,PASS,360
+03_numerical,PASS,200
+03b_point_matches,PASS,360
+04_splits,PASS,4
+05_gpu,PASS,16
+05b_calibration,PASS,1
+06_existing_diagnostics,PASS,4
+07_xgboost,PASS,1
+08_software,PASS,1
+09_report,BLOCKED,1

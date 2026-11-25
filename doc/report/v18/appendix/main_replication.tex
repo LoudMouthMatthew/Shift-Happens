@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\caption{Two-lead strategy gains by architecture and training seed. Seed 44 covers only PTB-XL and Ningbo. Pos. is the number of positive nominal AUROC intervals out of available rotations.}\label{tab:replication}\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcrrrr}\toprule
+Model & Seed & $n$ & AUROC & AP & Pos.\\\midrule
+CNN & 42 & 4 & .0689 & .1221 & 4/4\\
+CNN & 43 & 4 & .0664 & .0948 & 4/4\\
+CNN & 44 & 2 & .0366 & .0648 & 2/2\\
+TF & 42 & 4 & .1709 & .2954 & 4/4\\
+TF & 43 & 4 & .2297 & .3586 & 4/4\\
+TF & 44 & 2 & .2704 & .3130 & 2/2\\\bottomrule
+\end{tabular}
+\end{table}

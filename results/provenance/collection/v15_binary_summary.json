@@ -1,0 +1,10 @@
+{
+  "CPU_A_V15:.npy": {
+    "bytes": 64731648,
+    "objects": 3216
+  },
+  "CPU_C_V15:.npy": {
+    "bytes": 121321984,
+    "objects": 2828
+  }
+}

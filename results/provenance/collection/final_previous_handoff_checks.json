@@ -1,0 +1,26 @@
+{
+  "CPU_A_V14": {
+    "actual_sha256": "204ab74d507ef19d2c33025b8e340f91022c2e9899d1cc946429ae93853297fe",
+    "expected_sha256": "204ab74d507ef19d2c33025b8e340f91022c2e9899d1cc946429ae93853297fe",
+    "name": "extensions/cpu_analysis_v14/sessions/20261124T152609470099Z_bb4cc101/FINAL_HANDOFF.json",
+    "status": "PASS"
+  },
+  "CPU_B_V14": {
+    "actual_sha256": "bc2009a318e9f4961c2e54d0cd7bf53d5fae833014afd7b09ce17b2877af9fa3",
+    "expected_sha256": "bc2009a318e9f4961c2e54d0cd7bf53d5fae833014afd7b09ce17b2877af9fa3",
+    "name": "extensions/cpu_engineering_v14/sessions/20261124T051707204170Z_recovery/FINAL_HANDOFF.json",
+    "status": "PASS"
+  },
+  "CPU_C_V14": {
+    "actual_sha256": "6728371323d55e34fafc19f3defe6118ed4294759217686a642d71fd6aba7f18",
+    "expected_sha256": "6728371323d55e34fafc19f3defe6118ed4294759217686a642d71fd6aba7f18",
+    "name": "extensions/cpu_diagnostics_v14/sessions/20261124T053552367495Z/FINAL_HANDOFF.json",
+    "status": "PASS"
+  },
+  "GPU_V8": {
+    "actual_sha256": "cd45fc852cd60a03db144dd42f0a749c16a8308923f0cfb8cd14adb39a2e7494",
+    "expected_sha256": "cd45fc852cd60a03db144dd42f0a749c16a8308923f0cfb8cd14adb39a2e7494",
+    "name": "extensions/gpu_inference_v8/sessions/20261124T073748963314Z/FINAL_HANDOFF.json",
+    "status": "PASS"
+  }
+}

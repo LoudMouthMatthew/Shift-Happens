@@ -1,0 +1,26 @@
+{
+  "CPU_A_V15": {
+    "added": [],
+    "after_objects": 3733,
+    "before_objects": 3733,
+    "changed": [],
+    "removed": [],
+    "status": "STABLE"
+  },
+  "CPU_B_V15": {
+    "added": [],
+    "after_objects": 159,
+    "before_objects": 159,
+    "changed": [],
+    "removed": [],
+    "status": "STABLE"
+  },
+  "CPU_C_V15": {
+    "added": [],
+    "after_objects": 6043,
+    "before_objects": 6043,
+    "changed": [],
+    "removed": [],
+    "status": "STABLE"
+  }
+}
