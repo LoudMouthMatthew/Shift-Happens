@@ -1,0 +1,25 @@
+{
+  "core_pages": 32,
+  "core_body_pixel_identical_to_previous_v17": 32,
+  "whole_core_pages_pixel_identical": 18,
+  "removed_footer_pages": [
+    1,
+    6,
+    7,
+    8,
+    9,
+    10,
+    15,
+    16,
+    17,
+    18,
+    28,
+    29,
+    30,
+    31
+  ],
+  "core_comparison_dpi": 108,
+  "appendix_template": "icml2021.sty from supplied proposal archive; original body typography and column dimensions",
+  "appendix_pages": 16,
+  "appendix_latex_overfull_boxes": 0
+}

@@ -1,0 +1,78 @@
+{
+  "aggregate_result": {
+    "bootstrap": {
+      "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+      "intervals": {
+        "centered_candidate_minus_reference": {
+          "ci_high": -0.077050888466396,
+          "ci_low": -0.10727731790752307,
+          "n_valid": 2000,
+          "point": -0.09210872504389567,
+          "se": 0.007778421775120675
+        },
+        "combined_candidate_minus_reference": {
+          "ci_high": -0.05664636332896145,
+          "ci_low": -0.08151571805635138,
+          "n_valid": 2000,
+          "point": -0.06872908887898377,
+          "se": 0.006260901761214909
+        },
+        "neural_candidate_minus_reference": {
+          "ci_high": -0.09162454009623468,
+          "ci_low": -0.11908388660453248,
+          "n_valid": 2000,
+          "point": -0.10473167628042335,
+          "se": 0.007065506345697195
+        }
+      },
+      "n_groups": 5617
+    },
+    "candidate": "production/transformer_standard_ningbo:L12",
+    "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+    "kind": "architecture",
+    "linear_cka_validation": 0.6949834476306607,
+    "reference": "production/rescnn_standard_ningbo:L12",
+    "same_extraction_backend": true
+  },
+  "aggregate_result_sha256": "21ee6af09c52f2da68869ed4e0e0020c10069edc3dfbafdd1c2186f05db622f7",
+  "completed_utc": "2026-11-25T09:50:59.924417+00:00",
+  "key": "9e2c4b2cea99b52f892d56eb88610c5557876b5df3191ba0845aa20fb118a7e1",
+  "original_gcs_object": "extensions/cpu_analysis_v15_rq2/items/matched_representation_comparison/9e2c4b2cea99b52f892d56eb88610c5557876b5df3191ba0845aa20fb118a7e1.json",
+  "original_object_sha256": "3b5629e70eef4abfc52d2a6f929abc871f193de76c3aec3e7d8b6166e1728d98",
+  "original_result_sha256": "21ee6af09c52f2da68869ed4e0e0020c10069edc3dfbafdd1c2186f05db622f7",
+  "removed_fields": [],
+  "spec": {
+    "family": "matched_representation_comparison",
+    "inputs": {
+      "candidate": "production/transformer_standard_ningbo:L12",
+      "candidate_result_sha256": "8ecc74550e988c140bb1be477690c4b6d871df81e94995d9824f82a1c0d1e3e7",
+      "kind": "architecture",
+      "reference": "production/rescnn_standard_ningbo:L12",
+      "reference_result_sha256": "39b97b9fa3481edf801b5f3ea98e1e68e6e4408c65da111566f98e403d583741"
+    },
+    "method": {
+      "block": 250,
+      "bootstrap_seed": 2026,
+      "commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+      "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
+      "manifest_hashes": {
+        "Chapman-Shaoxing": "b0aaaeda194e625f23f15de939814eb42b5eb6254265e78a1e49888a70f7328d",
+        "Georgia": "1a5bf70915d4af11681799bee6143f3a4137d5459b5371bd44c484103224fb47",
+        "Ningbo": "a6904557541058f59fd425542750a3b5c153f29a264ce048c5914840b551ecdd",
+        "PTB-XL": "6ef406d469e665f00fad70ac32930b968dbe57bf857eea4e065ef2a08aa58f24"
+      },
+      "n_bootstrap": 2000,
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "plan_sha256": "71e18e44798234314dc4a3921184970c4f4f87b088b16bb2b9d74a59d247d0c7",
+      "probe_seed": 42,
+      "protocol": "canonical development train to validation; no held-out embeddings; fixed linear probes",
+      "scipy": "1.16.3",
+      "sklearn": "1.6.1",
+      "version": "rq2_v15_20261125_v1",
+      "worker_code_sha256": "e94185b7457f1d03ea07b977bf5c24bcb07778ccf022ee514ad2fe2c6dd10531"
+    }
+  },
+  "status": "PASS",
+  "task": "matched_representation_comparison"
+}

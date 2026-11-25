@@ -1,0 +1,55 @@
+[
+  {
+    "attempt": "extensions/cpu_analysis_v15_rq1/attempts/20261125T075823908237Z_d856ef00/unseen/131c96e0620ad1e132c0d4038230941113dfc552d82ad195a9ab46e239650463_300ebd49.json",
+    "attempt_status": "FAIL",
+    "classification": "REQUIRES_REVIEW",
+    "error": "AssertionError()",
+    "explicit_identities": [
+      "131c96e0620ad1e132c0d4038230941113dfc552d82ad195a9ab46e239650463"
+    ],
+    "matching_committed_passes": [],
+    "worker": "CPU_A_V15"
+  },
+  {
+    "attempt": "extensions/cpu_analysis_v15_rq1/attempts/20261125T075823908237Z_d856ef00/unseen/1504526b49e202dbf93f3b945d9fd11a5f92bbf647aa184a5ad9167121daf3c7_5ba3fb37.json",
+    "attempt_status": "FAIL",
+    "classification": "REQUIRES_REVIEW",
+    "error": "AssertionError()",
+    "explicit_identities": [
+      "1504526b49e202dbf93f3b945d9fd11a5f92bbf647aa184a5ad9167121daf3c7"
+    ],
+    "matching_committed_passes": [],
+    "worker": "CPU_A_V15"
+  },
+  {
+    "attempt": "extensions/cpu_analysis_v15_rq1/attempts/20261125T075823908237Z_d856ef00/unseen/3db97e31e039272608c0307feb0f1f5032e119b567cc3fac673fb74b188b6c0b_8ba05bc6.json",
+    "attempt_status": "FAIL",
+    "classification": "REQUIRES_REVIEW",
+    "error": "AssertionError()",
+    "explicit_identities": [
+      "3db97e31e039272608c0307feb0f1f5032e119b567cc3fac673fb74b188b6c0b"
+    ],
+    "matching_committed_passes": [],
+    "worker": "CPU_A_V15"
+  },
+  {
+    "attempt": "extensions/cpu_analysis_v15_rq1/attempts/20261125T075823908237Z_d856ef00/unseen/ada94f3184b493ba72feb36206c082262800682bc5c36b276f4300831d0281d4_c2a74e47.json",
+    "attempt_status": "FAIL",
+    "classification": "REQUIRES_REVIEW",
+    "error": "AssertionError()",
+    "explicit_identities": [
+      "ada94f3184b493ba72feb36206c082262800682bc5c36b276f4300831d0281d4"
+    ],
+    "matching_committed_passes": [],
+    "worker": "CPU_A_V15"
+  },
+  {
+    "attempt": "extensions/cpu_analysis_v15_rq2/attempts/20261125T080430439879Z_285ab430/source_probe_condition/9f4cce4ccc4a6aa5e9e2d9995419b9e64d6742190aaa69e36fbd2bd6834808a6_50ac9ee7b771477a82e3227b6d71f1ae.json",
+    "attempt_status": "FAIL",
+    "classification": "REQUIRES_REVIEW",
+    "error": "ConvergenceWarning('lbfgs failed to converge (status=1):\\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.\\n\\nIncrease the number of iterations (max_iter) or scale the data as shown in:\\n    https://scikit-learn.org/stable/modules/preprocessing.html\\nPlease also refer to the documentation for alternative solver options:\\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression')",
+    "explicit_identities": [],
+    "matching_committed_passes": [],
+    "worker": "CPU_B_V15"
+  }
+]

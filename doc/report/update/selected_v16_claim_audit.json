@@ -1,0 +1,194 @@
+[
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/selected_v16_claim_audit/73c54235fb45ebd6e1940e1087e9f3b9ac071af4d0b04f115047958004d9dd77.json",
+    "result": {
+      "checks": [
+        {
+          "actual": 40,
+          "claim_id": "C01 run count",
+          "expected": 40,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 16,
+          "claim_id": "C01 seed 42",
+          "expected": 16,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 16,
+          "claim_id": "C01 seed 43",
+          "expected": 16,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 8,
+          "claim_id": "C01 seed 44",
+          "expected": 8,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 8,
+          "claim_id": "C06 seed42 positive",
+          "expected": 8,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.11989890299340844,
+          "claim_id": "C06 seed42 mean",
+          "expected": 0.1199,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 20,
+          "claim_id": "C06 all positive",
+          "expected": 20,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.1378844685655217,
+          "claim_id": "C06 all mean",
+          "expected": 0.1379,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 0.006259808945851525,
+          "claim_id": "C08 mean L12",
+          "expected": 0.0063,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 11,
+          "claim_id": "C08 positive L12",
+          "expected": 11,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.08006597390215187,
+          "claim_id": "C08 mean L6",
+          "expected": 0.0801,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 19,
+          "claim_id": "C08 positive L6",
+          "expected": 19,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.08489133697836918,
+          "claim_id": "C08 mean L4",
+          "expected": 0.0849,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 20,
+          "claim_id": "C08 positive L4",
+          "expected": 20,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.0872242656367708,
+          "claim_id": "C08 mean L3",
+          "expected": 0.0872,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 20,
+          "claim_id": "C08 positive L3",
+          "expected": 20,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.1378844685655217,
+          "claim_id": "C08 mean L2",
+          "expected": 0.1379,
+          "status": "PASS",
+          "tolerance": 5e-05
+        },
+        {
+          "actual": 20,
+          "claim_id": "C08 positive L2",
+          "expected": 20,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 0.06810021030279245,
+          "claim_id": "C10 rescnn standard",
+          "expected": 0.0681,
+          "status": "PASS",
+          "tolerance": 5e-06
+        },
+        {
+          "actual": 0.004085406173821704,
+          "claim_id": "C10 rescnn structured_lead_dropout",
+          "expected": 0.00408,
+          "status": "MISMATCH",
+          "tolerance": 5e-06
+        },
+        {
+          "actual": 0.2066952030993165,
+          "claim_id": "C10 waveform_transformer standard",
+          "expected": 0.20669,
+          "status": "MISMATCH",
+          "tolerance": 5e-06
+        },
+        {
+          "actual": 0.0074606879889469015,
+          "claim_id": "C10 waveform_transformer structured_lead_dropout",
+          "expected": 0.00746,
+          "status": "PASS",
+          "tolerance": 5e-06
+        },
+        {
+          "actual": 20,
+          "claim_id": "C11 y_NSR",
+          "expected": 20,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 19,
+          "claim_id": "C11 y_SB",
+          "expected": 19,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 19,
+          "claim_id": "C11 y_STach",
+          "expected": 19,
+          "status": "PASS",
+          "tolerance": 0.0
+        },
+        {
+          "actual": 20,
+          "claim_id": "C11 y_TAb",
+          "expected": 20,
+          "status": "PASS",
+          "tolerance": 0.0
+        }
+      ],
+      "n_mismatch": 2,
+      "n_pass": 24,
+      "scope": "Selected numerical V16 evidence-matrix claims C01,C06,C08,C10,C11 only; not full PDF or citation audit."
+    }
+  }
+]

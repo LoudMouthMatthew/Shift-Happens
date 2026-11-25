@@ -1,0 +1,293 @@
+{
+  "archive_files_verified": 13675,
+  "inventory_count": 26614,
+  "handoffs": {
+    "CPU_A_V14": {
+      "actual_sha256": "204ab74d507ef19d2c33025b8e340f91022c2e9899d1cc946429ae93853297fe",
+      "expected_sha256": "204ab74d507ef19d2c33025b8e340f91022c2e9899d1cc946429ae93853297fe",
+      "path": "extensions/cpu_analysis_v14/sessions/20261124T152609470099Z_bb4cc101/FINAL_HANDOFF.json",
+      "status": "PASS"
+    },
+    "CPU_B_V14": {
+      "actual_sha256": "bc2009a318e9f4961c2e54d0cd7bf53d5fae833014afd7b09ce17b2877af9fa3",
+      "expected_sha256": "bc2009a318e9f4961c2e54d0cd7bf53d5fae833014afd7b09ce17b2877af9fa3",
+      "path": "extensions/cpu_engineering_v14/sessions/20261124T051707204170Z_recovery/FINAL_HANDOFF.json",
+      "status": "PASS"
+    },
+    "CPU_C_V14": {
+      "actual_sha256": "6728371323d55e34fafc19f3defe6118ed4294759217686a642d71fd6aba7f18",
+      "expected_sha256": "6728371323d55e34fafc19f3defe6118ed4294759217686a642d71fd6aba7f18",
+      "path": "extensions/cpu_diagnostics_v14/sessions/20261124T053552367495Z/FINAL_HANDOFF.json",
+      "status": "PASS"
+    },
+    "GPU_V8": {
+      "actual_sha256": "cd45fc852cd60a03db144dd42f0a749c16a8308923f0cfb8cd14adb39a2e7494",
+      "expected_sha256": "cd45fc852cd60a03db144dd42f0a749c16a8308923f0cfb8cd14adb39a2e7494",
+      "path": "extensions/gpu_inference_v8/sessions/20261124T073748963314Z/FINAL_HANDOFF.json",
+      "status": "PASS"
+    }
+  },
+  "gpu_manifest_count": 280,
+  "precision": {
+    "fp32": 122,
+    "historical_cuda": 32
+  },
+  "run_report": {
+    "augmented_directories": 18,
+    "complete_prediction_inventories": 58,
+    "duplicate_identities": [
+      {
+        "candidates": [
+          {
+            "checkpoint_sha256": "9d459480b196ae71832920841e26cb322446b9d90b961707d5b14b3e1a14091a",
+            "complete_marker": true,
+            "evaluation_sha256": "bd3b89d0f839409dbf6fde5958a6fce4c7e0e99af39788857ffae73a393c6c1d",
+            "incomplete_marker": true,
+            "prefix": "extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing"
+          },
+          {
+            "checkpoint_sha256": "b261f5c6b1f9ae980059ac77fd666b3b3d0d8ec1aefb71b3808112741d86db14",
+            "complete_marker": true,
+            "evaluation_sha256": "d75a1bedf93a44f2f58b92aeb7da45eaf954e30ae8af3c6d1bafd345c1fa62b1",
+            "incomplete_marker": true,
+            "prefix": "extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing"
+          }
+        ],
+        "identity": [
+          "augmented",
+          "rescnn",
+          "standard",
+          "Chapman-Shaoxing",
+          42
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "checkpoint_sha256": "3b8f71aee62ae625abd17cb5c86d7e9e785e57b29d580b2e429ae0fe884fdb9a",
+            "complete_marker": false,
+            "evaluation_sha256": "3f13ada6dec9a6712b378db603a56a7375eef223981cd91fddc517a970993f23",
+            "incomplete_marker": false,
+            "prefix": "extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing"
+          },
+          {
+            "checkpoint_sha256": "0649598e08a7a621eb6be4d083d0e758299f43ba4b174ed22877cd0f2d652b28",
+            "complete_marker": true,
+            "evaluation_sha256": "80651667d24056c41110ddd4a1f36bc32a4b909a98af5c20830265f88cd2fb63",
+            "incomplete_marker": true,
+            "prefix": "extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing"
+          }
+        ],
+        "identity": [
+          "augmented",
+          "rescnn",
+          "structured_lead_dropout",
+          "Chapman-Shaoxing",
+          42
+        ]
+      }
+    ],
+    "errors": [],
+    "evaluated_directories": 58,
+    "limitations": "Checkpoint and prediction contents are inventoried rather than independently downloaded and SHA256 verified.",
+    "matching_configuration_hashes": 58,
+    "original_directories": 40,
+    "unique_augmented_identities": 16,
+    "unique_original_identities": 40
+  },
+  "cpu_a_null_fields": {
+    "$.seed42_43[].threshold_source": 320,
+    "$.worst_cases[].threshold_source": 40
+  },
+  "worker_reports": {
+    "CPU_A_V14": {
+      "all_exported_files": 417,
+      "attempt_statuses": {
+        "FAIL": 1
+      },
+      "committed_item_files": 411,
+      "historical_attempt_files": 1,
+      "historical_attempts_with_same_worker_pass": 1,
+      "item_statuses": {
+        "PASS": 411
+      },
+      "parsed_item_files": 411,
+      "task_families": {
+        "augmentation_bootstrap_L12": {
+          "PASS": 17
+        },
+        "augmentation_bootstrap_L2": {
+          "PASS": 17
+        },
+        "augmentation_bootstrap_L3": {
+          "PASS": 17
+        },
+        "augmentation_bootstrap_L4": {
+          "PASS": 17
+        },
+        "augmentation_bootstrap_L6": {
+          "PASS": 17
+        },
+        "augmentation_diagnostics_L12": {
+          "PASS": 17
+        },
+        "augmentation_diagnostics_L2": {
+          "PASS": 17
+        },
+        "augmentation_diagnostics_L3": {
+          "PASS": 17
+        },
+        "augmentation_diagnostics_L4": {
+          "PASS": 17
+        },
+        "augmentation_diagnostics_L6": {
+          "PASS": 17
+        },
+        "core_prediction_transitions_L2": {
+          "PASS": 40
+        },
+        "core_prediction_transitions_L3": {
+          "PASS": 40
+        },
+        "core_prediction_transitions_L4": {
+          "PASS": 40
+        },
+        "core_prediction_transitions_L6": {
+          "PASS": 40
+        },
+        "core_table_synthesis": {
+          "PASS": 1
+        },
+        "robustness_interaction_L2": {
+          "PASS": 20
+        },
+        "robustness_interaction_L3": {
+          "PASS": 20
+        },
+        "robustness_interaction_L4": {
+          "PASS": 20
+        },
+        "robustness_interaction_L6": {
+          "PASS": 20
+        }
+      }
+    },
+    "CPU_B_V14": {
+      "all_exported_files": 1853,
+      "attempt_statuses": {
+        "FAIL": 68
+      },
+      "committed_item_files": 49,
+      "historical_attempt_files": 68,
+      "historical_attempts_with_same_worker_pass": 0,
+      "item_statuses": {
+        "PASS": 49
+      },
+      "parsed_item_files": 49,
+      "task_families": {
+        "checkpoint_cpu_acceptance": {
+          "PASS": 10
+        },
+        "development_label_source_control": {
+          "PASS": 4
+        },
+        "development_source_probe": {
+          "PASS": 4
+        },
+        "engineering_acceptance_tests": {
+          "PASS": 1
+        },
+        "matched_perturbation": {
+          "PASS": 22
+        },
+        "unseen_named_mask": {
+          "PASS": 8
+        }
+      }
+    },
+    "CPU_C_V14": {
+      "all_exported_files": 652,
+      "attempt_statuses": {},
+      "committed_item_files": 636,
+      "historical_attempt_files": 0,
+      "historical_attempts_with_same_worker_pass": 0,
+      "item_statuses": {
+        "PASS": 636
+      },
+      "parsed_item_files": 636,
+      "task_families": {
+        "acquisition_source_probe": {
+          "PASS": 4
+        },
+        "core_risk_and_aggregation": {
+          "PASS": 200
+        },
+        "cross_model_or_seed_errors": {
+          "PASS": 260
+        },
+        "dataset_shift": {
+          "PASS": 1
+        },
+        "existing_bootstrap_synthesis": {
+          "PASS": 1
+        },
+        "feature_source_probe": {
+          "PASS": 20
+        },
+        "lineage": {
+          "PASS": 1
+        },
+        "metadata_availability": {
+          "PASS": 1
+        },
+        "persistent_errors": {
+          "PASS": 20
+        },
+        "prior_verified_work_index": {
+          "PASS": 1
+        },
+        "record_bootstrap_sensitivity": {
+          "PASS": 4
+        },
+        "selected_v16_claim_audit": {
+          "PASS": 1
+        },
+        "table_sensitivity": {
+          "PASS": 1
+        },
+        "training_dynamics": {
+          "PASS": 40
+        },
+        "xgb_error_complementarity": {
+          "PASS": 80
+        },
+        "xgb_importance": {
+          "PASS": 1
+        }
+      }
+    },
+    "GPU_V8": {
+      "all_exported_files": 10208,
+      "attempt_statuses": {},
+      "committed_item_files": 154,
+      "historical_attempt_files": 0,
+      "historical_attempts_with_same_worker_pass": 0,
+      "item_statuses": {
+        "PASS": 154
+      },
+      "parsed_item_files": 154,
+      "task_families": {
+        "corruption": {
+          "PASS": 28
+        },
+        "embedding": {
+          "PASS": 26
+        },
+        "unseen": {
+          "PASS": 100
+        }
+      }
+    }
+  },
+  "chunk_count": 9662
+}

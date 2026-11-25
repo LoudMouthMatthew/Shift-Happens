@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "experiment": "transformer_structured_ptbxl",
+  "repository_sha": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+  "augmentation_config": "configs/augmentation_mild.yaml",
+  "augmentation_seed": 2026,
+  "holdout": "PTB-XL",
+  "smoke": false,
+  "completed_utc": "2026-11-21T06:29:53.310310+00:00"
+}

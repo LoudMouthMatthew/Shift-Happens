@@ -1,0 +1,17 @@
+run,core_config_differences,runtime_differences,aug_workers,base_workers
+rescnn_standard_ptbxl,,num_workers;git_commit,0,2
+rescnn_structured_ptbxl,,num_workers;git_commit,0,2
+transformer_standard_ptbxl,,num_workers;git_commit,0,2
+transformer_structured_ptbxl,,num_workers;git_commit,0,2
+rescnn_standard_georgia,,num_workers;git_commit,0,2
+rescnn_structured_georgia,,num_workers;git_commit,0,2
+transformer_standard_georgia,,num_workers;git_commit,0,2
+transformer_structured_georgia,,num_workers;git_commit,0,2
+rescnn_standard_chapman_shaoxing,,num_workers;git_commit,0,2
+rescnn_structured_chapman_shaoxing,,num_workers;git_commit,0,2
+waveform_transformer_standard_chapman_shaoxing,,num_workers;git_commit,0,2
+waveform_transformer_structured_chapman_shaoxing,,num_workers;git_commit,0,2
+rescnn_standard_ningbo,,num_workers;git_commit,0,2
+rescnn_structured_ningbo,,num_workers;git_commit,0,2
+rescnn_standard_chapmanshaoxing,,num_workers;git_commit,0,2
+rescnn_structured_chapmanshaoxing,,num_workers;git_commit,0,2

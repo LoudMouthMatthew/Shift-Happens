@@ -1,0 +1,8 @@
+{
+  "experiment": "rescnn_structured_ningbo",
+  "status": "complete",
+  "completed_utc": "2026-11-23T13:13:06.842129+00:00",
+  "git_commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+  "recovery_gpu": "NVIDIA L4",
+  "resumed_from_epoch": 14
+}

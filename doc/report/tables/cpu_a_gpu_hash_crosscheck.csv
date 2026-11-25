@@ -1,0 +1,17 @@
+run,config_match,results_csv_match,marker,incomplete_marker_reported_by_v11
+rescnn_standard_chapman_shaoxing,True,True,True,False
+rescnn_standard_chapmanshaoxing,True,True,True,False
+rescnn_standard_georgia,True,True,True,False
+rescnn_standard_ningbo,True,True,False,False
+rescnn_standard_ptbxl,True,True,True,False
+rescnn_structured_chapman_shaoxing,True,True,False,False
+rescnn_structured_chapmanshaoxing,True,True,True,False
+rescnn_structured_georgia,True,True,True,False
+rescnn_structured_ningbo,True,True,True,False
+rescnn_structured_ptbxl,True,True,True,False
+transformer_standard_georgia,True,True,True,False
+transformer_standard_ptbxl,True,True,True,False
+transformer_structured_georgia,True,True,True,False
+transformer_structured_ptbxl,True,True,True,False
+waveform_transformer_standard_chapman_shaoxing,True,True,False,False
+waveform_transformer_structured_chapman_shaoxing,True,True,False,False

@@ -1,0 +1,75 @@
+verified archive 13675
+manifest sample {'chunks': [{'artifact': {'bytes': 16872, 'generation': 1795531999302921, 'name': 'extensions/gpu_inference_v8/chunks/08e8f53a2c4a90761e8e93db2566aee28674e8497cbf9221ffec0d8e6075b27e/test/00000000.npz', 'sha256': 'c3da31289bf1aa25b3e657f6d20c3dd1bb096b5c5ac1bf3c9abe4dc706df3f49'}, 'job': '08e8f53a2c4a90761e8e93db2566aee28674e8497cbf9221ffec0d8e6075b27e', 'split': 'test', 'start': 0, 'stop': 512}, {'artifact': {'bytes': 17575, 'generation': 1795532001369380, 'name': 'extensions/gpu_inference_v8/chunks/08e8f53a2c4a90761e8e93db2566aee28674e8497cbf9221ffec0d8e6075b27e/test/00000512.npz', 'sha256': '3d8b64650f8a9bacdca486e9e69eae81f522005f63c9dbeea8b063b1733e3af4'}, 'job': '08e8f53a2c4a90761e8e93db2566aee28674e8497cbf9221ffec0d8e6075b27e', 'split': 'test', 'start': 512, 'stop': 1024}, {'artifact': {'bytes': 17695, 'generation': 1795532003467446, 'name': 'extensions/gpu_inference_v8/chunks/08e8f53a2c4a90761e8e93db2566aee28674e8497cbf9221ffec0d8e6075b27e/test/00001024.npz', 'sha256': '71d1f96
+/mnt/data/v17fix/update/recompute.py:63: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  print('GPU unseen',U[U.metric=='macro_auroc'].groupby(['condition','architecture']).gain.agg(['count','mean','min','max',lambda x:(x>0).sum()]).to_string());print('CPU B',bp.to_string(index=False));print('corrupt',C[C.metric.str.startswith('macro')].groupby('metric').interaction.agg(['count','mean',lambda x:(x>0).sum()]).to_string());print('corrupt by lead',C[C.metric=='macro_auroc'].groupby(['perturbation','mask_or_lead']).interaction.agg(['mean',lambda x:(x>0).sum()]).to_string());print('bootstrap',BS[BS.diagnosis=='macro'].groupby(['family','lead','metric']).apply(lambda g:pd.Series({'n':len(g),'mean':g.delta.mean(),'pos':(g.delta>0).sum(),'ci_pos':(g.ci_low>0).sum(),'ci_neg':(g.ci_high<0).sum(),'valid_min':g.n_valid.min()})).to_string());print('aug clean',A[(A.metric=='auroc')&A.earliest_alias].groupby('lead_count').delta.agg(['count','mean',lambda x:(x>0).sum()]).to_string());print('sources',F[F.lead.isin([2,12])].merge(L,on='source').merge(AC,on='source')[['source','lead','features','centered','features_labels','label_only','acquisition']].to_string(index=False));print('transitions',T[T.lead==2].groupby(['architecture','strategy']).decision_flip_rate.mean().to_string());print('fail',len(FAIL),FAIL.checkpoint.nunique(),len(set(FAIL.checkpoint)-used));
+GPU unseen                                 count      mean       min       max  <lambda_0>
+condition architecture                                                         
+augmented rescnn                   12  0.025519 -0.011227  0.076326           9
+          waveform_transformer     16  0.107870  0.041544  0.187723          16
+original  rescnn                   32  0.028603 -0.013267  0.081900          28
+          waveform_transformer     40  0.127773  0.040861  0.192669          40
+CPU B architecture  source  seed  mask  standard  structured_lead_dropout     gain
+      rescnn Georgia    42 II_V2  0.822564                 0.868599 0.046034
+      rescnn Georgia    42  I_V2  0.785764                 0.788741 0.002977
+      rescnn  PTB-XL    42 II_V2  0.830360                 0.864925 0.034566
+      rescnn  PTB-XL    42  I_V2  0.811588                 0.817154 0.005566
+corrupt              count      mean  <lambda_0>
+metric                                  
+macro_auprc    140  0.001117          84
+macro_auroc    140  0.000498          86
+macro_f1       140  0.000697          72
+corrupt by lead                                   mean  <lambda_0>
+perturbation    mask_or_lead                      
+baseline_wander 2             0.002855          12
+                12            0.001522           9
+gain            2            -0.000011           6
+                12            0.000044          12
+gaussian_noise  2             0.000433           6
+                12           -0.000237           9
+lead_corruption 2             0.000144           9
+                12            0.000030           8
+time_shift      2             0.000122           8
+                12            0.000080           7
+bootstrap                                        n      mean   pos  ci_pos  ci_neg  valid_min
+family                 lead metric                                                 
+augmentation_bootstrap 2    auprc   17.0 -0.003240   7.0     5.0     8.0     2000.0
+                            auroc   17.0 -0.000274   9.0     7.0     6.0     2000.0
+                       3    auprc   17.0  0.002973  11.0     5.0     4.0     2000.0
+                            auroc   17.0  0.004144  11.0     9.0     3.0     2000.0
+                       4    auprc   17.0  0.003451  12.0     4.0     4.0     2000.0
+                            auroc   17.0  0.004060  12.0    10.0     4.0     2000.0
+                       6    auprc   17.0  0.001570   8.0     5.0     5.0     2000.0
+                            auroc   17.0 -0.000278   8.0     7.0     7.0     2000.0
+                       12   auprc   17.0 -0.000261  10.0     5.0     5.0     2000.0
+                            auroc   17.0  0.000691  10.0     7.0     7.0     2000.0
+robustness_interaction 2    auprc   20.0  0.192531  20.0    20.0     0.0     2000.0
+                            auroc   20.0  0.131625  20.0    20.0     0.0     2000.0
+                       3    auprc   20.0  0.137662  20.0    20.0     0.0     2000.0
+                            auroc   20.0  0.080964  20.0    20.0     0.0     2000.0
+                       4    auprc   20.0  0.131500  20.0    20.0     0.0     2000.0
+                            auroc   20.0  0.078632  20.0    20.0     0.0     2000.0
+                       6    auprc   20.0  0.125371  20.0    19.0     0.0     2000.0
+                            auroc   20.0  0.073806  20.0    19.0     0.0     2000.0
+aug clean             count      mean  <lambda_0>
+lead_count                             
+2              16 -0.000314           9
+3              16  0.004563          11
+4              16  0.004340          12
+6              16 -0.001585           8
+12             16  0.001718          10
+sources           source  lead  features  centered  features_labels  label_only  acquisition
+Chapman-Shaoxing     2  0.597982  0.511750         0.716894    0.539308     0.335592
+          PTB-XL     2  0.488268  0.493839         0.511279    0.333333     0.335592
+          Ningbo     2  0.594636  0.517914         0.732679    0.626315     0.335592
+          Ningbo    12  0.877102  0.739779         0.893835    0.626315     0.335592
+         Georgia     2  0.575664  0.440690         0.597210    0.539308     0.333333
+         Georgia    12  0.649668  0.525962         0.653892    0.539308     0.333333
+          PTB-XL    12  0.582592  0.587898         0.593563    0.333333     0.335592
+Chapman-Shaoxing    12  0.868561  0.731129         0.883230    0.539308     0.335592
+transitions architecture          strategy               
+rescnn                standard                   0.123781
+                      structured_lead_dropout    0.025732
+waveform_transformer  standard                   0.331099
+                      structured_lead_dropout    0.064068
+fail 68 19 0
+chunks 9662

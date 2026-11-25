@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "experiment": "rescnn_standard_georgia",
+  "repository_sha": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+  "holdout": "Georgia",
+  "architecture": "rescnn",
+  "strategy": "standard",
+  "augmentation_seed": 2026,
+  "completed_utc": "2026-11-21T10:33:37.429647+00:00"
+}

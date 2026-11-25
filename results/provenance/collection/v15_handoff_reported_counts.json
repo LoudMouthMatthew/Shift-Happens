@@ -1,0 +1,3519 @@
+[
+  {
+    "all_top_level_keys": [
+      "finished_utc",
+      "items",
+      "limitations",
+      "method",
+      "outcomes",
+      "plan_sha256",
+      "planned_groups",
+      "session",
+      "summary_artifacts",
+      "unvisited_groups"
+    ],
+    "generation": 1795599488027229,
+    "name": "extensions/cpu_analysis_v15_rq1/sessions/20261125T075823908237Z_d856ef00/FINAL_HANDOFF.json",
+    "reported_fields": {
+      "finished_utc": "2026-11-25T09:38:07.938979+00:00",
+      "outcomes": {
+        "FAIL": 4,
+        "PASS": 105
+      }
+    },
+    "sha256": "3fa6bbe82954d85cbfe992374632aa5ef704c29e6d5f9ff59c32d480b790348f",
+    "worker": "CPU_A_V15"
+  },
+  {
+    "all_top_level_keys": [
+      "comparison_counts",
+      "controls_completed",
+      "elapsed_hours",
+      "finished_utc",
+      "limitations",
+      "matched_comparisons",
+      "matched_comparisons_completed",
+      "matched_comparisons_planned",
+      "method",
+      "missing_conditions",
+      "missing_pairs",
+      "outcomes",
+      "primary_conditions_completed",
+      "primary_conditions_planned",
+      "session",
+      "summary_rows",
+      "task_ledger",
+      "worker_error"
+    ],
+    "generation": 1795600276564786,
+    "name": "extensions/cpu_analysis_v15_rq2/sessions/20261125T080430439879Z_285ab430/FINAL_HANDOFF.json",
+    "reported_fields": {
+      "finished_utc": "2026-11-25T09:51:15.565566+00:00",
+      "matched_comparisons": [
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.09097579330854091,
+                "ci_low": 0.07651252980836155,
+                "n_valid": 2000,
+                "point": 0.08343352371585244,
+                "se": 0.0037444741193503276
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.04386143482313697,
+                "ci_low": 0.03458547932084013,
+                "n_valid": 2000,
+                "point": 0.03925703453106566,
+                "se": 0.0023173881032946537
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.04912183831370593,
+                "ci_low": 0.03953886008299439,
+                "n_valid": 2000,
+                "point": 0.04429921042829732,
+                "se": 0.0024051666300439504
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8267462718238365,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.15134800017213834,
+                "ci_low": 0.13421552938022294,
+                "n_valid": 2000,
+                "point": 0.1426658955071866,
+                "se": 0.004364259999755387
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.08438810160725645,
+                "ci_low": 0.07212264195528191,
+                "n_valid": 2000,
+                "point": 0.07845339204483548,
+                "se": 0.0031926885266698015
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.10470601084178655,
+                "ci_low": 0.09159770677249918,
+                "n_valid": 2000,
+                "point": 0.09800932898658599,
+                "se": 0.0033436972095524623
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.5704891362859372,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.07561249283021136,
+                "ci_low": 0.04861548737567989,
+                "n_valid": 2000,
+                "point": 0.06213436877870837,
+                "se": 0.006987814628054426
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.048036051167896505,
+                "ci_low": 0.02505279306033545,
+                "n_valid": 2000,
+                "point": 0.0367150519956565,
+                "se": 0.005903501796601807
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.06453265326778294,
+                "ci_low": 0.04041148750513907,
+                "n_valid": 2000,
+                "point": 0.053082796038069535,
+                "se": 0.0061871560064232735
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8160048331940994,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.17511484237741298,
+                "ci_low": 0.1460647045711473,
+                "n_valid": 2000,
+                "point": 0.160668465746708,
+                "se": 0.0073588919017214816
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.12327228090440621,
+                "ci_low": 0.09763152635850746,
+                "n_valid": 2000,
+                "point": 0.11051671767989202,
+                "se": 0.006500296222075475
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.15748389898004478,
+                "ci_low": 0.13178008478792552,
+                "n_valid": 2000,
+                "point": 0.14471387868671914,
+                "se": 0.006701772493883728
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.5464519571123996,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.03965304288476482,
+                "ci_low": 0.021155873127180612,
+                "n_valid": 2000,
+                "point": 0.030461495310352804,
+                "se": 0.0045441482524619875
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.03654925009536046,
+                "ci_low": 0.018910474347106385,
+                "n_valid": 2000,
+                "point": 0.027758171460681047,
+                "se": 0.004482540144486521
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.045786913135729745,
+                "ci_low": 0.028445972547049343,
+                "n_valid": 2000,
+                "point": 0.037170800001205984,
+                "se": 0.004441110292037416
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8706099812668417,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.06494778828668424,
+                "ci_low": 0.046174306432048895,
+                "n_valid": 2000,
+                "point": 0.055551157947450414,
+                "se": 0.00475701019043915
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.06726351767787593,
+                "ci_low": 0.04962461879253516,
+                "n_valid": 2000,
+                "point": 0.0586623743197216,
+                "se": 0.0045559833999522506
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.08388347321057973,
+                "ci_low": 0.06478664812403628,
+                "n_valid": 2000,
+                "point": 0.07420543359598275,
+                "se": 0.004895748645279388
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.7487925282248902,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.12712027054411232,
+                "ci_low": 0.11216754133485107,
+                "n_valid": 2000,
+                "point": 0.11965390987038371,
+                "se": 0.003758348543976601
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.07211918603775348,
+                "ci_low": 0.06112575501677365,
+                "n_valid": 2000,
+                "point": 0.06648061326300636,
+                "se": 0.0027878698009818834
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.08798600328748497,
+                "ci_low": 0.07609582872709818,
+                "n_valid": 2000,
+                "point": 0.08212516495195321,
+                "se": 0.0030291966103316356
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.7221342585809727,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.21848787239160475,
+                "ci_low": 0.20199879869237639,
+                "n_valid": 2000,
+                "point": 0.21018687911245054,
+                "se": 0.004153486740507394
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.11355138567538985,
+                "ci_low": 0.1007094816071032,
+                "n_valid": 2000,
+                "point": 0.1071376739722284,
+                "se": 0.003351150397348907
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.17313386225437857,
+                "ci_low": 0.15834446432908028,
+                "n_valid": 2000,
+                "point": 0.16584097291925454,
+                "se": 0.0038010217598262366
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.33510106840786186,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.06598473712376972,
+                "ci_low": 0.039713685559560515,
+                "n_valid": 2000,
+                "point": 0.052424661027977604,
+                "se": 0.006791259139901486
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.06353620868947973,
+                "ci_low": 0.04174941655954507,
+                "n_valid": 2000,
+                "point": 0.05273292672945673,
+                "se": 0.005695987698576193
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.08775740657333536,
+                "ci_low": 0.06247414148025479,
+                "n_valid": 2000,
+                "point": 0.07460756699187177,
+                "se": 0.0064424335434620375
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.7756771030233856,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.24604035945828118,
+                "ci_low": 0.21564752864641892,
+                "n_valid": 2000,
+                "point": 0.23081923637293816,
+                "se": 0.0077996004414468455
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.14767982320459128,
+                "ci_low": 0.12044777113731835,
+                "n_valid": 2000,
+                "point": 0.1341529064515452,
+                "se": 0.006822426839619106
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.23971262416715872,
+                "ci_low": 0.20958191031416273,
+                "n_valid": 2000,
+                "point": 0.2250488078646965,
+                "se": 0.0076397112275286274
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.29182910334010925,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.024226057068636803,
+                "ci_low": -0.04149572568225235,
+                "n_valid": 2000,
+                "point": -0.03303141657238773,
+                "se": 0.004336189487922743
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.024440348204350718,
+                "ci_low": -0.04119628681574172,
+                "n_valid": 2000,
+                "point": -0.03256222921678342,
+                "se": 0.004291178113117622
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.02349699831810997,
+                "ci_low": -0.040067270081663955,
+                "n_valid": 2000,
+                "point": -0.031691733070581485,
+                "se": 0.004317343986845804
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8934058909835046,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.08852859703252201,
+                "ci_low": 0.06867611923224759,
+                "n_valid": 2000,
+                "point": 0.07868901127213501,
+                "se": 0.00501280201089822
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.054284416150856496,
+                "ci_low": 0.03660228819649984,
+                "n_valid": 2000,
+                "point": 0.045304893173280236,
+                "se": 0.004703716594846084
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.06669008139362542,
+                "ci_low": 0.047340258485723936,
+                "n_valid": 2000,
+                "point": 0.05697604422843772,
+                "se": 0.005036764405875149
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.3779117815500465,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.12232077719149648,
+                "ci_low": 0.09841201152362697,
+                "n_valid": 2000,
+                "point": 0.11054326054569907,
+                "se": 0.006123741972048289
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.08307523625836928,
+                "ci_low": 0.06211931993131496,
+                "n_valid": 2000,
+                "point": 0.0723400863305299,
+                "se": 0.005416857684757003
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.11769641815422843,
+                "ci_low": 0.09512259696290755,
+                "n_valid": 2000,
+                "point": 0.10652244217745177,
+                "se": 0.005782951796434175
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.7515711616139434,
+          "reference": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.2877718065909605,
+                "ci_low": 0.2640359858497874,
+                "n_valid": 2000,
+                "point": 0.27603373451282237,
+                "se": 0.005963888291186204
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.17295272687592012,
+                "ci_low": 0.1514665307162869,
+                "n_valid": 2000,
+                "point": 0.1622843689315574,
+                "se": 0.005475485703038176
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.26786417414812863,
+                "ci_low": 0.24510528413498267,
+                "n_valid": 2000,
+                "point": 0.25637798498941966,
+                "se": 0.005856576768918588
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.32008369789953783,
+          "reference": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.04447616565545649,
+                "ci_low": 0.02278317225670332,
+                "n_valid": 2000,
+                "point": 0.03345323172804937,
+                "se": 0.005580335808998294
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.006662540292052607,
+                "ci_low": -0.013311743819975621,
+                "n_valid": 2000,
+                "point": -0.0030851056726866055,
+                "se": 0.0049185555309826405
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.010476332604244208,
+                "ci_low": -0.008711831988410404,
+                "n_valid": 2000,
+                "point": 0.0010344961590144086,
+                "se": 0.004937007322931918
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/rescnn_structured_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8561850735819925,
+          "reference": "production/rescnn_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.17479194570301332,
+                "ci_low": 0.1525457532117073,
+                "n_valid": 2000,
+                "point": 0.16341750393997412,
+                "se": 0.005664046199742737
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.09727560437218065,
+                "ci_low": 0.07856341275905085,
+                "n_valid": 2000,
+                "point": 0.08772784483116314,
+                "se": 0.004818343186064094
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.12490877661245209,
+                "ci_low": 0.10428380150156223,
+                "n_valid": 2000,
+                "point": 0.11392148006949254,
+                "se": 0.0050805728443684365
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/rescnn_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.6854919342312155,
+          "reference": "production/rescnn_standard_chapman_shaoxing:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.13303962449236312,
+                "ci_low": 0.11712036337283355,
+                "n_valid": 2000,
+                "point": 0.12470285610349224,
+                "se": 0.0040925361043413
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.07504364329326788,
+                "ci_low": 0.06401744446575164,
+                "n_valid": 2000,
+                "point": 0.06940102731691777,
+                "se": 0.0028460031994498214
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.09310573556666249,
+                "ci_low": 0.08069452428662742,
+                "n_valid": 2000,
+                "point": 0.08678343769661934,
+                "se": 0.003098339326603776
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/rescnn_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.6400964232896418,
+          "reference": "production/rescnn_standard_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.03561849345763969,
+                "ci_low": 0.009414082315128022,
+                "n_valid": 2000,
+                "point": 0.02281432117523674,
+                "se": 0.006751521198680984
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.00023318644414150954,
+                "ci_low": -0.021359943192906527,
+                "n_valid": 2000,
+                "point": -0.0106957071798085,
+                "se": 0.005568023079033297
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.005144316598504778,
+                "ci_low": -0.017775561600250414,
+                "n_valid": 2000,
+                "point": -0.006463470243457614,
+                "se": 0.005888893481346528
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/rescnn_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8595260196636088,
+          "reference": "production/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.11830553476171336,
+                "ci_low": 0.0903066147256234,
+                "n_valid": 2000,
+                "point": 0.10462366469923767,
+                "se": 0.007098685676272354
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.05982747745771689,
+                "ci_low": 0.03730472087956898,
+                "n_valid": 2000,
+                "point": 0.04852155397891289,
+                "se": 0.005842789856475479
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.06756924046840067,
+                "ci_low": 0.04426243966412606,
+                "n_valid": 2000,
+                "point": 0.05558391392781292,
+                "se": 0.006069602687132743
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/rescnn_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.6274939637752331,
+          "reference": "production/rescnn_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.0672596586201141,
+                "ci_low": 0.04884179121069053,
+                "n_valid": 2000,
+                "point": 0.05789094198871697,
+                "se": 0.004705251174435879
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.07391247078303964,
+                "ci_low": 0.05542704222968451,
+                "n_valid": 2000,
+                "point": 0.06422306133277178,
+                "se": 0.004677466266307595
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.09278637389798508,
+                "ci_low": 0.07400227269823222,
+                "n_valid": 2000,
+                "point": 0.08348477906746832,
+                "se": 0.004860089584300937
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/rescnn_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.6724476708472515,
+          "reference": "production/rescnn_standard_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.1372249018549087,
+                "ci_low": 0.11141961285820352,
+                "n_valid": 2000,
+                "point": 0.12432078783950795,
+                "se": 0.006525251026555578
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.09637907904323613,
+                "ci_low": 0.07467089958660551,
+                "n_valid": 2000,
+                "point": 0.08572768916720896,
+                "se": 0.005555089576358345
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.13255337803292846,
+                "ci_low": 0.10900514681733446,
+                "n_valid": 2000,
+                "point": 0.12077493796002359,
+                "se": 0.006065822306995629
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/transformer_structured_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.6970009793288613,
+          "reference": "production/transformer_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.05504353208404607,
+                "ci_low": 0.04073358113909324,
+                "n_valid": 2000,
+                "point": 0.04791533306578799,
+                "se": 0.0037109023467499164
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.03561762860593978,
+                "ci_low": 0.025863848875172783,
+                "n_valid": 2000,
+                "point": 0.030806610600690898,
+                "se": 0.0025007101755227966
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.04016329798165918,
+                "ci_low": 0.03010260415102295,
+                "n_valid": 2000,
+                "point": 0.035086597272994235,
+                "se": 0.0025857349381819303
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/transformer_structured_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.7737705804088003,
+          "reference": "production/transformer_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.1389973018040556,
+                "ci_low": 0.12246664948655463,
+                "n_valid": 2000,
+                "point": 0.13050043581614662,
+                "se": 0.004164752245362947
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.07205595132862559,
+                "ci_low": 0.06024033957261049,
+                "n_valid": 2000,
+                "point": 0.06606468052518655,
+                "se": 0.0030030008240979436
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.11228864402238635,
+                "ci_low": 0.09855578109611948,
+                "n_valid": 2000,
+                "point": 0.10526267358923513,
+                "se": 0.0035053681999367378
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.33954195376039886,
+          "reference": "production/transformer_standard_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.11507945329068228,
+                "ci_low": 0.08480116999213912,
+                "n_valid": 2000,
+                "point": 0.0998750572847199,
+                "se": 0.00759684456329953
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.07310098489774855,
+                "ci_low": 0.04969354665573388,
+                "n_valid": 2000,
+                "point": 0.06101652062330709,
+                "se": 0.006104585586557534
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.11121928648879995,
+                "ci_low": 0.0845980136370692,
+                "n_valid": 2000,
+                "point": 0.09743988158163519,
+                "se": 0.006896057256392255
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.7237582566066393,
+          "reference": "production/transformer_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.2987113130038519,
+                "ci_low": 0.2684331288604463,
+                "n_valid": 2000,
+                "point": 0.2839913709083074,
+                "se": 0.007406249105366317
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.15629376672906517,
+                "ci_low": 0.13002636197159687,
+                "n_valid": 2000,
+                "point": 0.14315390917773219,
+                "se": 0.006855430770355648
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.26820313142128693,
+                "ci_low": 0.2384159342691768,
+                "n_valid": 2000,
+                "point": 0.25346888744589846,
+                "se": 0.007613554952733495
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.31375156974373575,
+          "reference": "production/transformer_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.0036530996665047615,
+                "ci_low": -0.021530134645881098,
+                "n_valid": 2000,
+                "point": -0.012807392640735049,
+                "se": 0.004606570425734945
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.006364614783647986,
+                "ci_low": -0.02387567308831682,
+                "n_valid": 2000,
+                "point": -0.015197323577159638,
+                "se": 0.0045062570069776525
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.0011262117853848798,
+                "ci_low": -0.019136744242535912,
+                "n_valid": 2000,
+                "point": -0.010373587064505752,
+                "se": 0.004679182640444223
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/transformer_structured_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.8457908597521426,
+          "reference": "production/transformer_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.09569843943987905,
+                "ci_low": 0.07604634467668024,
+                "n_valid": 2000,
+                "point": 0.08560235729294358,
+                "se": 0.005019510293708482
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0652608878024072,
+                "ci_low": 0.0461197874421075,
+                "n_valid": 2000,
+                "point": 0.05541485030359283,
+                "se": 0.004790748940035752
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.07668850384458116,
+                "ci_low": 0.05721323651886172,
+                "n_valid": 2000,
+                "point": 0.0669632921741431,
+                "se": 0.004935598643378433
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "strategy",
+          "linear_cka_validation": 0.3925390839660199,
+          "reference": "production/transformer_standard_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.057316279599664156,
+                "ci_low": -0.07343658660972732,
+                "n_valid": 2000,
+                "point": -0.06526473207478306,
+                "se": 0.004113798103404422
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03706612189727759,
+                "ci_low": -0.048761469107003325,
+                "n_valid": 2000,
+                "point": -0.0429100320949678,
+                "se": 0.003006715633631253
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.05122337433989785,
+                "ci_low": -0.06457849047112418,
+                "n_valid": 2000,
+                "point": -0.05763746835316197,
+                "se": 0.0033466013049006714
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.6774410406953707,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.09977759796252587,
+                "ci_low": -0.12808396085038273,
+                "n_valid": 2000,
+                "point": -0.1140797393320665,
+                "se": 0.007185609385938108
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.07922907748980279,
+                "ci_low": -0.10546497450074602,
+                "n_valid": 2000,
+                "point": -0.09232551818134549,
+                "se": 0.006587321181993996
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.10005444544633448,
+                "ci_low": -0.1268010536935501,
+                "n_valid": 2000,
+                "point": -0.11322142387213618,
+                "se": 0.006738959848094456
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.626003519362257,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.06346747363318399,
+                "ci_low": -0.08203510335488252,
+                "n_valid": 2000,
+                "point": -0.07292730750394744,
+                "se": 0.004766924286562228
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.06723809396273843,
+                "ci_low": -0.08591335963842679,
+                "n_valid": 2000,
+                "point": -0.07690659486132917,
+                "se": 0.004723544348847449
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.08003640822704855,
+                "ci_low": -0.09968595220265569,
+                "n_valid": 2000,
+                "point": -0.09018483400729327,
+                "se": 0.005079136878339584
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.8343101916840134,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.0015970947813571173,
+                "ci_low": -0.01045622136487048,
+                "n_valid": 2000,
+                "point": -0.00603236028344889,
+                "se": 0.0022961860897105133
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.0013905954995423798,
+                "ci_low": -0.006086298855479397,
+                "n_valid": 2000,
+                "point": -0.0037136745811979788,
+                "se": 0.0012220213257325553
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.0014974824482139838,
+                "ci_low": -0.0061968708402443205,
+                "n_valid": 2000,
+                "point": -0.003927349794873303,
+                "se": 0.0012106415691297433
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9445170557395928,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.0055595415055510015,
+                "ci_low": -0.0253616143948598,
+                "n_valid": 2000,
+                "point": -0.015545642364066858,
+                "se": 0.0050918606737292765
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.009817751273241119,
+                "ci_low": -0.026964431417084926,
+                "n_valid": 2000,
+                "point": -0.01852385249710997,
+                "se": 0.00442987696549268
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.012335732121962957,
+                "ci_low": -0.03018615614114418,
+                "n_valid": 2000,
+                "point": -0.021590341223486575,
+                "se": 0.0045815078143473355
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9458271173153399,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.039978622644278185,
+                "ci_low": -0.0561492308107142,
+                "n_valid": 2000,
+                "point": -0.04783764486684983,
+                "se": 0.004089439899609711
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.038088354788725236,
+                "ci_low": -0.05373756481280887,
+                "n_valid": 2000,
+                "point": -0.04600239200228862,
+                "se": 0.0040461790186552635
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.044760604490506894,
+                "ci_low": -0.061355876859297415,
+                "n_valid": 2000,
+                "point": -0.0531502004125165,
+                "se": 0.004134312745940724
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9375630082142811,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.08213788137894912,
+                "ci_low": -0.10018059167297573,
+                "n_valid": 2000,
+                "point": -0.09109871450319401,
+                "se": 0.004597578893945433
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03457429852534415,
+                "ci_low": -0.04664501318681985,
+                "n_valid": 2000,
+                "point": -0.040805320095010256,
+                "se": 0.0030931093406044363
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.07760771735540443,
+                "ci_low": -0.09353421188893755,
+                "n_valid": 2000,
+                "point": -0.08535650616726648,
+                "se": 0.004082337825492784
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.4948593692754277,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.20715634467615454,
+                "ci_low": -0.23919583911210612,
+                "n_valid": 2000,
+                "point": -0.22314555898812344,
+                "se": 0.007979973132250698
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.12467969114884522,
+                "ci_low": -0.15308202788979933,
+                "n_valid": 2000,
+                "point": -0.13884244917285193,
+                "se": 0.007218139522511349
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.19301474279914918,
+                "ci_low": -0.22258850788460538,
+                "n_valid": 2000,
+                "point": -0.20764032011571298,
+                "se": 0.007731575357959192
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.35752154630338473,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.1691252972463798,
+                "ci_low": -0.18911431891357358,
+                "n_valid": 2000,
+                "point": -0.1788043879582854,
+                "se": 0.00504170342944212
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.13586156790807455,
+                "ci_low": -0.15619305502775988,
+                "n_valid": 2000,
+                "point": -0.14547279483653708,
+                "se": 0.0052785894208683785
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.1543024562845199,
+                "ci_low": -0.17484457579458335,
+                "n_valid": 2000,
+                "point": -0.16424569353822066,
+                "se": 0.005310765234568989
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.3101200373518509,
+          "reference": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.00445102351032599,
+                "ci_low": -0.005573769542738696,
+                "n_valid": 2000,
+                "point": -0.0005657452611271818,
+                "se": 0.0025734139136044717
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0030354348163720703,
+                "ci_low": -0.003604759421627568,
+                "n_valid": 2000,
+                "point": -0.00014825938578821862,
+                "se": 0.0017365025855660078
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.0013076920877376213,
+                "ci_low": -0.004849020838148218,
+                "n_valid": 2000,
+                "point": -0.0016406981999651515,
+                "se": 0.0015949809240391034
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9256807954242074,
+          "reference": "extensions/augmentation_mild_v1/transformer_structured_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.031516373257644746,
+                "ci_low": -0.05819742304621495,
+                "n_valid": 2000,
+                "point": -0.04475098364316288,
+                "se": 0.006927530469640582
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.045593954310255785,
+                "ci_low": -0.06853434562450877,
+                "n_valid": 2000,
+                "point": -0.05742246945076346,
+                "se": 0.0058024239886882946
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.044989783930178176,
+                "ci_low": -0.06934843050868839,
+                "n_valid": 2000,
+                "point": -0.05719907924288825,
+                "se": 0.006145508564830937
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.8875154311392467,
+          "reference": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.05809444073295525,
+                "ci_low": -0.07622697389208945,
+                "n_valid": 2000,
+                "point": -0.06708396011376266,
+                "se": 0.004667184686765674
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05873910843591763,
+                "ci_low": -0.07672480178561633,
+                "n_valid": 2000,
+                "point": -0.06760567244647342,
+                "se": 0.0046401367676791455
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.06593690875340474,
+                "ci_low": -0.08542106175083208,
+                "n_valid": 2000,
+                "point": -0.07557791623920146,
+                "se": 0.004961518212475419
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.911204031750178,
+          "reference": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.2064685611077298,
+                "ci_low": -0.23157798026493667,
+                "n_valid": 2000,
+                "point": -0.2191157829603652,
+                "se": 0.006523307457928818
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.13672020912081634,
+                "ci_low": -0.16060847204531345,
+                "n_valid": 2000,
+                "point": -0.14853433969794583,
+                "se": 0.005973471900227486
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.2016510112417938,
+                "ci_low": -0.22533659104574133,
+                "n_valid": 2000,
+                "point": -0.2138321703804067,
+                "se": 0.006002995096361706
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.3804207173025854,
+          "reference": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.043489044153323726,
+                "ci_low": -0.06397896631040044,
+                "n_valid": 2000,
+                "point": -0.053625308993241916,
+                "se": 0.005276803238949725
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.04958002676058931,
+                "ci_low": -0.06796242000917939,
+                "n_valid": 2000,
+                "point": -0.058590057096918335,
+                "se": 0.004657931883019125
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.054590260419019265,
+                "ci_low": -0.07383667648232477,
+                "n_valid": 2000,
+                "point": -0.0639766275684388,
+                "se": 0.004932509172382743
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9185827445977871,
+          "reference": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.12126287233831008,
+                "ci_low": -0.14539555258596018,
+                "n_valid": 2000,
+                "point": -0.13295104069536656,
+                "se": 0.0060045163934103665
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.09215891284998753,
+                "ci_low": -0.11380048139276706,
+                "n_valid": 2000,
+                "point": -0.10291555931793406,
+                "se": 0.005380693847537376
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.12061884135827998,
+                "ci_low": -0.14247542985098396,
+                "n_valid": 2000,
+                "point": -0.13098009524153442,
+                "se": 0.0054845344410473385
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/rescnn_standard_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.6478717531902941,
+          "reference": "production/rescnn_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.057741167950204876,
+                "ci_low": -0.08447932323918197,
+                "n_valid": 2000,
+                "point": -0.0710768545871645,
+                "se": 0.006826700045500694
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05530857189450793,
+                "ci_low": -0.07858272694627796,
+                "n_valid": 2000,
+                "point": -0.06733186572281036,
+                "se": 0.00615606841218775
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.0601665693362368,
+                "ci_low": -0.08508483798895228,
+                "n_valid": 2000,
+                "point": -0.07265699316556795,
+                "se": 0.006296311544786179
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/rescnn_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.6454630035702329,
+          "reference": "production/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.003764608378084428,
+                "ci_low": -0.009522169895212155,
+                "n_valid": 2000,
+                "point": -0.002986768483441815,
+                "se": 0.003416471130121637
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.005934817095989867,
+                "ci_low": -0.018396122266298096,
+                "n_valid": 2000,
+                "point": -0.012102608814084315,
+                "se": 0.0031408253185694905
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.01149223986531842,
+                "ci_low": -0.024383357638419294,
+                "n_valid": 2000,
+                "point": -0.01809311133105629,
+                "se": 0.003284614358111093
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/rescnn_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9777877839394988,
+          "reference": "production/rescnn_structured_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.02016366932532467,
+                "ci_low": 0.002332810911524261,
+                "n_valid": 2000,
+                "point": 0.010732488936836426,
+                "se": 0.004508942218733124
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -7.721600520794918e-05,
+                "ci_low": -0.016051172384232978,
+                "n_valid": 2000,
+                "point": -0.008114604564088967,
+                "se": 0.004047035198584143
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.0026692074154250358,
+                "ci_low": -0.018642889166210954,
+                "n_valid": 2000,
+                "point": -0.010609608994297415,
+                "se": 0.004235686026918131
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/rescnn_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9627675198703051,
+          "reference": "production/rescnn_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.07394524401944787,
+                "ci_low": -0.09084907815847447,
+                "n_valid": 2000,
+                "point": -0.08240646289586101,
+                "se": 0.004294464476888823
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03711575533287777,
+                "ci_low": -0.049283704776754846,
+                "n_valid": 2000,
+                "point": -0.04320383302969888,
+                "se": 0.0031196085867153727
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.07286331901968394,
+                "ci_low": -0.08730082435721456,
+                "n_valid": 2000,
+                "point": -0.07997001385127467,
+                "se": 0.0036360680456791815
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/transformer_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.3612249362752143,
+          "reference": "production/transformer_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.20446273573846113,
+                "ci_low": -0.23476778258565972,
+                "n_valid": 2000,
+                "point": -0.2197628469628904,
+                "se": 0.007830612884979136
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.11650524325890678,
+                "ci_low": -0.14452594504076136,
+                "n_valid": 2000,
+                "point": -0.1310508741070785,
+                "se": 0.007308142479641023
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.18946712545553576,
+                "ci_low": -0.22022400390956515,
+                "n_valid": 2000,
+                "point": -0.20501789906881496,
+                "se": 0.00797223792147995
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.4627725776453417,
+          "reference": "production/transformer_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.1567689480428478,
+                "ci_low": -0.17733023270406129,
+                "n_valid": 2000,
+                "point": -0.1667586686754728,
+                "se": 0.005142630593852091
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.12758562462375617,
+                "ci_low": -0.14838499161649987,
+                "n_valid": 2000,
+                "point": -0.13820691388700185,
+                "se": 0.005251562858035003
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.14352661533698075,
+                "ci_low": -0.164448338741724,
+                "n_valid": 2000,
+                "point": -0.15410082358205351,
+                "se": 0.005340513866193359
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/transformer_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.39036204510574524,
+          "reference": "production/transformer_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.01470085200754742,
+                "ci_low": -0.03506024315708822,
+                "n_valid": 2000,
+                "point": -0.024537629022243324,
+                "se": 0.0051441458649178744
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.028759400500176453,
+                "ci_low": -0.046554775388023995,
+                "n_valid": 2000,
+                "point": -0.03730933524032276,
+                "se": 0.004598274308370628
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.02490149320510466,
+                "ci_low": -0.04297000023717562,
+                "n_valid": 2000,
+                "point": -0.03379644200729359,
+                "se": 0.00471760407812751
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/transformer_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9110107431902499,
+          "reference": "production/transformer_structured_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.00606196500556355,
+                "ci_low": -0.006045262161217834,
+                "n_valid": 2000,
+                "point": 0.00017863985449761977,
+                "se": 0.003151774528873522
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.003926842643661749,
+                "ci_low": -0.011839259893908317,
+                "n_valid": 2000,
+                "point": -0.00794576310520323,
+                "se": 0.0019979931066635296
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.005571390774754843,
+                "ci_low": -0.013962103802037856,
+                "n_valid": 2000,
+                "point": -0.00979393753503377,
+                "se": 0.002155770209446696
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9060071706632524,
+          "reference": "production/transformer_structured_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.023105260044997557,
+                "ci_low": -0.047639723821361855,
+                "n_valid": 2000,
+                "point": -0.0356465333393029,
+                "se": 0.006342530899011019
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03796525178619118,
+                "ci_low": -0.059988578463613766,
+                "n_valid": 2000,
+                "point": -0.0489134855526534,
+                "se": 0.005611475383434424
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.037547801061342465,
+                "ci_low": -0.060808207336255804,
+                "n_valid": 2000,
+                "point": -0.04898889320455169,
+                "se": 0.005984042034886054
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.8793900881128122,
+          "reference": "production/transformer_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.05917296534971111,
+                "ci_low": -0.07752568575029152,
+                "n_valid": 2000,
+                "point": -0.06834891874179416,
+                "se": 0.004687268574656092
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05844230087310141,
+                "ci_low": -0.07653294711724892,
+                "n_valid": 2000,
+                "point": -0.06759474000624938,
+                "se": 0.004595842140558964
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.06739777920115145,
+                "ci_low": -0.08603839521342645,
+                "n_valid": 2000,
+                "point": -0.07676394434340467,
+                "se": 0.004768873104472941
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "lead",
+          "linear_cka_validation": 0.9007654446105264,
+          "reference": "production/transformer_structured_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.0069312088381807534,
+                "ci_low": -0.02254247376029063,
+                "n_valid": 2000,
+                "point": -0.01453813599483278,
+                "se": 0.004005213572344348
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.005932428069975305,
+                "ci_low": -0.01681201047883287,
+                "n_valid": 2000,
+                "point": -0.011449144625938601,
+                "se": 0.0028068046600189947
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.008670830309295665,
+                "ci_low": -0.021332616363518814,
+                "n_valid": 2000,
+                "point": -0.014928530590374911,
+                "se": 0.003173825670354316
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.9435000611885423,
+          "reference": "production/rescnn_standard_georgia:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.027821528725672746,
+                "ci_low": -0.05312315195520276,
+                "n_valid": 2000,
+                "point": -0.04077452458554198,
+                "se": 0.006524927001738057
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.024363522021977835,
+                "ci_low": -0.0447218357485041,
+                "n_valid": 2000,
+                "point": -0.03458632875027057,
+                "se": 0.005148253336321377
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.029426302060589635,
+                "ci_low": -0.05162359176176889,
+                "n_valid": 2000,
+                "point": -0.04034302722451266,
+                "se": 0.0056499619460862955
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8747684481088395,
+          "reference": "production/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.07024821086110755,
+                "ci_low": -0.09801758490492557,
+                "n_valid": 2000,
+                "point": -0.08377740933044397,
+                "se": 0.007067340606050591
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.04745648627350041,
+                "ci_low": -0.07181272579851354,
+                "n_valid": 2000,
+                "point": -0.0595799812088057,
+                "se": 0.006184897480004401
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.06846224497251964,
+                "ci_low": -0.09374293014335756,
+                "n_valid": 2000,
+                "point": -0.0809074579310809,
+                "se": 0.006698069881680408
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.644290649953725,
+          "reference": "production/rescnn_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.0010775311506135605,
+                "ci_low": -0.01332648607821783,
+                "n_valid": 2000,
+                "point": -0.0062619822156967375,
+                "se": 0.0036898294905709987
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0016887293733257678,
+                "ci_low": -0.01245894204712484,
+                "n_valid": 2000,
+                "point": -0.005876146531597126,
+                "se": 0.0036003931879434207
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.002147265918419999,
+                "ci_low": -0.014361077491903412,
+                "n_valid": 2000,
+                "point": -0.006134755904386946,
+                "se": 0.00411931361901597
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.9532760950393642,
+          "reference": "production/rescnn_standard_ptbxl:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.008921575707077889,
+                "ci_low": -0.0020668845973683043,
+                "n_valid": 2000,
+                "point": 0.0034249034088615904,
+                "se": 0.0028625580074710198
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0006965582145972536,
+                "ci_low": -0.005359613566889026,
+                "n_valid": 2000,
+                "point": -0.0023967798980208954,
+                "se": 0.0015908260603736913
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.0005431128262566921,
+                "ci_low": -0.006718081966237849,
+                "n_valid": 2000,
+                "point": -0.0037026393004082614,
+                "se": 0.001597414497119007
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8883858620928865,
+          "reference": "production/rescnn_structured_georgia:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.010992327583361026,
+                "ci_low": -0.012897907793015983,
+                "n_valid": 2000,
+                "point": -0.0014544769820703518,
+                "se": 0.00621184413818876
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.023429284894596544,
+                "ci_low": 0.0026699520190667124,
+                "n_valid": 2000,
+                "point": 0.012824430425194433,
+                "se": 0.005160508119010872
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.030133565579982438,
+                "ci_low": 0.008900077519214658,
+                "n_valid": 2000,
+                "point": 0.019203239057014487,
+                "se": 0.005423981799876184
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8729972960279508,
+          "reference": "production/rescnn_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.015956013206484137,
+                "ci_low": -0.040422333662439656,
+                "n_valid": 2000,
+                "point": -0.027732608282973636,
+                "se": 0.006289038170329966
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.012625932622872005,
+                "ci_low": -0.008347355903839343,
+                "n_valid": 2000,
+                "point": 0.002415182492173429,
+                "se": 0.005200717487535424
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.01875267766868321,
+                "ci_low": -0.0022543686639431766,
+                "n_valid": 2000,
+                "point": 0.008222506827825327,
+                "se": 0.005399951771249296
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8678275887910323,
+          "reference": "production/rescnn_structured_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.00041862543789059135,
+                "ci_low": -0.01678850284345883,
+                "n_valid": 2000,
+                "point": -0.008601766256963295,
+                "se": 0.004162304587988653
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.003500585838846852,
+                "ci_low": -0.019426434775103987,
+                "n_valid": 2000,
+                "point": -0.011436833544647307,
+                "se": 0.004057020307870691
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.007033698500539932,
+                "ci_low": -0.024131585109674194,
+                "n_valid": 2000,
+                "point": -0.015414101375872513,
+                "se": 0.004452573445298279
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.9422126872374034,
+          "reference": "production/rescnn_structured_ptbxl:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.0497427522755894,
+                "ci_low": 0.027829049750304626,
+                "n_valid": 2000,
+                "point": 0.03895508336563114,
+                "se": 0.005584841582982199
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.038229346784032094,
+                "ci_low": 0.0207019549970737,
+                "n_valid": 2000,
+                "point": 0.029752193054719878,
+                "se": 0.004586085663557361
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.045141858463951204,
+                "ci_low": 0.024239479055545625,
+                "n_valid": 2000,
+                "point": 0.03494139587786127,
+                "se": 0.005253642246608476
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8195194362295819,
+          "reference": "production/transformer_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.01891991928767865,
+                "ci_low": -0.03273133018731418,
+                "n_valid": 2000,
+                "point": -0.025889833700267317,
+                "se": 0.0035184941297376803
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.012270363046109936,
+                "ci_low": -0.021681023346837365,
+                "n_valid": 2000,
+                "point": -0.01692031554497697,
+                "se": 0.0023907995508832174
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.01939809103477178,
+                "ci_low": -0.02934789384930261,
+                "n_valid": 2000,
+                "point": -0.024386175184063164,
+                "se": 0.002521063247376519
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8688818723070085,
+          "reference": "production/transformer_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.02669789304259378,
+                "ci_low": -0.04208392196433178,
+                "n_valid": 2000,
+                "point": -0.03458208530760032,
+                "se": 0.0038376039429720006
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.009086442571229713,
+                "ci_low": -0.020006797106616063,
+                "n_valid": 2000,
+                "point": -0.014521802610288348,
+                "se": 0.0027484653436382483
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.022792743729043507,
+                "ci_low": -0.036741764356467616,
+                "n_valid": 2000,
+                "point": -0.029772667500054972,
+                "se": 0.003592003025867847
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.7883994614359141,
+          "reference": "production/transformer_standard_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.04865785016099889,
+                "ci_low": 0.02435901173354338,
+                "n_valid": 2000,
+                "point": 0.036958825154914665,
+                "se": 0.006284753832689428
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0237498689611663,
+                "ci_low": 0.003994370748474044,
+                "n_valid": 2000,
+                "point": 0.01394742125365056,
+                "se": 0.005052174002712281
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.03084008614269378,
+                "ci_low": 0.00799161780445303,
+                "n_valid": 2000,
+                "point": 0.019410283929736094,
+                "se": 0.005911625839374423
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8664059775708122,
+          "reference": "production/transformer_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.04576820628103361,
+                "ci_low": 0.021118357897656193,
+                "n_valid": 2000,
+                "point": 0.03357611312968162,
+                "se": 0.006071174825561791
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.01671349727506221,
+                "ci_low": -0.004559574539515904,
+                "n_valid": 2000,
+                "point": 0.006155846187877123,
+                "se": 0.005318076785557957
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.029541855844352642,
+                "ci_low": 0.004234744693153672,
+                "n_valid": 2000,
+                "point": 0.016787862882838067,
+                "se": 0.006604703200614944
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8645450068756882,
+          "reference": "production/transformer_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.021775903517799542,
+                "ci_low": 0.007534087373216455,
+                "n_valid": 2000,
+                "point": 0.014692169447156012,
+                "se": 0.003618192474472584
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.02098857471134421,
+                "ci_low": 0.006538841950584915,
+                "n_valid": 2000,
+                "point": 0.0136988916768922,
+                "se": 0.0036087793127634145
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.019703421324686672,
+                "ci_low": 0.005868834582435206,
+                "n_valid": 2000,
+                "point": 0.012756191797032801,
+                "se": 0.003498758721443822
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8939734201998291,
+          "reference": "production/transformer_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.010113020894526687,
+                "ci_low": -0.004423697817837838,
+                "n_valid": 2000,
+                "point": 0.0026464501643433946,
+                "se": 0.003744638299899135
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.01395424616455917,
+                "ci_low": -0.0013276485474825335,
+                "n_valid": 2000,
+                "point": 0.006433010727356969,
+                "se": 0.00379652215429125
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.010301973130964823,
+                "ci_low": -0.005146022876774435,
+                "n_valid": 2000,
+                "point": 0.0026113218408656547,
+                "se": 0.0038828520034230956
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8797172607656455,
+          "reference": "production/transformer_standard_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.03528089544377206,
+                "ci_low": 0.01470188799467383,
+                "n_valid": 2000,
+                "point": 0.02517755607182226,
+                "se": 0.005355129223507055
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.025563332911091547,
+                "ci_low": 0.007080785145756749,
+                "n_valid": 2000,
+                "point": 0.01636459021804082,
+                "se": 0.004671744694922991
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.029960129742738203,
+                "ci_low": 0.011298156350356714,
+                "n_valid": 2000,
+                "point": 0.020688900095289453,
+                "se": 0.004696094896081209
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8915024385433993,
+          "reference": "production/transformer_structured_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.005613051881788382,
+                "ci_low": -0.013016928649686515,
+                "n_valid": 2000,
+                "point": -0.003910123899176332,
+                "se": 0.004873935457332827
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0031984240543919467,
+                "ci_low": -0.013045661418435767,
+                "n_valid": 2000,
+                "point": -0.004916131638554755,
+                "se": 0.0041007102086658915
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.00036745114322739113,
+                "ci_low": -0.01864455967533709,
+                "n_valid": 2000,
+                "point": -0.009491285465855759,
+                "se": 0.0046420264576600085
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8733966911860461,
+          "reference": "production/transformer_structured_chapman_shaoxing:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.05222919134602204,
+                "ci_low": 0.03949508207714583,
+                "n_valid": 2000,
+                "point": 0.045848743104328404,
+                "se": 0.0031608540588411926
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.022584155538291257,
+                "ci_low": 0.015005261695489274,
+                "n_valid": 2000,
+                "point": 0.01875368711733849,
+                "se": 0.0019401976917997176
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.026736169199847195,
+                "ci_low": 0.018784126993700544,
+                "n_valid": 2000,
+                "point": 0.022652392494895812,
+                "se": 0.002044991742760838
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.894085794481195,
+          "reference": "production/transformer_structured_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.05142011166348111,
+                "ci_low": 0.038946507830390345,
+                "n_valid": 2000,
+                "point": 0.0451043579887036,
+                "se": 0.003211926096802692
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.03055945733741915,
+                "ci_low": 0.022314481814042428,
+                "n_valid": 2000,
+                "point": 0.026551190836753502,
+                "se": 0.002121986281278443
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.0351698604619836,
+                "ci_low": 0.026241729485096614,
+                "n_valid": 2000,
+                "point": 0.03080563182996443,
+                "se": 0.0022294880067584124
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8772927822015203,
+          "reference": "production/transformer_structured_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.002301741312855639,
+                "ci_low": -0.02345764506621125,
+                "n_valid": 2000,
+                "point": -0.010491571101827635,
+                "se": 0.0067177584607215355
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.01547695695699659,
+                "ci_low": -0.00483049537598669,
+                "n_valid": 2000,
+                "point": 0.0056638273598002,
+                "se": 0.005105130380471636
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.007196113020380058,
+                "ci_low": -0.014418385206347611,
+                "n_valid": 2000,
+                "point": -0.003422030660027331,
+                "se": 0.00555144023943262
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8720279295674676,
+          "reference": "production/transformer_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.006409227181645637,
+                "ci_low": -0.03272952399359027,
+                "n_valid": 2000,
+                "point": -0.019596021405687614,
+                "se": 0.006613973794783449
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.007943256170329,
+                "ci_low": -0.012979076956607685,
+                "n_valid": 2000,
+                "point": -0.0028451565383098565,
+                "se": 0.005401920096669922
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.00038704292963686167,
+                "ci_low": -0.023151812643113716,
+                "n_valid": 2000,
+                "point": -0.011632216698363895,
+                "se": 0.005919622466162391
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8484713134370263,
+          "reference": "production/transformer_structured_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.0028516274164083265,
+                "ci_low": -0.014069939682023802,
+                "n_valid": 2000,
+                "point": -0.005531854484496668,
+                "se": 0.004252457289271352
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0045481632381343985,
+                "ci_low": -0.011679245464496103,
+                "n_valid": 2000,
+                "point": -0.0036660139627315846,
+                "se": 0.004169855172511283
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.00016005317039352365,
+                "ci_low": -0.01656852110744288,
+                "n_valid": 2000,
+                "point": -0.008561954209042932,
+                "se": 0.004186336091260572
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.9033113111094678,
+          "reference": "production/transformer_structured_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.003751320614571713,
+                "ci_low": -0.012359177032697292,
+                "n_valid": 2000,
+                "point": -0.004266895856465169,
+                "se": 0.004147192382080544
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.004149956992800377,
+                "ci_low": -0.012045659533198635,
+                "n_valid": 2000,
+                "point": -0.0036769464029556276,
+                "se": 0.0041454825924338735
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.0012842562097822832,
+                "ci_low": -0.015526906656293579,
+                "n_valid": 2000,
+                "point": -0.007375926104839725,
+                "se": 0.0043338427192653045
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "augmentation",
+          "linear_cka_validation": 0.8992824026241436,
+          "reference": "production/transformer_structured_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.01419642195566866,
+                "ci_low": -0.029355876467728328,
+                "n_valid": 2000,
+                "point": -0.021931334097114674,
+                "se": 0.003889803370377265
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.02648146387966569,
+                "ci_low": -0.037693742613195344,
+                "n_valid": 2000,
+                "point": -0.03210589162525335,
+                "se": 0.0028032537842361894
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.03681913838106199,
+                "ci_low": -0.04944031583648762,
+                "n_valid": 2000,
+                "point": -0.0429826181405768,
+                "se": 0.0032003917361220187
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7525979461332793,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.03840996202957828,
+                "ci_low": -0.05717046948824069,
+                "n_valid": 2000,
+                "point": -0.047765316525525625,
+                "se": 0.004721894601639002
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.02380670570702785,
+                "ci_low": -0.03639024593040235,
+                "n_valid": 2000,
+                "point": -0.030001179625295804,
+                "se": 0.0032447610959526418
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.062355648857778646,
+                "ci_low": -0.07854082356367353,
+                "n_valid": 2000,
+                "point": -0.07070165595468131,
+                "se": 0.004150522784593171
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.6362437334237893,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.00016639224923984612,
+                "ci_low": -0.029114347526102743,
+                "n_valid": 2000,
+                "point": -0.01437537530343902,
+                "se": 0.007488510705148305
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.009035479572618877,
+                "ci_low": -0.03235832961130837,
+                "n_valid": 2000,
+                "point": -0.02019533887506264,
+                "se": 0.006028888615280344
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.032748327235322866,
+                "ci_low": -0.058537990810842586,
+                "n_valid": 2000,
+                "point": -0.04497836512617459,
+                "se": 0.006672024409291292
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7560765635535113,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.10807759208848992,
+                "ci_low": -0.13904616298440048,
+                "n_valid": 2000,
+                "point": -0.12344119495949596,
+                "se": 0.00797048252276943
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05340615018482782,
+                "ci_low": -0.08021264743332991,
+                "n_valid": 2000,
+                "point": -0.06671226986656908,
+                "se": 0.006938652915143311
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.12403927720312585,
+                "ci_low": -0.1559699114224351,
+                "n_valid": 2000,
+                "point": -0.1393972613697514,
+                "se": 0.00809985204377052
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.5214930970159204,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.03572144120677043,
+                "ci_low": 0.01749168637317078,
+                "n_valid": 2000,
+                "point": 0.026388211778319848,
+                "se": 0.004594320354193331
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.029201101620228098,
+                "ci_low": 0.011608363170154073,
+                "n_valid": 2000,
+                "point": 0.020363309071185554,
+                "se": 0.004578879217691494
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.03262881701267243,
+                "ci_low": 0.015083011286512127,
+                "n_valid": 2000,
+                "point": 0.023766053476256155,
+                "se": 0.004572530974050475
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.8325887698029671,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.0688866872051976,
+                "ci_low": -0.08972459765821014,
+                "n_valid": 2000,
+                "point": -0.07948886867601812,
+                "se": 0.005373316006975133
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03877654739226814,
+                "ci_low": -0.05840641180430288,
+                "n_valid": 2000,
+                "point": -0.048202890904022355,
+                "se": 0.005086852029528135
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.03964483463228986,
+                "ci_low": -0.06064941968143069,
+                "n_valid": 2000,
+                "point": -0.05029480605467124,
+                "se": 0.005435246204909643
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.6221253083416376,
+          "reference": "extensions/augmentation_mild_v1/rescnn_standard_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.01977567853072838,
+                "ci_low": 0.00876696638223779,
+                "n_valid": 2000,
+                "point": 0.014289052057416596,
+                "se": 0.0028171077436664692
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.0014243270829835245,
+                "ci_low": -0.008188845012554588,
+                "n_valid": 2000,
+                "point": -0.004882312893312646,
+                "se": 0.0017504309640448913
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.0015318096082918423,
+                "ci_low": -0.008475575910034932,
+                "n_valid": 2000,
+                "point": -0.005156663616920909,
+                "se": 0.001813448781300527
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.8278030981383697,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": 0.025706264411155824,
+                "ci_low": 0.01422116964574768,
+                "n_valid": 2000,
+                "point": 0.019755667079738304,
+                "se": 0.0029604170689671023
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0021705688310755073,
+                "ci_low": -0.004714892072742347,
+                "n_valid": 2000,
+                "point": -0.0013168976979028857,
+                "se": 0.0017635850601951271
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.0006005169933275396,
+                "ci_low": -0.0061316558903402015,
+                "n_valid": 2000,
+                "point": -0.002870012022012758,
+                "se": 0.00172442933882608
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7983752343707943,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_georgia:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.010466121119024082,
+                "ci_low": -0.03792480840581797,
+                "n_valid": 2000,
+                "point": -0.024085083054169787,
+                "se": 0.007069537562193302
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.0074079242488182834,
+                "ci_low": -0.01556979082976644,
+                "n_valid": 2000,
+                "point": -0.00417746414126241,
+                "se": 0.005832556324062208
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.011260105111391486,
+                "ci_low": -0.03554624787233924,
+                "n_valid": 2000,
+                "point": -0.02345359417237236,
+                "se": 0.006246612034938619
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7799599406074865,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.03835833877667254,
+                "ci_low": -0.06734640177577954,
+                "n_valid": 2000,
+                "point": -0.05329042433326581,
+                "se": 0.007302095148690193
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03148293098632115,
+                "ci_low": -0.05448943740127425,
+                "n_valid": 2000,
+                "point": -0.0430760810949159,
+                "se": 0.005948251118849004
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.04740431861395122,
+                "ci_low": -0.07066014564476227,
+                "n_valid": 2000,
+                "point": -0.059062332191774036,
+                "se": 0.006106063394557203
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7581053344212123,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.027969602752805696,
+                "ci_low": -0.046111363982704115,
+                "n_valid": 2000,
+                "point": -0.037104700104420685,
+                "se": 0.004795878945203355
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.031203966226145123,
+                "ci_low": -0.048909373788958314,
+                "n_valid": 2000,
+                "point": -0.039957091606278916,
+                "se": 0.004675698213404452
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.03599935121208563,
+                "ci_low": -0.053954462790541405,
+                "n_valid": 2000,
+                "point": -0.045096479595531314,
+                "se": 0.004673403973801165
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.8248340217792257,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.04709356303668694,
+                "ci_low": -0.06615927234267718,
+                "n_valid": 2000,
+                "point": -0.05635101535133352,
+                "se": 0.004902212655551027
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05250037723048518,
+                "ci_low": -0.07112337871883569,
+                "n_valid": 2000,
+                "point": -0.06156037205046372,
+                "se": 0.004784074789384063
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.05722150967702724,
+                "ci_low": -0.07706755267010651,
+                "n_valid": 2000,
+                "point": -0.06752419542221627,
+                "se": 0.0050811296897792825
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "extensions/augmentation_mild_v1/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.8247381167908059,
+          "reference": "extensions/augmentation_mild_v1/rescnn_structured_ptbxl:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.11844549555122827,
+                "ci_low": -0.14345496834225482,
+                "n_valid": 2000,
+                "point": -0.13125425587635076,
+                "se": 0.006347855025799724
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.09607434384565375,
+                "ci_low": -0.11756607522277752,
+                "n_valid": 2000,
+                "point": -0.10696686858079063,
+                "se": 0.005333833567295303
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.1369662839928287,
+                "ci_low": -0.1598432706241009,
+                "n_valid": 2000,
+                "point": -0.14843877339436684,
+                "se": 0.005889194040186377
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/transformer_standard_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7179536120919896,
+          "reference": "production/rescnn_standard_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.019011858193431284,
+                "ci_low": -0.0364994567075578,
+                "n_valid": 2000,
+                "point": -0.027721367212758086,
+                "se": 0.004413069662072605
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.020513236291659846,
+                "ci_low": -0.033180261767517684,
+                "n_valid": 2000,
+                "point": -0.026928521640946057,
+                "se": 0.0032647853807118658
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.047947251638781344,
+                "ci_low": -0.06360780797527696,
+                "n_valid": 2000,
+                "point": -0.05585751904500125,
+                "se": 0.003962317544808212
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/transformer_standard_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.6250473044437109,
+          "reference": "production/rescnn_standard_georgia:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.077050888466396,
+                "ci_low": -0.10727731790752307,
+                "n_valid": 2000,
+                "point": -0.09210872504389567,
+                "se": 0.007778421775120675
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05664636332896145,
+                "ci_low": -0.08151571805635138,
+                "n_valid": 2000,
+                "point": -0.06872908887898377,
+                "se": 0.006260901761214909
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.09162454009623468,
+                "ci_low": -0.11908388660453248,
+                "n_valid": 2000,
+                "point": -0.10473167628042335,
+                "se": 0.007065506345697195
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_standard_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.6949834476306607,
+          "reference": "production/rescnn_standard_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.2254052701747171,
+                "ci_low": -0.2570136050271608,
+                "n_valid": 2000,
+                "point": -0.24079471741962155,
+                "se": 0.008011731432502117
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.11709658938140075,
+                "ci_low": -0.14636943883710726,
+                "n_valid": 2000,
+                "point": -0.1324480972632519,
+                "se": 0.007419334512244059
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.22115182594566588,
+                "ci_low": -0.2515215632772164,
+                "n_valid": 2000,
+                "point": -0.23709258218367035,
+                "se": 0.008014883784701754
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_standard_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.32377531832185386,
+          "reference": "production/rescnn_standard_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.07755362090996801,
+                "ci_low": -0.09899812701038861,
+                "n_valid": 2000,
+                "point": -0.08839730105605825,
+                "se": 0.005374025825015324
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05005752288296511,
+                "ci_low": -0.07061070056825552,
+                "n_valid": 2000,
+                "point": -0.06051204816297645,
+                "se": 0.005244160379793981
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.04872948883257157,
+                "ci_low": -0.06955419336313105,
+                "n_valid": 2000,
+                "point": -0.05904088379992384,
+                "se": 0.005443896047551221
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/transformer_standard_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7049413953373874,
+          "reference": "production/rescnn_standard_ptbxl:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.028808460261387055,
+                "ci_low": -0.05229174201143652,
+                "n_valid": 2000,
+                "point": -0.040386699764892176,
+                "se": 0.005909194884826595
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.00788693282185458,
+                "ci_low": -0.027824203587140585,
+                "n_valid": 2000,
+                "point": -0.01815407374089506,
+                "se": 0.005181024855723578
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.018462638619178785,
+                "ci_low": -0.03875977720288572,
+                "n_valid": 2000,
+                "point": -0.028698331593357662,
+                "se": 0.005249186651398577
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/transformer_structured_chapman_shaoxing:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7752135709219266,
+          "reference": "production/rescnn_structured_chapman_shaoxing:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.05107015506210108,
+                "ci_low": -0.07277184304113078,
+                "n_valid": 2000,
+                "point": -0.061937560303693684,
+                "se": 0.0054764525014977606
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.03388130168073522,
+                "ci_low": -0.05286038984362567,
+                "n_valid": 2000,
+                "point": -0.043360800167133506,
+                "se": 0.004793979261394521
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.034114923774244896,
+                "ci_low": -0.05421384996639798,
+                "n_valid": 2000,
+                "point": -0.044401662269594966,
+                "se": 0.005177028454485366
+              }
+            },
+            "n_groups": 8907
+          },
+          "candidate": "production/transformer_structured_chapman_shaoxing:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7679343791964168,
+          "reference": "production/rescnn_structured_chapman_shaoxing:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.015116740183059266,
+                "ci_low": -0.029267961258810076,
+                "n_valid": 2000,
+                "point": -0.02192378750010371,
+                "se": 0.003584731705948089
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.025935590172875875,
+                "ci_low": -0.03425908081450048,
+                "n_valid": 2000,
+                "point": -0.030264868432677283,
+                "se": 0.0021446893606569747
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.03275675522760524,
+                "ci_low": -0.04176589797812276,
+                "n_valid": 2000,
+                "point": -0.03737828315238545,
+                "se": 0.0023600452683870564
+              }
+            },
+            "n_groups": 8905
+          },
+          "candidate": "production/transformer_structured_georgia:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.8029914014846556,
+          "reference": "production/rescnn_structured_georgia:L2",
+          "same_extraction_backend": false
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.0012597399701377732,
+                "ci_low": -0.02882304456195434,
+                "n_valid": 2000,
+                "point": -0.015047988934412504,
+                "se": 0.007155097713805742
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": 0.015150922692932459,
+                "ci_low": -0.008507096932727271,
+                "n_valid": 2000,
+                "point": 0.002983138924131823,
+                "se": 0.0060500400996443
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": 0.011737241976288497,
+                "ci_low": -0.012856727169686832,
+                "n_valid": 2000,
+                "point": -0.0008283244553305424,
+                "se": 0.006317117860609216
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_structured_ningbo:L12",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7340339481645362,
+          "reference": "production/rescnn_structured_ningbo:L12",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.04782791313607116,
+                "ci_low": -0.07517695392695982,
+                "n_valid": 2000,
+                "point": -0.06142701121055183,
+                "se": 0.007064332700233907
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.025964464578850197,
+                "ci_low": -0.04935421362770831,
+                "n_valid": 2000,
+                "point": -0.03781574206443261,
+                "se": 0.005885252427216796
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.02689363508487945,
+                "ci_low": -0.05175126553640627,
+                "n_valid": 2000,
+                "point": -0.039207608665584814,
+                "se": 0.006272288451510814
+              }
+            },
+            "n_groups": 5617
+          },
+          "candidate": "production/transformer_structured_ningbo:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7358154241811437,
+          "reference": "production/rescnn_structured_ningbo:L2",
+          "same_extraction_backend": true
+        },
+        {
+          "bootstrap": {
+            "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+            "intervals": {
+              "centered_candidate_minus_reference": {
+                "ci_high": -0.05106687741140022,
+                "ci_low": -0.07058920015589994,
+                "n_valid": 2000,
+                "point": -0.06068588575183165,
+                "se": 0.004895239240262434
+              },
+              "combined_candidate_minus_reference": {
+                "ci_high": -0.05996540239052329,
+                "ci_low": -0.07844615940648499,
+                "n_valid": 2000,
+                "point": -0.0693202591921554,
+                "se": 0.004753316570519161
+              },
+              "neural_candidate_minus_reference": {
+                "ci_high": -0.06605377789117692,
+                "ci_low": -0.08552597842060432,
+                "n_valid": 2000,
+                "point": -0.07556237069324906,
+                "se": 0.004995363388903979
+              }
+            },
+            "n_groups": 7672
+          },
+          "candidate": "production/transformer_structured_ptbxl:L2",
+          "interpretation": "Descriptive paired fixed-probe comparison; cross-backend contrasts flagged; augmentation contrasts are not fully controlled causal estimates.",
+          "kind": "architecture",
+          "linear_cka_validation": 0.7751039730982863,
+          "reference": "production/rescnn_structured_ptbxl:L2",
+          "same_extraction_backend": false
+        }
+      ],
+      "outcomes": {
+        "FAIL": 1,
+        "PASS": 157
+      }
+    },
+    "sha256": "d2baa0ede3285ea0b7d0e9bed7f25dbd8ea21254c537133fbc526c55fff0ba91",
+    "worker": "CPU_B_V15"
+  },
+  {
+    "all_top_level_keys": [
+      "complete_primary_groups",
+      "finished_utc",
+      "items",
+      "limitations",
+      "method",
+      "plan_sha256",
+      "planned_primary_groups",
+      "planned_primary_tasks",
+      "planned_secondary_groups",
+      "primary_outcomes",
+      "secondary_items",
+      "secondary_outcomes",
+      "session",
+      "summary_artifacts",
+      "unvisited_primary_tasks",
+      "unvisited_secondary_groups"
+    ],
+    "generation": 1795599441095823,
+    "name": "extensions/cpu_analysis_v15_rq3/sessions/20261125T081025072557Z_1bd1f221/FINAL_HANDOFF.json",
+    "reported_fields": {
+      "finished_utc": "2026-11-25T09:37:20.953636+00:00"
+    },
+    "sha256": "19d242b34158714a0c2c8dcf4bef7cff50b044a29daa3d276538592851360cad",
+    "worker": "CPU_C_V15"
+  }
+]

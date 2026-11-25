@@ -1,0 +1,1982 @@
+[
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/09fb27a14bbdddd83d1774c84c9eadeb8d58d242eebfb3bdec136973b743fd8c.json",
+    "result": {
+      "checkpoints": [
+        "fee5a0ae936cfdbdbc7502f4cf8fb873913cba0a35d2a165f698e2eb18741e05",
+        "cd5c71939ac44a7eee1784b797857ef7618b2af795a5fa1ba6d338304a3e6f67",
+        "3c7416364357b723a3635a770b6667d7ca0e13b3e43221c00b035dd03c496c5f",
+        "9821ad8ed0cb6c14f3a0d1e8f6876c1e334bbe109a73cb94b147915cadac1f0e",
+        "0d7ad3141db7c8ab91163d60899fdaf16a0dddecd48aaa07eeb5d0096f4b2dfc",
+        "5c7f16d681c89dcf1e77f3a808ba2ca57f8cace304e7679f3ff4904bf66b79d1",
+        "eba76fd2343eeb903cffb56181ac1a2f03c5df240980f7b93b73b41dab302db2",
+        "14a880825d6b2aae954e78e5d80e472ea2ecb2f47354280b20d62b675c040974",
+        "5e8fd34985d1a5c4574a0b6d90597cd9343e141e631bdbb9e575d79e818ab16b",
+        "7bab9d58a2e0b6361262c14d66790ddd62a597db491a55e64ae4dc2eebebeb9a",
+        "27235b0f8a119fbbcdf3dd1e6dc1c6d35f49efdd82b34b2b40c9169e06e5a987",
+        "6fbd3c1675661ccd4d12597e46a17de18a1f2eba24a479e3115282c80012f704"
+      ],
+      "lead": 2,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            7762,
+            4665,
+            4148,
+            9849,
+            2636,
+            1371,
+            867,
+            467,
+            386,
+            482,
+            246,
+            170,
+            207
+          ],
+          "n": 33256,
+          "persistent_error_count": 207,
+          "persistent_error_positive": 63
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            18695,
+            4651,
+            3587,
+            2617,
+            1348,
+            828,
+            532,
+            374,
+            212,
+            148,
+            127,
+            74,
+            63
+          ],
+          "n": 33256,
+          "persistent_error_count": 63,
+          "persistent_error_positive": 8
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            2527,
+            1931,
+            25929,
+            1174,
+            623,
+            369,
+            243,
+            164,
+            90,
+            83,
+            97,
+            14,
+            12
+          ],
+          "n": 33256,
+          "persistent_error_count": 12,
+          "persistent_error_positive": 0
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            5927,
+            5488,
+            6092,
+            4642,
+            2599,
+            1631,
+            1129,
+            1028,
+            1026,
+            1030,
+            1016,
+            906,
+            742
+          ],
+          "n": 33256,
+          "persistent_error_count": 742,
+          "persistent_error_positive": 189
+        }
+      ],
+      "source": "Ningbo"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/4d576df6d372b1524656102c7bb631c559955ca8bfa58cfb54f4ace4fc050ff0.json",
+    "result": {
+      "checkpoints": [
+        "fee5a0ae936cfdbdbc7502f4cf8fb873913cba0a35d2a165f698e2eb18741e05",
+        "cd5c71939ac44a7eee1784b797857ef7618b2af795a5fa1ba6d338304a3e6f67",
+        "3c7416364357b723a3635a770b6667d7ca0e13b3e43221c00b035dd03c496c5f",
+        "9821ad8ed0cb6c14f3a0d1e8f6876c1e334bbe109a73cb94b147915cadac1f0e",
+        "0d7ad3141db7c8ab91163d60899fdaf16a0dddecd48aaa07eeb5d0096f4b2dfc",
+        "5c7f16d681c89dcf1e77f3a808ba2ca57f8cace304e7679f3ff4904bf66b79d1",
+        "eba76fd2343eeb903cffb56181ac1a2f03c5df240980f7b93b73b41dab302db2",
+        "14a880825d6b2aae954e78e5d80e472ea2ecb2f47354280b20d62b675c040974",
+        "5e8fd34985d1a5c4574a0b6d90597cd9343e141e631bdbb9e575d79e818ab16b",
+        "7bab9d58a2e0b6361262c14d66790ddd62a597db491a55e64ae4dc2eebebeb9a",
+        "27235b0f8a119fbbcdf3dd1e6dc1c6d35f49efdd82b34b2b40c9169e06e5a987",
+        "6fbd3c1675661ccd4d12597e46a17de18a1f2eba24a479e3115282c80012f704"
+      ],
+      "lead": 12,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            22096,
+            3860,
+            1969,
+            1417,
+            843,
+            601,
+            481,
+            347,
+            286,
+            239,
+            237,
+            291,
+            589
+          ],
+          "n": 33256,
+          "persistent_error_count": 589,
+          "persistent_error_positive": 162
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            25280,
+            2923,
+            1651,
+            1114,
+            720,
+            445,
+            291,
+            211,
+            160,
+            118,
+            113,
+            111,
+            119
+          ],
+          "n": 33256,
+          "persistent_error_count": 119,
+          "persistent_error_positive": 32
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            29777,
+            1422,
+            590,
+            419,
+            273,
+            225,
+            186,
+            78,
+            50,
+            42,
+            52,
+            39,
+            103
+          ],
+          "n": 33256,
+          "persistent_error_count": 103,
+          "persistent_error_positive": 94
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            21436,
+            2361,
+            1274,
+            969,
+            764,
+            639,
+            585,
+            586,
+            538,
+            530,
+            614,
+            836,
+            2124
+          ],
+          "n": 33256,
+          "persistent_error_count": 2124,
+          "persistent_error_positive": 371
+        }
+      ],
+      "source": "Ningbo"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/5b8918bae3766675dbe480f6ff082ae97edcfb4565b1375620e65cb86c6d8bee.json",
+    "result": {
+      "checkpoints": [
+        "643f3d24b5462d7502e45d8a0c041eb4d72c1c72d8e063833f0293eb7c978688",
+        "be80ec4390a3a3ed5208bc260ef36cb18e3dbbe980f9673036fd5af0666b90c8",
+        "d4e2991f571d1c476d91f9a5831a79dfbde8f4ce60ad0cb69be56cc74b37b92f",
+        "6e8619df3a2f0db2e4f6dac868aeee827f0b05298d45378cd74b13cae66ef597",
+        "faa34877b1783273df5db2f00e296a0aa6cb781de8de6578ee39067ed3ebd7b5",
+        "f3a7fba304d25df88116ba4dfdcc172d324d28e3a31d58fd13ae3a27f4632b83",
+        "86338b18e2ca029f776756bfc2219a97282681ad15e229a6fb1504f1e640acf4",
+        "82763e1721adec2492317954d3db729b1e13764de771efc3be40ab768c44e193"
+      ],
+      "lead": 3,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            2216,
+            982,
+            1763,
+            733,
+            601,
+            420,
+            635,
+            738,
+            2241
+          ],
+          "n": 10329,
+          "persistent_error_count": 2241,
+          "persistent_error_positive": 14
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            7325,
+            1332,
+            929,
+            292,
+            169,
+            116,
+            71,
+            53,
+            42
+          ],
+          "n": 10329,
+          "persistent_error_count": 42,
+          "persistent_error_positive": 27
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8507,
+            616,
+            555,
+            201,
+            169,
+            94,
+            98,
+            39,
+            50
+          ],
+          "n": 10329,
+          "persistent_error_count": 50,
+          "persistent_error_positive": 36
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            3745,
+            1434,
+            1159,
+            794,
+            783,
+            678,
+            674,
+            507,
+            555
+          ],
+          "n": 10329,
+          "persistent_error_count": 555,
+          "persistent_error_positive": 383
+        }
+      ],
+      "source": "Georgia"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/5c37aaeccd4ef881ffefc04cc3a140c4e5789b82178822092172506fa0451ae2.json",
+    "result": {
+      "checkpoints": [
+        "fee5a0ae936cfdbdbc7502f4cf8fb873913cba0a35d2a165f698e2eb18741e05",
+        "cd5c71939ac44a7eee1784b797857ef7618b2af795a5fa1ba6d338304a3e6f67",
+        "3c7416364357b723a3635a770b6667d7ca0e13b3e43221c00b035dd03c496c5f",
+        "9821ad8ed0cb6c14f3a0d1e8f6876c1e334bbe109a73cb94b147915cadac1f0e",
+        "0d7ad3141db7c8ab91163d60899fdaf16a0dddecd48aaa07eeb5d0096f4b2dfc",
+        "5c7f16d681c89dcf1e77f3a808ba2ca57f8cace304e7679f3ff4904bf66b79d1",
+        "eba76fd2343eeb903cffb56181ac1a2f03c5df240980f7b93b73b41dab302db2",
+        "14a880825d6b2aae954e78e5d80e472ea2ecb2f47354280b20d62b675c040974",
+        "5e8fd34985d1a5c4574a0b6d90597cd9343e141e631bdbb9e575d79e818ab16b",
+        "7bab9d58a2e0b6361262c14d66790ddd62a597db491a55e64ae4dc2eebebeb9a",
+        "27235b0f8a119fbbcdf3dd1e6dc1c6d35f49efdd82b34b2b40c9169e06e5a987",
+        "6fbd3c1675661ccd4d12597e46a17de18a1f2eba24a479e3115282c80012f704"
+      ],
+      "lead": 4,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            13193,
+            5086,
+            3806,
+            6472,
+            1445,
+            813,
+            562,
+            406,
+            315,
+            312,
+            244,
+            222,
+            380
+          ],
+          "n": 33256,
+          "persistent_error_count": 380,
+          "persistent_error_positive": 77
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            21558,
+            4331,
+            2838,
+            2050,
+            829,
+            496,
+            340,
+            214,
+            188,
+            136,
+            99,
+            83,
+            94
+          ],
+          "n": 33256,
+          "persistent_error_count": 94,
+          "persistent_error_positive": 32
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            27446,
+            1673,
+            1174,
+            1608,
+            420,
+            311,
+            203,
+            120,
+            78,
+            70,
+            47,
+            32,
+            74
+          ],
+          "n": 33256,
+          "persistent_error_count": 74,
+          "persistent_error_positive": 69
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            10091,
+            5740,
+            4125,
+            3022,
+            2054,
+            1385,
+            1098,
+            897,
+            836,
+            809,
+            810,
+            947,
+            1442
+          ],
+          "n": 33256,
+          "persistent_error_count": 1442,
+          "persistent_error_positive": 256
+        }
+      ],
+      "source": "Ningbo"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/5c92821b891f26ad4dbe3efcb5237efb757e99cc8736739786a30c803b46371a.json",
+    "result": {
+      "checkpoints": [
+        "fee5a0ae936cfdbdbc7502f4cf8fb873913cba0a35d2a165f698e2eb18741e05",
+        "cd5c71939ac44a7eee1784b797857ef7618b2af795a5fa1ba6d338304a3e6f67",
+        "3c7416364357b723a3635a770b6667d7ca0e13b3e43221c00b035dd03c496c5f",
+        "9821ad8ed0cb6c14f3a0d1e8f6876c1e334bbe109a73cb94b147915cadac1f0e",
+        "0d7ad3141db7c8ab91163d60899fdaf16a0dddecd48aaa07eeb5d0096f4b2dfc",
+        "5c7f16d681c89dcf1e77f3a808ba2ca57f8cace304e7679f3ff4904bf66b79d1",
+        "eba76fd2343eeb903cffb56181ac1a2f03c5df240980f7b93b73b41dab302db2",
+        "14a880825d6b2aae954e78e5d80e472ea2ecb2f47354280b20d62b675c040974",
+        "5e8fd34985d1a5c4574a0b6d90597cd9343e141e631bdbb9e575d79e818ab16b",
+        "7bab9d58a2e0b6361262c14d66790ddd62a597db491a55e64ae4dc2eebebeb9a",
+        "27235b0f8a119fbbcdf3dd1e6dc1c6d35f49efdd82b34b2b40c9169e06e5a987",
+        "6fbd3c1675661ccd4d12597e46a17de18a1f2eba24a479e3115282c80012f704"
+      ],
+      "lead": 6,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            11021,
+            4594,
+            5543,
+            7203,
+            1462,
+            865,
+            567,
+            423,
+            370,
+            382,
+            284,
+            215,
+            327
+          ],
+          "n": 33256,
+          "persistent_error_count": 327,
+          "persistent_error_positive": 66
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            21773,
+            3705,
+            2687,
+            2086,
+            1019,
+            663,
+            395,
+            257,
+            200,
+            142,
+            128,
+            97,
+            104
+          ],
+          "n": 33256,
+          "persistent_error_count": 104,
+          "persistent_error_positive": 36
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            27966,
+            1567,
+            957,
+            1138,
+            495,
+            327,
+            314,
+            129,
+            94,
+            92,
+            48,
+            43,
+            86
+          ],
+          "n": 33256,
+          "persistent_error_count": 86,
+          "persistent_error_positive": 76
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            7461,
+            6326,
+            5376,
+            3391,
+            2116,
+            1453,
+            1045,
+            867,
+            947,
+            964,
+            1049,
+            1142,
+            1119
+          ],
+          "n": 33256,
+          "persistent_error_count": 1119,
+          "persistent_error_positive": 199
+        }
+      ],
+      "source": "Ningbo"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/5e957edd33f19e388877e17f6316504b6f1fbee4043581478bd0843851becd52.json",
+    "result": {
+      "checkpoints": [
+        "e6477779c210fa998b9f0b275347c89d2205077eb057fd30f8a4e83ec963b6c5",
+        "3eb038148f9a6643224a818fa91b118ad1b63ee98c8bbcf2c06a3ce03ce1adc8",
+        "88660a030a3fe22416b274afcec12ce9715e543ffb367eac8c34451d394c1452",
+        "c4b674af7bd66ebe415454572a8fcc7c9d11e4c7f8bd0fa78de006bb213f29aa",
+        "ea618881f44b62823494b9cbd1763d40dd0e7cceaeaafc3868ed8752515414e0",
+        "8a2382edd2980366b39dec0d0305055d4ba5e591bbe4be99564a2f32713c7da7",
+        "f49b01a449d19c6ea2475ed0a738704e2b8861fbf5bc528d071009cfeda94c5f",
+        "895bc98b75e6256f8230dd0ca3edddc441644213fd94197c24fd2a5a3033b435",
+        "e001ff1c2b69e0a357f465a63803bd8872f3bb5c6bd0d62f6bd82ed444be4c3c",
+        "9e32c8cb9a672b7a11c32928c5b38a51462c09045bef56888e643bac22d74c19",
+        "a74b9ce38b9d5f128f5e1bf6bb857ec4a46ba912ac042591f4067d4ed45a2ddf",
+        "e9bd68a619085dbf781a8f2eebf8cb2b4654ff36861f6acc1249c5a50b39c932"
+      ],
+      "lead": 2,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            3894,
+            2266,
+            1731,
+            2443,
+            1359,
+            986,
+            1226,
+            988,
+            1012,
+            1409,
+            1208,
+            1295,
+            2019
+          ],
+          "n": 21836,
+          "persistent_error_count": 2019,
+          "persistent_error_positive": 2010
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            9214,
+            5557,
+            1988,
+            1130,
+            429,
+            255,
+            204,
+            182,
+            243,
+            336,
+            595,
+            817,
+            886
+          ],
+          "n": 21836,
+          "persistent_error_count": 886,
+          "persistent_error_positive": 6
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            16645,
+            2669,
+            1129,
+            605,
+            241,
+            157,
+            99,
+            74,
+            63,
+            48,
+            37,
+            35,
+            34
+          ],
+          "n": 21836,
+          "persistent_error_count": 34,
+          "persistent_error_positive": 8
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            4884,
+            4734,
+            2888,
+            1960,
+            1119,
+            824,
+            755,
+            724,
+            830,
+            906,
+            885,
+            728,
+            599
+          ],
+          "n": 21836,
+          "persistent_error_count": 599,
+          "persistent_error_positive": 134
+        }
+      ],
+      "source": "PTB-XL"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/609125d6032d9e5b6168c1d9a457acecf3cc1833fa28927b5b55e4b298e24668.json",
+    "result": {
+      "checkpoints": [
+        "643f3d24b5462d7502e45d8a0c041eb4d72c1c72d8e063833f0293eb7c978688",
+        "be80ec4390a3a3ed5208bc260ef36cb18e3dbbe980f9673036fd5af0666b90c8",
+        "d4e2991f571d1c476d91f9a5831a79dfbde8f4ce60ad0cb69be56cc74b37b92f",
+        "6e8619df3a2f0db2e4f6dac868aeee827f0b05298d45378cd74b13cae66ef597",
+        "faa34877b1783273df5db2f00e296a0aa6cb781de8de6578ee39067ed3ebd7b5",
+        "f3a7fba304d25df88116ba4dfdcc172d324d28e3a31d58fd13ae3a27f4632b83",
+        "86338b18e2ca029f776756bfc2219a97282681ad15e229a6fb1504f1e640acf4",
+        "82763e1721adec2492317954d3db729b1e13764de771efc3be40ab768c44e193"
+      ],
+      "lead": 4,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            2117,
+            906,
+            1889,
+            728,
+            600,
+            408,
+            612,
+            729,
+            2340
+          ],
+          "n": 10329,
+          "persistent_error_count": 2340,
+          "persistent_error_positive": 14
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            7457,
+            1245,
+            860,
+            285,
+            177,
+            118,
+            87,
+            49,
+            51
+          ],
+          "n": 10329,
+          "persistent_error_count": 51,
+          "persistent_error_positive": 36
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8533,
+            604,
+            534,
+            217,
+            167,
+            90,
+            94,
+            48,
+            42
+          ],
+          "n": 10329,
+          "persistent_error_count": 42,
+          "persistent_error_positive": 28
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            4089,
+            1317,
+            1020,
+            764,
+            808,
+            665,
+            602,
+            525,
+            539
+          ],
+          "n": 10329,
+          "persistent_error_count": 539,
+          "persistent_error_positive": 451
+        }
+      ],
+      "source": "Georgia"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/63fbd18139b81ce907d70ebf9e5d8d65e391d5cb51ea2660992b75969ad69ae6.json",
+    "result": {
+      "checkpoints": [
+        "643f3d24b5462d7502e45d8a0c041eb4d72c1c72d8e063833f0293eb7c978688",
+        "be80ec4390a3a3ed5208bc260ef36cb18e3dbbe980f9673036fd5af0666b90c8",
+        "d4e2991f571d1c476d91f9a5831a79dfbde8f4ce60ad0cb69be56cc74b37b92f",
+        "6e8619df3a2f0db2e4f6dac868aeee827f0b05298d45378cd74b13cae66ef597",
+        "faa34877b1783273df5db2f00e296a0aa6cb781de8de6578ee39067ed3ebd7b5",
+        "f3a7fba304d25df88116ba4dfdcc172d324d28e3a31d58fd13ae3a27f4632b83",
+        "86338b18e2ca029f776756bfc2219a97282681ad15e229a6fb1504f1e640acf4",
+        "82763e1721adec2492317954d3db729b1e13764de771efc3be40ab768c44e193"
+      ],
+      "lead": 2,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            2202,
+            876,
+            1465,
+            924,
+            1003,
+            525,
+            751,
+            750,
+            1833
+          ],
+          "n": 10329,
+          "persistent_error_count": 1833,
+          "persistent_error_positive": 13
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            6768,
+            1360,
+            1261,
+            413,
+            223,
+            135,
+            80,
+            37,
+            52
+          ],
+          "n": 10329,
+          "persistent_error_count": 52,
+          "persistent_error_positive": 22
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            5670,
+            3010,
+            874,
+            297,
+            212,
+            129,
+            66,
+            33,
+            38
+          ],
+          "n": 10329,
+          "persistent_error_count": 38,
+          "persistent_error_positive": 25
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            190,
+            3670,
+            1856,
+            1194,
+            779,
+            742,
+            774,
+            863,
+            261
+          ],
+          "n": 10329,
+          "persistent_error_count": 261,
+          "persistent_error_positive": 5
+        }
+      ],
+      "source": "Georgia"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/71f5036a06aa39b8b206e6d27d867298a425e98a17dd2a7c3fd60158975f44cb.json",
+    "result": {
+      "checkpoints": [
+        "36b0cbfa82c3bb654d853cb29dcda9fc29c10d6f784da2849793f750f982b05e",
+        "ddda03714af0fa1532413a303d291439357ef384f66639c8a8f9e3b5d237da62",
+        "773739f0b38180015ee380bd98b9a47133a9349fe9024b0d994a871e2611eb58",
+        "f0f89fe7de3e7172fd423de3a001eeaa64e60980df7dfe70c2e5c1448724f4ab",
+        "b7e8e5d0b071672586702979ed0ebf933989ddab92b553d9f0ae5326019e9e67",
+        "28cce7fcbba08b76a25b98a50443cc788ce8a7154f4f156b6c8a5ab8b4f4f843",
+        "3a570aee9ba9975b8932417e6533e496c49cbbdd2437c178b4fca6d47f497461",
+        "d410b03384cd3939ce51cc46d5a8d8baf50af3157c75ef9113cb9ead8923d8fc"
+      ],
+      "lead": 6,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            4082,
+            2958,
+            2413,
+            400,
+            176,
+            90,
+            51,
+            40,
+            22
+          ],
+          "n": 10232,
+          "persistent_error_count": 22,
+          "persistent_error_positive": 22
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            7491,
+            1432,
+            881,
+            225,
+            108,
+            48,
+            19,
+            18,
+            10
+          ],
+          "n": 10232,
+          "persistent_error_count": 10,
+          "persistent_error_positive": 1
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8323,
+            575,
+            568,
+            371,
+            210,
+            99,
+            51,
+            15,
+            20
+          ],
+          "n": 10232,
+          "persistent_error_count": 20,
+          "persistent_error_positive": 10
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            3138,
+            2971,
+            1529,
+            735,
+            507,
+            409,
+            368,
+            350,
+            225
+          ],
+          "n": 10232,
+          "persistent_error_count": 225,
+          "persistent_error_positive": 88
+        }
+      ],
+      "source": "Chapman-Shaoxing"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/837f60cb715cc5ef7884f2d204c2fdbac84a7e41cf064df33a34d72bcb8d6913.json",
+    "result": {
+      "checkpoints": [
+        "643f3d24b5462d7502e45d8a0c041eb4d72c1c72d8e063833f0293eb7c978688",
+        "be80ec4390a3a3ed5208bc260ef36cb18e3dbbe980f9673036fd5af0666b90c8",
+        "d4e2991f571d1c476d91f9a5831a79dfbde8f4ce60ad0cb69be56cc74b37b92f",
+        "6e8619df3a2f0db2e4f6dac868aeee827f0b05298d45378cd74b13cae66ef597",
+        "faa34877b1783273df5db2f00e296a0aa6cb781de8de6578ee39067ed3ebd7b5",
+        "f3a7fba304d25df88116ba4dfdcc172d324d28e3a31d58fd13ae3a27f4632b83",
+        "86338b18e2ca029f776756bfc2219a97282681ad15e229a6fb1504f1e640acf4",
+        "82763e1721adec2492317954d3db729b1e13764de771efc3be40ab768c44e193"
+      ],
+      "lead": 6,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            2478,
+            977,
+            1877,
+            601,
+            511,
+            433,
+            678,
+            774,
+            2000
+          ],
+          "n": 10329,
+          "persistent_error_count": 2000,
+          "persistent_error_positive": 21
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            7181,
+            1196,
+            1055,
+            343,
+            240,
+            111,
+            90,
+            56,
+            57
+          ],
+          "n": 10329,
+          "persistent_error_count": 57,
+          "persistent_error_positive": 24
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8317,
+            690,
+            647,
+            244,
+            164,
+            96,
+            90,
+            40,
+            41
+          ],
+          "n": 10329,
+          "persistent_error_count": 41,
+          "persistent_error_positive": 30
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            2707,
+            1794,
+            1562,
+            870,
+            794,
+            721,
+            777,
+            621,
+            483
+          ],
+          "n": 10329,
+          "persistent_error_count": 483,
+          "persistent_error_positive": 272
+        }
+      ],
+      "source": "Georgia"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/91e721441291503a97fb6e1a135dabdb09226577e37b7229a5aa14dea901abde.json",
+    "result": {
+      "checkpoints": [
+        "643f3d24b5462d7502e45d8a0c041eb4d72c1c72d8e063833f0293eb7c978688",
+        "be80ec4390a3a3ed5208bc260ef36cb18e3dbbe980f9673036fd5af0666b90c8",
+        "d4e2991f571d1c476d91f9a5831a79dfbde8f4ce60ad0cb69be56cc74b37b92f",
+        "6e8619df3a2f0db2e4f6dac868aeee827f0b05298d45378cd74b13cae66ef597",
+        "faa34877b1783273df5db2f00e296a0aa6cb781de8de6578ee39067ed3ebd7b5",
+        "f3a7fba304d25df88116ba4dfdcc172d324d28e3a31d58fd13ae3a27f4632b83",
+        "86338b18e2ca029f776756bfc2219a97282681ad15e229a6fb1504f1e640acf4",
+        "82763e1721adec2492317954d3db729b1e13764de771efc3be40ab768c44e193"
+      ],
+      "lead": 12,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            3824,
+            880,
+            680,
+            489,
+            441,
+            397,
+            525,
+            773,
+            2320
+          ],
+          "n": 10329,
+          "persistent_error_count": 2320,
+          "persistent_error_positive": 22
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            8466,
+            790,
+            415,
+            232,
+            142,
+            102,
+            61,
+            56,
+            65
+          ],
+          "n": 10329,
+          "persistent_error_count": 65,
+          "persistent_error_positive": 39
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8916,
+            470,
+            342,
+            192,
+            138,
+            79,
+            60,
+            58,
+            74
+          ],
+          "n": 10329,
+          "persistent_error_count": 74,
+          "persistent_error_positive": 44
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            5535,
+            759,
+            548,
+            488,
+            434,
+            432,
+            480,
+            585,
+            1068
+          ],
+          "n": 10329,
+          "persistent_error_count": 1068,
+          "persistent_error_positive": 473
+        }
+      ],
+      "source": "Georgia"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/a3f38bbef3b095e6d604c215592023c7c0b03af41ab76c776d9a89f26076ac81.json",
+    "result": {
+      "checkpoints": [
+        "e6477779c210fa998b9f0b275347c89d2205077eb057fd30f8a4e83ec963b6c5",
+        "3eb038148f9a6643224a818fa91b118ad1b63ee98c8bbcf2c06a3ce03ce1adc8",
+        "88660a030a3fe22416b274afcec12ce9715e543ffb367eac8c34451d394c1452",
+        "c4b674af7bd66ebe415454572a8fcc7c9d11e4c7f8bd0fa78de006bb213f29aa",
+        "ea618881f44b62823494b9cbd1763d40dd0e7cceaeaafc3868ed8752515414e0",
+        "8a2382edd2980366b39dec0d0305055d4ba5e591bbe4be99564a2f32713c7da7",
+        "f49b01a449d19c6ea2475ed0a738704e2b8861fbf5bc528d071009cfeda94c5f",
+        "895bc98b75e6256f8230dd0ca3edddc441644213fd94197c24fd2a5a3033b435",
+        "e001ff1c2b69e0a357f465a63803bd8872f3bb5c6bd0d62f6bd82ed444be4c3c",
+        "9e32c8cb9a672b7a11c32928c5b38a51462c09045bef56888e643bac22d74c19",
+        "a74b9ce38b9d5f128f5e1bf6bb857ec4a46ba912ac042591f4067d4ed45a2ddf",
+        "e9bd68a619085dbf781a8f2eebf8cb2b4654ff36861f6acc1249c5a50b39c932"
+      ],
+      "lead": 4,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            4472,
+            2545,
+            2131,
+            2189,
+            1031,
+            925,
+            1022,
+            870,
+            983,
+            1064,
+            1112,
+            1301,
+            2191
+          ],
+          "n": 21836,
+          "persistent_error_count": 2191,
+          "persistent_error_positive": 2169
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            11686,
+            4150,
+            1784,
+            635,
+            219,
+            166,
+            179,
+            149,
+            193,
+            278,
+            437,
+            718,
+            1242
+          ],
+          "n": 21836,
+          "persistent_error_count": 1242,
+          "persistent_error_positive": 5
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            18744,
+            1432,
+            592,
+            437,
+            189,
+            127,
+            68,
+            62,
+            38,
+            22,
+            32,
+            38,
+            55
+          ],
+          "n": 21836,
+          "persistent_error_count": 55,
+          "persistent_error_positive": 13
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            9707,
+            3302,
+            1586,
+            979,
+            678,
+            606,
+            554,
+            559,
+            661,
+            755,
+            840,
+            895,
+            714
+          ],
+          "n": 21836,
+          "persistent_error_count": 714,
+          "persistent_error_positive": 315
+        }
+      ],
+      "source": "PTB-XL"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/a63e12b0ca9568623594eae6bf1949765180f22a4df9dda9455c0a40813a6aed.json",
+    "result": {
+      "checkpoints": [
+        "36b0cbfa82c3bb654d853cb29dcda9fc29c10d6f784da2849793f750f982b05e",
+        "ddda03714af0fa1532413a303d291439357ef384f66639c8a8f9e3b5d237da62",
+        "773739f0b38180015ee380bd98b9a47133a9349fe9024b0d994a871e2611eb58",
+        "f0f89fe7de3e7172fd423de3a001eeaa64e60980df7dfe70c2e5c1448724f4ab",
+        "b7e8e5d0b071672586702979ed0ebf933989ddab92b553d9f0ae5326019e9e67",
+        "28cce7fcbba08b76a25b98a50443cc788ce8a7154f4f156b6c8a5ab8b4f4f843",
+        "3a570aee9ba9975b8932417e6533e496c49cbbdd2437c178b4fca6d47f497461",
+        "d410b03384cd3939ce51cc46d5a8d8baf50af3157c75ef9113cb9ead8923d8fc"
+      ],
+      "lead": 12,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            8322,
+            1157,
+            356,
+            121,
+            84,
+            50,
+            49,
+            54,
+            39
+          ],
+          "n": 10232,
+          "persistent_error_count": 39,
+          "persistent_error_positive": 38
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            8888,
+            844,
+            267,
+            105,
+            57,
+            25,
+            27,
+            10,
+            9
+          ],
+          "n": 10232,
+          "persistent_error_count": 9,
+          "persistent_error_positive": 1
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            9034,
+            620,
+            259,
+            135,
+            80,
+            35,
+            35,
+            20,
+            14
+          ],
+          "n": 10232,
+          "persistent_error_count": 14,
+          "persistent_error_positive": 8
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            7261,
+            783,
+            422,
+            303,
+            289,
+            214,
+            241,
+            261,
+            458
+          ],
+          "n": 10232,
+          "persistent_error_count": 458,
+          "persistent_error_positive": 187
+        }
+      ],
+      "source": "Chapman-Shaoxing"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/b0532034775ff7bad1519a7ae5186ccc263c5a1961946478b5d235775cd890f0.json",
+    "result": {
+      "checkpoints": [
+        "e6477779c210fa998b9f0b275347c89d2205077eb057fd30f8a4e83ec963b6c5",
+        "3eb038148f9a6643224a818fa91b118ad1b63ee98c8bbcf2c06a3ce03ce1adc8",
+        "88660a030a3fe22416b274afcec12ce9715e543ffb367eac8c34451d394c1452",
+        "c4b674af7bd66ebe415454572a8fcc7c9d11e4c7f8bd0fa78de006bb213f29aa",
+        "ea618881f44b62823494b9cbd1763d40dd0e7cceaeaafc3868ed8752515414e0",
+        "8a2382edd2980366b39dec0d0305055d4ba5e591bbe4be99564a2f32713c7da7",
+        "f49b01a449d19c6ea2475ed0a738704e2b8861fbf5bc528d071009cfeda94c5f",
+        "895bc98b75e6256f8230dd0ca3edddc441644213fd94197c24fd2a5a3033b435",
+        "e001ff1c2b69e0a357f465a63803bd8872f3bb5c6bd0d62f6bd82ed444be4c3c",
+        "9e32c8cb9a672b7a11c32928c5b38a51462c09045bef56888e643bac22d74c19",
+        "a74b9ce38b9d5f128f5e1bf6bb857ec4a46ba912ac042591f4067d4ed45a2ddf",
+        "e9bd68a619085dbf781a8f2eebf8cb2b4654ff36861f6acc1249c5a50b39c932"
+      ],
+      "lead": 3,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            4482,
+            2167,
+            1725,
+            2750,
+            1139,
+            991,
+            1197,
+            959,
+            1020,
+            1228,
+            939,
+            1098,
+            2141
+          ],
+          "n": 21836,
+          "persistent_error_count": 2141,
+          "persistent_error_positive": 2117
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            11812,
+            3813,
+            1864,
+            685,
+            252,
+            186,
+            167,
+            164,
+            182,
+            291,
+            450,
+            704,
+            1266
+          ],
+          "n": 21836,
+          "persistent_error_count": 1266,
+          "persistent_error_positive": 4
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            18700,
+            1391,
+            658,
+            442,
+            195,
+            135,
+            78,
+            51,
+            34,
+            27,
+            42,
+            35,
+            48
+          ],
+          "n": 21836,
+          "persistent_error_count": 48,
+          "persistent_error_positive": 7
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            9943,
+            3318,
+            1464,
+            953,
+            645,
+            603,
+            585,
+            565,
+            668,
+            728,
+            810,
+            885,
+            669
+          ],
+          "n": 21836,
+          "persistent_error_count": 669,
+          "persistent_error_positive": 342
+        }
+      ],
+      "source": "PTB-XL"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/b21cfdf85832b3e4d7488b3c229bb87df27c237110eddbfe1f1a5f526d4aa235.json",
+    "result": {
+      "checkpoints": [
+        "e6477779c210fa998b9f0b275347c89d2205077eb057fd30f8a4e83ec963b6c5",
+        "3eb038148f9a6643224a818fa91b118ad1b63ee98c8bbcf2c06a3ce03ce1adc8",
+        "88660a030a3fe22416b274afcec12ce9715e543ffb367eac8c34451d394c1452",
+        "c4b674af7bd66ebe415454572a8fcc7c9d11e4c7f8bd0fa78de006bb213f29aa",
+        "ea618881f44b62823494b9cbd1763d40dd0e7cceaeaafc3868ed8752515414e0",
+        "8a2382edd2980366b39dec0d0305055d4ba5e591bbe4be99564a2f32713c7da7",
+        "f49b01a449d19c6ea2475ed0a738704e2b8861fbf5bc528d071009cfeda94c5f",
+        "895bc98b75e6256f8230dd0ca3edddc441644213fd94197c24fd2a5a3033b435",
+        "e001ff1c2b69e0a357f465a63803bd8872f3bb5c6bd0d62f6bd82ed444be4c3c",
+        "9e32c8cb9a672b7a11c32928c5b38a51462c09045bef56888e643bac22d74c19",
+        "a74b9ce38b9d5f128f5e1bf6bb857ec4a46ba912ac042591f4067d4ed45a2ddf",
+        "e9bd68a619085dbf781a8f2eebf8cb2b4654ff36861f6acc1249c5a50b39c932"
+      ],
+      "lead": 6,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            5707,
+            2208,
+            1640,
+            1275,
+            869,
+            741,
+            750,
+            726,
+            676,
+            932,
+            1046,
+            1434,
+            3832
+          ],
+          "n": 21836,
+          "persistent_error_count": 3832,
+          "persistent_error_positive": 3822
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            13063,
+            2701,
+            1476,
+            920,
+            284,
+            208,
+            170,
+            140,
+            196,
+            341,
+            497,
+            707,
+            1133
+          ],
+          "n": 21836,
+          "persistent_error_count": 1133,
+          "persistent_error_positive": 7
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            18378,
+            1289,
+            776,
+            623,
+            223,
+            178,
+            112,
+            58,
+            42,
+            30,
+            37,
+            34,
+            56
+          ],
+          "n": 21836,
+          "persistent_error_count": 56,
+          "persistent_error_positive": 12
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            10000,
+            2483,
+            1495,
+            1021,
+            776,
+            672,
+            538,
+            588,
+            609,
+            684,
+            856,
+            993,
+            1121
+          ],
+          "n": 21836,
+          "persistent_error_count": 1121,
+          "persistent_error_positive": 378
+        }
+      ],
+      "source": "PTB-XL"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/b93b928fc03274a721170163aab30f733624b5d059cb552cfed872a548582575.json",
+    "result": {
+      "checkpoints": [
+        "36b0cbfa82c3bb654d853cb29dcda9fc29c10d6f784da2849793f750f982b05e",
+        "ddda03714af0fa1532413a303d291439357ef384f66639c8a8f9e3b5d237da62",
+        "773739f0b38180015ee380bd98b9a47133a9349fe9024b0d994a871e2611eb58",
+        "f0f89fe7de3e7172fd423de3a001eeaa64e60980df7dfe70c2e5c1448724f4ab",
+        "b7e8e5d0b071672586702979ed0ebf933989ddab92b553d9f0ae5326019e9e67",
+        "28cce7fcbba08b76a25b98a50443cc788ce8a7154f4f156b6c8a5ab8b4f4f843",
+        "3a570aee9ba9975b8932417e6533e496c49cbbdd2437c178b4fca6d47f497461",
+        "d410b03384cd3939ce51cc46d5a8d8baf50af3157c75ef9113cb9ead8923d8fc"
+      ],
+      "lead": 3,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            4909,
+            2026,
+            2706,
+            295,
+            118,
+            63,
+            61,
+            33,
+            21
+          ],
+          "n": 10232,
+          "persistent_error_count": 21,
+          "persistent_error_positive": 19
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            7562,
+            1562,
+            824,
+            148,
+            62,
+            35,
+            22,
+            12,
+            5
+          ],
+          "n": 10232,
+          "persistent_error_count": 5,
+          "persistent_error_positive": 2
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8154,
+            648,
+            779,
+            283,
+            206,
+            90,
+            35,
+            24,
+            13
+          ],
+          "n": 10232,
+          "persistent_error_count": 13,
+          "persistent_error_positive": 7
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            3110,
+            2629,
+            1616,
+            995,
+            504,
+            441,
+            360,
+            329,
+            248
+          ],
+          "n": 10232,
+          "persistent_error_count": 248,
+          "persistent_error_positive": 71
+        }
+      ],
+      "source": "Chapman-Shaoxing"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/bf930ee47a5da524699c5083a298ae52d61eae1d08be2f442684d9543aaef5a3.json",
+    "result": {
+      "checkpoints": [
+        "36b0cbfa82c3bb654d853cb29dcda9fc29c10d6f784da2849793f750f982b05e",
+        "ddda03714af0fa1532413a303d291439357ef384f66639c8a8f9e3b5d237da62",
+        "773739f0b38180015ee380bd98b9a47133a9349fe9024b0d994a871e2611eb58",
+        "f0f89fe7de3e7172fd423de3a001eeaa64e60980df7dfe70c2e5c1448724f4ab",
+        "b7e8e5d0b071672586702979ed0ebf933989ddab92b553d9f0ae5326019e9e67",
+        "28cce7fcbba08b76a25b98a50443cc788ce8a7154f4f156b6c8a5ab8b4f4f843",
+        "3a570aee9ba9975b8932417e6533e496c49cbbdd2437c178b4fca6d47f497461",
+        "d410b03384cd3939ce51cc46d5a8d8baf50af3157c75ef9113cb9ead8923d8fc"
+      ],
+      "lead": 2,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            3569,
+            2016,
+            3412,
+            701,
+            318,
+            89,
+            63,
+            36,
+            28
+          ],
+          "n": 10232,
+          "persistent_error_count": 28,
+          "persistent_error_positive": 27
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            6819,
+            1679,
+            1279,
+            252,
+            127,
+            38,
+            17,
+            13,
+            8
+          ],
+          "n": 10232,
+          "persistent_error_count": 8,
+          "persistent_error_positive": 3
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            7857,
+            973,
+            576,
+            292,
+            318,
+            120,
+            51,
+            27,
+            18
+          ],
+          "n": 10232,
+          "persistent_error_count": 18,
+          "persistent_error_positive": 9
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            2255,
+            3287,
+            2027,
+            915,
+            511,
+            384,
+            406,
+            312,
+            135
+          ],
+          "n": 10232,
+          "persistent_error_count": 135,
+          "persistent_error_positive": 70
+        }
+      ],
+      "source": "Chapman-Shaoxing"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/d79f22bf0096e760ec7558d547fc936b907abb49b8ab8dd07a99a7331f8cb454.json",
+    "result": {
+      "checkpoints": [
+        "e6477779c210fa998b9f0b275347c89d2205077eb057fd30f8a4e83ec963b6c5",
+        "3eb038148f9a6643224a818fa91b118ad1b63ee98c8bbcf2c06a3ce03ce1adc8",
+        "88660a030a3fe22416b274afcec12ce9715e543ffb367eac8c34451d394c1452",
+        "c4b674af7bd66ebe415454572a8fcc7c9d11e4c7f8bd0fa78de006bb213f29aa",
+        "ea618881f44b62823494b9cbd1763d40dd0e7cceaeaafc3868ed8752515414e0",
+        "8a2382edd2980366b39dec0d0305055d4ba5e591bbe4be99564a2f32713c7da7",
+        "f49b01a449d19c6ea2475ed0a738704e2b8861fbf5bc528d071009cfeda94c5f",
+        "895bc98b75e6256f8230dd0ca3edddc441644213fd94197c24fd2a5a3033b435",
+        "e001ff1c2b69e0a357f465a63803bd8872f3bb5c6bd0d62f6bd82ed444be4c3c",
+        "9e32c8cb9a672b7a11c32928c5b38a51462c09045bef56888e643bac22d74c19",
+        "a74b9ce38b9d5f128f5e1bf6bb857ec4a46ba912ac042591f4067d4ed45a2ddf",
+        "e9bd68a619085dbf781a8f2eebf8cb2b4654ff36861f6acc1249c5a50b39c932"
+      ],
+      "lead": 12,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            7277,
+            1635,
+            1148,
+            915,
+            713,
+            672,
+            778,
+            680,
+            632,
+            723,
+            905,
+            1210,
+            4548
+          ],
+          "n": 21836,
+          "persistent_error_count": 4548,
+          "persistent_error_positive": 4529
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            15413,
+            1599,
+            778,
+            407,
+            215,
+            145,
+            170,
+            116,
+            142,
+            187,
+            299,
+            479,
+            1886
+          ],
+          "n": 21836,
+          "persistent_error_count": 1886,
+          "persistent_error_positive": 6
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            19941,
+            699,
+            364,
+            226,
+            164,
+            109,
+            73,
+            47,
+            42,
+            40,
+            28,
+            34,
+            69
+          ],
+          "n": 21836,
+          "persistent_error_count": 69,
+          "persistent_error_positive": 19
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            14024,
+            973,
+            585,
+            482,
+            423,
+            402,
+            415,
+            377,
+            409,
+            455,
+            526,
+            714,
+            2051
+          ],
+          "n": 21836,
+          "persistent_error_count": 2051,
+          "persistent_error_positive": 817
+        }
+      ],
+      "source": "PTB-XL"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/e3aa4d2ec4008adc88c43fe06835d35a38d382b2cb5c5f22af0cde729af4af35.json",
+    "result": {
+      "checkpoints": [
+        "36b0cbfa82c3bb654d853cb29dcda9fc29c10d6f784da2849793f750f982b05e",
+        "ddda03714af0fa1532413a303d291439357ef384f66639c8a8f9e3b5d237da62",
+        "773739f0b38180015ee380bd98b9a47133a9349fe9024b0d994a871e2611eb58",
+        "f0f89fe7de3e7172fd423de3a001eeaa64e60980df7dfe70c2e5c1448724f4ab",
+        "b7e8e5d0b071672586702979ed0ebf933989ddab92b553d9f0ae5326019e9e67",
+        "28cce7fcbba08b76a25b98a50443cc788ce8a7154f4f156b6c8a5ab8b4f4f843",
+        "3a570aee9ba9975b8932417e6533e496c49cbbdd2437c178b4fca6d47f497461",
+        "d410b03384cd3939ce51cc46d5a8d8baf50af3157c75ef9113cb9ead8923d8fc"
+      ],
+      "lead": 4,
+      "n_runs": 8,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            5263,
+            1932,
+            2428,
+            312,
+            119,
+            63,
+            56,
+            32,
+            27
+          ],
+          "n": 10232,
+          "persistent_error_count": 27,
+          "persistent_error_positive": 25
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            7815,
+            1466,
+            682,
+            134,
+            53,
+            44,
+            25,
+            9,
+            4
+          ],
+          "n": 10232,
+          "persistent_error_count": 4,
+          "persistent_error_positive": 1
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            8136,
+            661,
+            839,
+            257,
+            177,
+            81,
+            45,
+            24,
+            12
+          ],
+          "n": 10232,
+          "persistent_error_count": 12,
+          "persistent_error_positive": 8
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            3295,
+            2635,
+            1526,
+            910,
+            512,
+            408,
+            377,
+            309,
+            260
+          ],
+          "n": 10232,
+          "persistent_error_count": 260,
+          "persistent_error_positive": 81
+        }
+      ],
+      "source": "Chapman-Shaoxing"
+    }
+  },
+  {
+    "object": "extensions/cpu_diagnostics_v14/items/persistent_errors/ed16ac33f33d39db8997d00bea8a166937a76dec75ef4563f4a37071ecdb8567.json",
+    "result": {
+      "checkpoints": [
+        "fee5a0ae936cfdbdbc7502f4cf8fb873913cba0a35d2a165f698e2eb18741e05",
+        "cd5c71939ac44a7eee1784b797857ef7618b2af795a5fa1ba6d338304a3e6f67",
+        "3c7416364357b723a3635a770b6667d7ca0e13b3e43221c00b035dd03c496c5f",
+        "9821ad8ed0cb6c14f3a0d1e8f6876c1e334bbe109a73cb94b147915cadac1f0e",
+        "0d7ad3141db7c8ab91163d60899fdaf16a0dddecd48aaa07eeb5d0096f4b2dfc",
+        "5c7f16d681c89dcf1e77f3a808ba2ca57f8cace304e7679f3ff4904bf66b79d1",
+        "eba76fd2343eeb903cffb56181ac1a2f03c5df240980f7b93b73b41dab302db2",
+        "14a880825d6b2aae954e78e5d80e472ea2ecb2f47354280b20d62b675c040974",
+        "5e8fd34985d1a5c4574a0b6d90597cd9343e141e631bdbb9e575d79e818ab16b",
+        "7bab9d58a2e0b6361262c14d66790ddd62a597db491a55e64ae4dc2eebebeb9a",
+        "27235b0f8a119fbbcdf3dd1e6dc1c6d35f49efdd82b34b2b40c9169e06e5a987",
+        "6fbd3c1675661ccd4d12597e46a17de18a1f2eba24a479e3115282c80012f704"
+      ],
+      "lead": 3,
+      "n_runs": 12,
+      "note": "Aggregate only; no individual patient or record IDs exported.",
+      "rows": [
+        {
+          "diagnosis": "y_NSR",
+          "error_count_distribution": [
+            13047,
+            4747,
+            3415,
+            7271,
+            1519,
+            866,
+            557,
+            391,
+            286,
+            341,
+            204,
+            213,
+            399
+          ],
+          "n": 33256,
+          "persistent_error_count": 399,
+          "persistent_error_positive": 72
+        },
+        {
+          "diagnosis": "y_SB",
+          "error_count_distribution": [
+            21259,
+            4096,
+            2876,
+            2334,
+            939,
+            545,
+            375,
+            243,
+            190,
+            141,
+            86,
+            80,
+            92
+          ],
+          "n": 33256,
+          "persistent_error_count": 92,
+          "persistent_error_positive": 25
+        },
+        {
+          "diagnosis": "y_STach",
+          "error_count_distribution": [
+            27674,
+            1550,
+            1092,
+            1513,
+            452,
+            309,
+            234,
+            102,
+            107,
+            74,
+            39,
+            33,
+            77
+          ],
+          "n": 33256,
+          "persistent_error_count": 77,
+          "persistent_error_positive": 70
+        },
+        {
+          "diagnosis": "y_TAb",
+          "error_count_distribution": [
+            8971,
+            5617,
+            4463,
+            3299,
+            2345,
+            1521,
+            1110,
+            935,
+            814,
+            847,
+            854,
+            956,
+            1524
+          ],
+          "n": 33256,
+          "persistent_error_count": 1524,
+          "persistent_error_positive": 199
+        }
+      ],
+      "source": "Ningbo"
+    }
+  }
+]

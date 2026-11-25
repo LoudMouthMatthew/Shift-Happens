@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "experiment": "transformer_structured_georgia",
+  "repository_sha": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+  "holdout": "Georgia",
+  "architecture": "transformer",
+  "strategy": "structured_lead_dropout",
+  "augmentation_seed": 2026,
+  "completed_utc": "2026-11-22T06:17:25.674189+00:00"
+}

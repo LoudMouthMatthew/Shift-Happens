@@ -1,0 +1,8 @@
+{
+  "experiment": "rescnn_structured_chapmanshaoxing",
+  "status": "complete",
+  "completed_utc": "2026-11-24T00:23:59.806874+00:00",
+  "gpu": "NVIDIA L4",
+  "git_commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+  "resume_epoch": 0
+}

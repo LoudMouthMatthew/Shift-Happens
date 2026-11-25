@@ -1,0 +1,1120 @@
+[
+  {
+    "snapshot": "20261123T145023Z_ca1cdc358b",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T145023Z_ca1cdc358b/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "ca1cdc358bb676cefa858a42ea1fae5c051b2eefd00c78f0008d44b0bc431bef",
+      "completed_utc": "2026-11-23T14:50:23+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T14:50:23+00:00",
+        "bootstrap_comparisons": 253,
+        "new_lead_v8": 13,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2530,
+        "cross_seed_identities": 1090,
+        "lead_interaction_rows": 52,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T150125Z_9ce4da6117",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T150125Z_9ce4da6117/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "9ce4da61174f60bcebb37d4e45458ff7819e6e6367ffe44d4e9cbc5a77b7408b",
+      "completed_utc": "2026-11-23T15:01:25+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T15:01:25+00:00",
+        "bootstrap_comparisons": 258,
+        "new_lead_v8": 18,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2580,
+        "cross_seed_identities": 1140,
+        "lead_interaction_rows": 58,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T151221Z_b75ecffe8a",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T151221Z_b75ecffe8a/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "b75ecffe8a444722b6ce1e2da612d0cba93ea83c0acde9873bf6a8b1f64fd024",
+      "completed_utc": "2026-11-23T15:12:21+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T15:12:21+00:00",
+        "bootstrap_comparisons": 262,
+        "new_lead_v8": 22,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2620,
+        "cross_seed_identities": 1180,
+        "lead_interaction_rows": 60,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T152312Z_4f09f8a482",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T152312Z_4f09f8a482/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "4f09f8a4823e585afe1a4e3cb578572dde3b6f41ff26f285cee3f94bc8f1c51f",
+      "completed_utc": "2026-11-23T15:23:12+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T15:23:12+00:00",
+        "bootstrap_comparisons": 266,
+        "new_lead_v8": 26,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2660,
+        "cross_seed_identities": 1220,
+        "lead_interaction_rows": 64,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T153408Z_661b0777df",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T153408Z_661b0777df/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "661b0777dfb87e74883980b43635b409e8df8a3298f9f833bb79eca57869191f",
+      "completed_utc": "2026-11-23T15:34:08+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T15:34:07+00:00",
+        "bootstrap_comparisons": 271,
+        "new_lead_v8": 31,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2710,
+        "cross_seed_identities": 1270,
+        "lead_interaction_rows": 70,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T154512Z_6299678fa2",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T154512Z_6299678fa2/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "6299678fa262e72087045fba0400429abd55b635c9b759704e13e671761d2f64",
+      "completed_utc": "2026-11-23T15:45:12+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T15:45:12+00:00",
+        "bootstrap_comparisons": 275,
+        "new_lead_v8": 35,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2750,
+        "cross_seed_identities": 1310,
+        "lead_interaction_rows": 74,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T155609Z_e3ad1547ad",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T155609Z_e3ad1547ad/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "e3ad1547adee8db20126b080e5904d0ab134ea14004dae42cd2ed76e5b1a21a7",
+      "completed_utc": "2026-11-23T15:56:09+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T15:56:09+00:00",
+        "bootstrap_comparisons": 277,
+        "new_lead_v8": 37,
+        "gpu_evaluations": 14,
+        "gpu_evaluations_with_complete_marker": 10,
+        "baseline_data_available": true,
+        "metric_rows": 2770,
+        "cross_seed_identities": 1330,
+        "lead_interaction_rows": 76,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T160708Z_cfd17a738a",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T160708Z_cfd17a738a/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "cfd17a738a36b72f3a63bdc77206a188d253eb0479068f083c0a45b3cb8ae688",
+      "completed_utc": "2026-11-23T16:07:08+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T16:07:08+00:00",
+        "bootstrap_comparisons": 279,
+        "new_lead_v8": 39,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2790,
+        "cross_seed_identities": 1350,
+        "lead_interaction_rows": 76,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T161806Z_5a5e65db44",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T161806Z_5a5e65db44/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "5a5e65db44752131f54d8b8a1d3b1221d4c35caea6010b300f96162324f16a54",
+      "completed_utc": "2026-11-23T16:18:06+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T16:18:06+00:00",
+        "bootstrap_comparisons": 281,
+        "new_lead_v8": 41,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2810,
+        "cross_seed_identities": 1370,
+        "lead_interaction_rows": 80,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T162904Z_b76f3d01ea",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T162904Z_b76f3d01ea/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "b76f3d01ea31d5c875a34e9213ce6a4358bb6ff37672697691896b73de52b7ea",
+      "completed_utc": "2026-11-23T16:29:04+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T16:29:04+00:00",
+        "bootstrap_comparisons": 282,
+        "new_lead_v8": 42,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2820,
+        "cross_seed_identities": 1380,
+        "lead_interaction_rows": 82,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T164006Z_8a760470cd",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T164006Z_8a760470cd/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "8a760470cd016970eee2d1627fd8e2ac35faadb99fbc83caeac19e988b1e94e3",
+      "completed_utc": "2026-11-23T16:40:06+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T16:40:06+00:00",
+        "bootstrap_comparisons": 284,
+        "new_lead_v8": 44,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2840,
+        "cross_seed_identities": 1400,
+        "lead_interaction_rows": 82,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T165102Z_d6bd2296c2",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T165102Z_d6bd2296c2/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "d6bd2296c2dd2c60278a729254d3786fdef4dc3f6f3a1b9dff60afb63810ab86",
+      "completed_utc": "2026-11-23T16:51:02+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T16:51:02+00:00",
+        "bootstrap_comparisons": 286,
+        "new_lead_v8": 46,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2860,
+        "cross_seed_identities": 1420,
+        "lead_interaction_rows": 84,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T170159Z_4e17b70ef8",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T170159Z_4e17b70ef8/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "4e17b70ef8beee84b91850e62985b6f192b66e556aa44a1faba05895622adfc7",
+      "completed_utc": "2026-11-23T17:01:59+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T17:01:59+00:00",
+        "bootstrap_comparisons": 288,
+        "new_lead_v8": 48,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2880,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 88,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T171256Z_8f96192a47",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T171256Z_8f96192a47/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "8f96192a4760c2beac565f970aa196e84268986485a8d8608d4e546b318e36d5",
+      "completed_utc": "2026-11-23T17:12:56+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T17:12:56+00:00",
+        "bootstrap_comparisons": 290,
+        "new_lead_v8": 50,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2900,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 88,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T172352Z_1c5f892a2b",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T172352Z_1c5f892a2b/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "1c5f892a2b4800e35415da0e91ce81725e1d3210ad4c8e22376bf0671b84a5a6",
+      "completed_utc": "2026-11-23T17:23:52+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T17:23:52+00:00",
+        "bootstrap_comparisons": 293,
+        "new_lead_v8": 53,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2930,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 92,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T173447Z_b5c68176b8",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T173447Z_b5c68176b8/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "b5c68176b8ca391de6bcec57f5762ea140168edb9769e346d1187288b4545403",
+      "completed_utc": "2026-11-23T17:34:47+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T17:34:47+00:00",
+        "bootstrap_comparisons": 295,
+        "new_lead_v8": 55,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2950,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 94,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T174547Z_c2c3dff8c2",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T174547Z_c2c3dff8c2/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "c2c3dff8c2ff2d3fda914aa0f0c519dbb735a363693887a6b440f36567a6ace3",
+      "completed_utc": "2026-11-23T17:45:47+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T17:45:47+00:00",
+        "bootstrap_comparisons": 298,
+        "new_lead_v8": 58,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 2980,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 96,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T175645Z_1de0af6180",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T175645Z_1de0af6180/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "1de0af6180e60a6a611c4d176b7317f33def4796bab64ce9c8dc0a3118f4f9f2",
+      "completed_utc": "2026-11-23T17:56:45+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T17:56:45+00:00",
+        "bootstrap_comparisons": 300,
+        "new_lead_v8": 60,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3000,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 100,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T180759Z_ad44086f7f",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T180759Z_ad44086f7f/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "ad44086f7fe23b27c0eb9a4b338255de029df711b127541443f4ac6ad3e209a2",
+      "completed_utc": "2026-11-23T18:07:59+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T18:07:59+00:00",
+        "bootstrap_comparisons": 305,
+        "new_lead_v8": 65,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3050,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 104,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T181906Z_2250d54ccb",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T181906Z_2250d54ccb/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "2250d54ccb9895f325e9f283babd60862ae52638d5af04a9733eae1bb1e2181e",
+      "completed_utc": "2026-11-23T18:19:06+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T18:19:06+00:00",
+        "bootstrap_comparisons": 309,
+        "new_lead_v8": 69,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3090,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 106,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T183014Z_121c0ad84e",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T183014Z_121c0ad84e/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "121c0ad84ef3cc34d7f9e867b550b93026637cf9017360eab30833f32904d634",
+      "completed_utc": "2026-11-23T18:30:14+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T18:30:14+00:00",
+        "bootstrap_comparisons": 314,
+        "new_lead_v8": 74,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3140,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 112,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T184131Z_203a2ce9db",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T184131Z_203a2ce9db/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "203a2ce9db86fd6892a1a25522847a0448999234d3225b1d5182c1706a27e4aa",
+      "completed_utc": "2026-11-23T18:41:31+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T18:41:31+00:00",
+        "bootstrap_comparisons": 318,
+        "new_lead_v8": 78,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3180,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 118,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T185248Z_98ca8077aa",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T185248Z_98ca8077aa/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "98ca8077aa9ccdfbaac0111670c63f0c78ba7ae6d366393e6790aaea1269ce7d",
+      "completed_utc": "2026-11-23T18:52:48+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T18:52:48+00:00",
+        "bootstrap_comparisons": 323,
+        "new_lead_v8": 83,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3230,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 122,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T190356Z_e236026531",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T190356Z_e236026531/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "e23602653151ae2b770815f67feb040b1e0171b76c0b66fdc1261f5f6868e26d",
+      "completed_utc": "2026-11-23T19:03:56+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T19:03:56+00:00",
+        "bootstrap_comparisons": 325,
+        "new_lead_v8": 85,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3250,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 124,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T191506Z_f7a6511c15",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T191506Z_f7a6511c15/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "f7a6511c15b8019765eeff2f4e1fe0773471c14cbda7725f7315b888d1d69b9a",
+      "completed_utc": "2026-11-23T19:15:06+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T19:15:06+00:00",
+        "bootstrap_comparisons": 327,
+        "new_lead_v8": 87,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3270,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 124,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T192614Z_eb04007959",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T192614Z_eb04007959/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "eb04007959386fb7b61dda083e7a03fd5b6cd8a467df5711c41eb8747e771e61",
+      "completed_utc": "2026-11-23T19:26:14+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T19:26:14+00:00",
+        "bootstrap_comparisons": 329,
+        "new_lead_v8": 89,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3290,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 128,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T193717Z_acb83a354b",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T193717Z_acb83a354b/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "acb83a354be1676a818fe3599e5539ce30b19f081ed558cba62fa5acbed3bfa2",
+      "completed_utc": "2026-11-23T19:37:17+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T19:37:17+00:00",
+        "bootstrap_comparisons": 330,
+        "new_lead_v8": 90,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3300,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 130,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T194821Z_a75aea85cb",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T194821Z_a75aea85cb/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "a75aea85cbff3a276fd05117ee7faae273f0ed40e7798b45cd244f6bd85fb7a6",
+      "completed_utc": "2026-11-23T19:48:21+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T19:48:21+00:00",
+        "bootstrap_comparisons": 332,
+        "new_lead_v8": 92,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3320,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 130,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T195922Z_4cc4669c80",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T195922Z_4cc4669c80/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "4cc4669c801c66ec7f58ed61cc920c4b12ce0324d37ac6a720be1ff1f4876f2e",
+      "completed_utc": "2026-11-23T19:59:22+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T19:59:22+00:00",
+        "bootstrap_comparisons": 334,
+        "new_lead_v8": 94,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3340,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 132,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T201031Z_fc6871fa5a",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T201031Z_fc6871fa5a/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "fc6871fa5a666e7f372ff7f5c4c7dcb1cb9dd234c4fad9d4b0efffc6810af668",
+      "completed_utc": "2026-11-23T20:10:31+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T20:10:31+00:00",
+        "bootstrap_comparisons": 336,
+        "new_lead_v8": 96,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3360,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 136,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T202142Z_6b53882129",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T202142Z_6b53882129/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "6b53882129fa0259ae343d0cf1bceb724ed4ebbbe76d9aaf654b972b01ccca11",
+      "completed_utc": "2026-11-23T20:21:42+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T20:21:42+00:00",
+        "bootstrap_comparisons": 338,
+        "new_lead_v8": 98,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3380,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 136,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T203254Z_5a33b7950c",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T203254Z_5a33b7950c/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "5a33b7950c75853e6e0d010ae88f36170e66b0b49ed3ae4801c121b40f381b35",
+      "completed_utc": "2026-11-23T20:32:54+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T20:32:54+00:00",
+        "bootstrap_comparisons": 341,
+        "new_lead_v8": 101,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3410,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 140,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T204411Z_afae1186c4",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T204411Z_afae1186c4/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "afae1186c4273a5c2618e04ed10a7300bb7991458a4f8ae499028c6d6b7bfe74",
+      "completed_utc": "2026-11-23T20:44:11+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T20:44:11+00:00",
+        "bootstrap_comparisons": 343,
+        "new_lead_v8": 103,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3430,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 142,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T205518Z_72184b324e",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T205518Z_72184b324e/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "72184b324e2327f89b1cd2ec9491b159be431c8779fa30584becbd9f50234289",
+      "completed_utc": "2026-11-23T20:55:18+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T20:55:18+00:00",
+        "bootstrap_comparisons": 346,
+        "new_lead_v8": 106,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3460,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 144,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T210631Z_451108690f",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T210631Z_451108690f/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "451108690f535b6da7a641a24ef76de7729be444a561ba749f75fd1e8c6e1c8e",
+      "completed_utc": "2026-11-23T21:06:31+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T21:06:31+00:00",
+        "bootstrap_comparisons": 348,
+        "new_lead_v8": 108,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3480,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 148,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T211737Z_1123e06fda",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T211737Z_1123e06fda/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "1123e06fda2e9063e05b4182738525e916f241be95a5863ec96bcbdc91759a4e",
+      "completed_utc": "2026-11-23T21:17:37+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T21:17:37+00:00",
+        "bootstrap_comparisons": 350,
+        "new_lead_v8": 110,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3500,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 148,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T212848Z_e2f0a98b35",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T212848Z_e2f0a98b35/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "e2f0a98b35adc1f75202a42aa1963fef02a06c0d27f4b1a3a8e8c6d4e8d9d010",
+      "completed_utc": "2026-11-23T21:28:48+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T21:28:48+00:00",
+        "bootstrap_comparisons": 352,
+        "new_lead_v8": 112,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3520,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 150,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T213955Z_df926b9a44",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T213955Z_df926b9a44/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "df926b9a44ed3b712966cf8e6fb17ae9c476956d75e06a8edfee8e6073f0b7e9",
+      "completed_utc": "2026-11-23T21:39:55+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T21:39:55+00:00",
+        "bootstrap_comparisons": 353,
+        "new_lead_v8": 113,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3530,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 152,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T215103Z_1596de518f",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T215103Z_1596de518f/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "1596de518fe8f7a362eb2c9384dba401288ddfa75aea658804f637208e86a60a",
+      "completed_utc": "2026-11-23T21:51:03+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T21:51:03+00:00",
+        "bootstrap_comparisons": 355,
+        "new_lead_v8": 115,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3550,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 154,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T220211Z_2d4fb3aa31",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T220211Z_2d4fb3aa31/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "2d4fb3aa3186e3ba113035102731156eff7270da5af9bd5ab7f6b92d39df5faa",
+      "completed_utc": "2026-11-23T22:02:11+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T22:02:11+00:00",
+        "bootstrap_comparisons": 357,
+        "new_lead_v8": 117,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3570,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 154,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T221324Z_d9ec0ecc97",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T221324Z_d9ec0ecc97/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "d9ec0ecc9719ed88313c77def29dc8b6e3fddd8e15e480275128d6e85e3b3a16",
+      "completed_utc": "2026-11-23T22:13:24+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T22:13:24+00:00",
+        "bootstrap_comparisons": 359,
+        "new_lead_v8": 119,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3590,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 158,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261123T222433Z_9936df992f",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261123T222433Z_9936df992f/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "9936df992f8f53af7e945a474d5f766c204d3dcd319d2c9b4488b3c773799aa8",
+      "completed_utc": "2026-11-23T22:24:33+00:00",
+      "summary": {
+        "generated_utc": "2026-11-23T22:24:33+00:00",
+        "bootstrap_comparisons": 360,
+        "new_lead_v8": 120,
+        "gpu_evaluations": 15,
+        "gpu_evaluations_with_complete_marker": 11,
+        "baseline_data_available": true,
+        "metric_rows": 3600,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 160,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  },
+  {
+    "snapshot": "20261124T002557Z_48129d35a1",
+    "prefix": "extensions/cpu_analysis_v10/overnight_synthesis/snapshots/20261124T002557Z_48129d35a1/",
+    "object_count": 22,
+    "marker_present": true,
+    "manifest_present": true,
+    "committed": true,
+    "marker": {
+      "status": "complete",
+      "source_fingerprint": "48129d35a17b5228760c1db9a982cee7e4e960e96dd89d930661b604580b9c04",
+      "completed_utc": "2026-11-24T00:25:57+00:00",
+      "summary": {
+        "generated_utc": "2026-11-24T00:25:57+00:00",
+        "bootstrap_comparisons": 360,
+        "new_lead_v8": 120,
+        "gpu_evaluations": 16,
+        "gpu_evaluations_with_complete_marker": 12,
+        "baseline_data_available": true,
+        "metric_rows": 3600,
+        "cross_seed_identities": 1440,
+        "lead_interaction_rows": 160,
+        "warnings": [],
+        "interpretation": "Fixed-checkpoint paired cluster bootstrap intervals do not include training-seed variability. Seed means and robustness interactions are descriptive, not pooled confidence intervals or causal effects."
+      }
+    }
+  }
+]

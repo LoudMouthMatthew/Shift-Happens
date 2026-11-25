@@ -1,0 +1,20 @@
+[
+  {
+    "snapshot": "20261123T222433Z_9936df992f",
+    "marker_present": true,
+    "manifest_present": true,
+    "verified": 20,
+    "expected": 20,
+    "issues": [],
+    "status": "PASS"
+  },
+  {
+    "snapshot": "20261124T002557Z_48129d35a1",
+    "marker_present": true,
+    "manifest_present": true,
+    "verified": 20,
+    "expected": 20,
+    "issues": [],
+    "status": "PASS"
+  }
+]

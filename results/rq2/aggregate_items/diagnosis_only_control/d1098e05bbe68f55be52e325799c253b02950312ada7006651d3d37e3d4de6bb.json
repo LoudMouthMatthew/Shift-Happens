@@ -1,0 +1,133 @@
+{
+  "aggregate_result": {
+    "bootstrap": {
+      "interpretation": "Fixed-backbone, fixed-fitted-probe development validation sampling uncertainty only; not adjusted for multiplicity.",
+      "intervals": {
+        "label_only": {
+          "ci_high": 0.3333333333333333,
+          "ci_low": 0.3333333333333333,
+          "n_valid": 2000,
+          "point": 0.3333333333333333,
+          "se": 5.552503422540543e-17
+        }
+      },
+      "n_groups": 7672
+    },
+    "chance_balanced_accuracy": 0.3333333333333333,
+    "classes": [
+      "Georgia",
+      "Chapman-Shaoxing",
+      "Ningbo"
+    ],
+    "fit": {
+      "coef": [
+        [
+          -0.16922435355852863,
+          -0.46149262727323376,
+          -0.1966954501483378,
+          0.04506963229110947
+        ],
+        [
+          0.09021490136446762,
+          0.23912185838184882,
+          0.10594726649268228,
+          0.02010227277235755
+        ],
+        [
+          0.07900945219405611,
+          0.22237076889137888,
+          0.09074818365565378,
+          -0.06517190506346661
+        ]
+      ],
+      "intercept": [
+        -0.4629953539367568,
+        -0.3581036861322797,
+        0.8210990400684802
+      ],
+      "iterations": [
+        8
+      ],
+      "scaler_mean": [
+        0.17859001040582725,
+        0.3369536940686785,
+        0.1449445022545959,
+        0.17180454387790495
+      ],
+      "scaler_scale": [
+        0.38300864035824805,
+        0.47266891385212745,
+        0.35204487429980197,
+        0.37721047517375494
+      ]
+    },
+    "metrics": {
+      "accuracy": 0.6178956951489141,
+      "balanced_accuracy": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1476
+        ],
+        [
+          0,
+          0,
+          1462
+        ],
+        [
+          0,
+          0,
+          4751
+        ]
+      ],
+      "macro_f1": 0.25460878885316185,
+      "per_source_recall": {
+        "Chapman-Shaoxing": 0.0,
+        "Georgia": 0.0,
+        "Ningbo": 1.0
+      }
+    },
+    "val_keys_sha256": "13b07f0cc925d7beb9d4907ceb37f8b5d257c10a6fa55efadbd506b849acf0c9"
+  },
+  "aggregate_result_sha256": "8482bb579fad318150c8de5a74883e569f002960dbcedc3fd341cc11b90a1a1b",
+  "completed_utc": "2026-11-25T08:05:39.565234+00:00",
+  "key": "d1098e05bbe68f55be52e325799c253b02950312ada7006651d3d37e3d4de6bb",
+  "original_gcs_object": "extensions/cpu_analysis_v15_rq2/items/diagnosis_only_control/d1098e05bbe68f55be52e325799c253b02950312ada7006651d3d37e3d4de6bb.json",
+  "original_object_sha256": "176e129d1ca8dffd5404c0299f72a84a5ba01f5ded153ff833fe883bfa1854ad",
+  "original_result_sha256": "feaf65c486d3d91b2873a6814df36d021362567f0b1bd6813df299842750c601",
+  "removed_fields": [
+    "result.predicted"
+  ],
+  "spec": {
+    "family": "diagnosis_only_control",
+    "inputs": {
+      "manifest_sha256": "6ef406d469e665f00fad70ac32930b968dbe57bf857eea4e065ef2a08aa58f24",
+      "source": "PTB-XL"
+    },
+    "method": {
+      "block": 250,
+      "bootstrap_seed": 2026,
+      "commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+      "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
+      "manifest_hashes": {
+        "Chapman-Shaoxing": "b0aaaeda194e625f23f15de939814eb42b5eb6254265e78a1e49888a70f7328d",
+        "Georgia": "1a5bf70915d4af11681799bee6143f3a4137d5459b5371bd44c484103224fb47",
+        "Ningbo": "a6904557541058f59fd425542750a3b5c153f29a264ce048c5914840b551ecdd",
+        "PTB-XL": "6ef406d469e665f00fad70ac32930b968dbe57bf857eea4e065ef2a08aa58f24"
+      },
+      "n_bootstrap": 2000,
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "plan_sha256": "71e18e44798234314dc4a3921184970c4f4f87b088b16bb2b9d74a59d247d0c7",
+      "probe_seed": 42,
+      "protocol": "canonical development train to validation; no held-out embeddings; fixed linear probes",
+      "scipy": "1.16.3",
+      "sklearn": "1.6.1",
+      "version": "rq2_v15_20261125_v1",
+      "worker_code_sha256": "e94185b7457f1d03ea07b977bf5c24bcb07778ccf022ee514ad2fe2c6dd10531"
+    }
+  },
+  "status": "PASS",
+  "task": "diagnosis_only_control"
+}

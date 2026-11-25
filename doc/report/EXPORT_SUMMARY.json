@@ -1,0 +1,46 @@
+{
+  "export_version": "V13",
+  "scan_started_utc": "2026-11-24T03:02:21.364706+00:00",
+  "scan_completed_utc": "2026-11-24T03:02:22.866098+00:00",
+  "export_completed_utc": "2026-11-24T03:02:33.169410+00:00",
+  "bucket": "shift-happens-514706-data",
+  "objects_inventoried": 1294,
+  "selected_artifacts": 189,
+  "downloaded_artifacts": 189,
+  "download_failures": 0,
+  "cpu_b_observed_snapshots": 43,
+  "cpu_b_committed_snapshots": 43,
+  "cpu_b_latest_committed": "20261124T002557Z_48129d35a1",
+  "cpu_b_latest_observed": "20261124T002557Z_48129d35a1",
+  "cpu_b_manifest_audits": [
+    {
+      "snapshot": "20261123T222433Z_9936df992f",
+      "marker_present": true,
+      "manifest_present": true,
+      "verified": 20,
+      "expected": 20,
+      "issues": [],
+      "status": "PASS"
+    },
+    {
+      "snapshot": "20261124T002557Z_48129d35a1",
+      "marker_present": true,
+      "manifest_present": true,
+      "verified": 20,
+      "expected": 20,
+      "issues": [],
+      "status": "PASS"
+    }
+  ],
+  "gpu_observed_evaluated_directories": 16,
+  "gpu_unique_evaluated_names": 14,
+  "gcs_modified": false,
+  "training_performed": false,
+  "limitations": [
+    "Snapshot completion does not establish worker termination.",
+    "Inventory is collected over a time window.",
+    "GPU aliases require scientific provenance reconciliation.",
+    "Evaluation-table presence does not establish full run validity.",
+    "Raw ECGs, model weights and full prediction arrays excluded."
+  ]
+}
