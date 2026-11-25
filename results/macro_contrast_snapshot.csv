@@ -1,0 +1,11 @@
+research_question,contrast,metric,n,mean_delta_rounded_6dp,ci_positive,ci_includes_zero,ci_negative
+RQ1,unseen_strategy,auroc,100,0.080584,93,3,4
+RQ1,unseen_strategy,auprc,100,0.143346,94,2,4
+RQ1,robustness_interaction_vs_full,auroc,100,0.072494,92,6,2
+RQ1,robustness_interaction_vs_full,auprc,100,0.119636,96,4,0
+RQ1,strategy_by_unseen_mask,auroc,100,-0.034315,13,10,77
+RQ1,strategy_by_unseen_mask,auprc,100,-0.050898,12,9,79
+RQ1,augmentation_associated_delta,auroc,5,0.007181,5,0,0
+RQ1,augmentation_associated_delta,auprc,5,0.020113,5,0,0
+RQ3,augmentation_robustness_interaction,auroc,140,0.000498,38,87,15
+RQ3,augmentation_robustness_interaction,auprc,140,0.001117,28,105,7
