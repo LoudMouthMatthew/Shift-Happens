@@ -1,0 +1,12 @@
+comparison,contrast,n,mean_balanced_accuracy_or_delta_rounded_9dp,reference_value,ci_above_reference,ci_includes_reference,ci_below_reference
+individual,label_only,55,0.512189151,0.3333333333333333,41,14,0
+individual,neural_only,55,0.668073207,0.3333333333333333,55,0,0
+individual,neural_plus_diagnoses,55,0.689049644,0.3333333333333333,55,0,0
+individual,pattern_centered,55,0.616769621,0.3333333333333333,55,0,0
+individual,neural_minus_label_only,55,0.155884056,0,50,0,5
+individual,combined_minus_label_only,55,0.176860494,0,55,0,0
+strategy,neural_candidate_minus_reference,27,0.088528001,0,23,2,2
+strategy,centered_candidate_minus_reference,27,0.105427209,0,25,0,2
+lead,neural_candidate_minus_reference,25,-0.081998096,0,0,1,24
+architecture,neural_candidate_minus_reference,23,-0.059086519,0,1,2,20
+augmentation,neural_candidate_minus_reference,23,-0.002956219,0,8,5,10
