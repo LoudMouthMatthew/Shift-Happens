@@ -1,0 +1,62 @@
+{
+  "archives": 8,
+  "contrast_point_algebra_rows": 16410,
+  "missing_by_reason": [
+    {
+      "count": 40,
+      "reasons": "augmented_predictions",
+      "sum": 9521747
+    },
+    {
+      "count": 140,
+      "reasons": "augmented_predictions;historical_unseen_or_augmentation;historical_corruption",
+      "sum": 46208008
+    },
+    {
+      "count": 6224,
+      "reasons": "historical_bootstrap_cache",
+      "sum": 125276672
+    },
+    {
+      "count": 1252,
+      "reasons": "historical_corruption",
+      "sum": 173251568
+    },
+    {
+      "count": 6290,
+      "reasons": "historical_unseen_or_augmentation",
+      "sum": 106733235
+    },
+    {
+      "count": 260,
+      "reasons": "official_predictions;historical_unseen_or_augmentation",
+      "sum": 87775225
+    },
+    {
+      "count": 140,
+      "reasons": "official_predictions;historical_unseen_or_augmentation;historical_corruption",
+      "sum": 46246914
+    },
+    {
+      "count": 3578,
+      "reasons": "representation_refit",
+      "sum": 2431900682
+    },
+    {
+      "count": 40,
+      "reasons": "xgboost_predictions",
+      "sum": 12524511
+    }
+  ],
+  "missing_bytes": 3039438562,
+  "missing_objects": 17964,
+  "rq2_exclusions_checked": 148,
+  "rq2_independent_point_checks": 240,
+  "rq2_strata_checked": 3248,
+  "scope": "Consolidation, stored-draw interval reconstruction and independent RQ2 point validation; not full independent resampling or end-to-end rerun.",
+  "task_hashes_verified": 715,
+  "unresolved_dependencies": 0,
+  "v17_intervals_reconstructed": 1460,
+  "v17_score_caches": 68,
+  "verified_archive_manifest_entries": 23453
+}

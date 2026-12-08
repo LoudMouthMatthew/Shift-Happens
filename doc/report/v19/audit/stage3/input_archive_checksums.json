@@ -1,0 +1,77 @@
+[
+  {
+    "file": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "bytes": 33392832,
+    "sha256": "4d9008262fcfee63472af5dfbd704a4573d9d233d7ffc20c0185a4f5fb58f18d"
+  },
+  {
+    "file": "Shift_Happens_Final_Extensions_20261202T085914821513Z_91f34e36.zip",
+    "bytes": 34536372,
+    "sha256": "9ec4297d43424dc5fb9f31c9211f6d2ebb1a2b862c5fb608a7b9088e8b6fbf80"
+  },
+  {
+    "file": "Shift_Happens_Final_Followup_20261203T031427965888Z_a9c9762c.zip",
+    "bytes": 28816353,
+    "sha256": "7666d2b6b8a4e7bbe06fd8b7d5f3dc58e7eaa76b8b82c0205e62300e90c30bd3"
+  },
+  {
+    "file": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "bytes": 88148303,
+    "sha256": "50e841b1ea9ddd966322975d18fd8d4cc0dd8a9eb6fc743184ad5950b3d9bea8"
+  },
+  {
+    "file": "Shift_Happens_Poster_Cutoff_20261125.zip",
+    "bytes": 308636,
+    "sha256": "3929269d8761951b81421cf3602210c97831f9d6d3db46efae8d10b821a7ab5a"
+  },
+  {
+    "file": "Shift_Happens_Research_Results_20261124T023131Z.zip",
+    "bytes": 14740074,
+    "sha256": "47fc930c36372767a3eb91f3bcf8d47a53c423dd287dbc684f1d1c2311abc26b"
+  },
+  {
+    "file": "Shift_Happens_V15_Consolidated_20261125T124632343212Z_9da37aa9.zip",
+    "bytes": 17265243,
+    "sha256": "9da8bd77f2cf62b3e9e8d439e8003c40ea00149371a672c323cd187cbd4ae29f"
+  },
+  {
+    "file": "Shift_Happens_V19_Targeted_01_of_06.zip",
+    "bytes": 82422494,
+    "sha256": "204fc522892347100b541b002c8d7c72c10c2b0a547f043df32c5817dcbbc8c7"
+  },
+  {
+    "file": "Shift_Happens_V19_Targeted_02_of_06.zip",
+    "bytes": 88856315,
+    "sha256": "6d63dc00186287b97e09b50953711d4de3bdebc4c12bba40e0e491eaafa29a46"
+  },
+  {
+    "file": "Shift_Happens_V19_Targeted_03_of_06.zip",
+    "bytes": 93298145,
+    "sha256": "89d4000949f74cb6880f268b31295b9d53be37f1fc73f9ad84ad344465612c1f"
+  },
+  {
+    "file": "Shift_Happens_V19_Targeted_04_of_06.zip",
+    "bytes": 89768899,
+    "sha256": "9262a27b31a502d12f4e5950e5793e59ce1a251050fc34e2b2cb77375ac2edcb"
+  },
+  {
+    "file": "Shift_Happens_V19_Targeted_05_of_06.zip",
+    "bytes": 81565515,
+    "sha256": "e4e01b60600e0b2973f3643d7c8571c558d74ca839a72455ea82514f19e6ef12"
+  },
+  {
+    "file": "Shift_Happens_V19_Targeted_06_of_06.zip",
+    "bytes": 9373596,
+    "sha256": "a92fa8d057ca64fc0686ea720621943c5250dffb6fc91f7a7f1873b34de42d82"
+  },
+  {
+    "file": "Shifts_Happen_Handoff_v18.zip",
+    "bytes": 1871675,
+    "sha256": "0cefc0dae17b32cb1a4ca2521dbefa0c1fa9ce5e04cb1a2b81e02a9c3a68544a"
+  },
+  {
+    "file": "Shifts_Happen_V19_Evidence_Audit_Stage2.zip",
+    "bytes": 4969657,
+    "sha256": "a418c40d14b5f407439c16456a8892034d275fcf9e4b67d470ebb51255b81e05"
+  }
+]

@@ -1,0 +1,2 @@
+# Later research workers
+The actual V10 GPU and V17 CPU A/B workers implement the final research extensions; the final collector and V11 independent audit are preserved. See [V19 reproducibility](../../../doc/report/v19/REPRODUCIBILITY.md). These notebooks may authenticate, launch jobs, and write to the project bucket. Review the task scope and destination before executing. The V19 targeted collector reads the separately archived manifest and does not write to GCS. The CPU A V17 follow-up only shortened MAX_HOURS, so its duplicate computation is not included.

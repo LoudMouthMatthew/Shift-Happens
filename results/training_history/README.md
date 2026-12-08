@@ -1,0 +1,2 @@
+# Recovered epoch histories
+See [the V19 reproducibility guide](../../doc/report/v19/REPRODUCIBILITY.md) and [the history index](index.json). Original archive-relative paths are preserved, including the later GPU V9 extension fingerprint directories. These are saved training logs, not regenerated results. 48 original runs and 18 augmentation directory histories were recovered; ambiguous Chapman augmentation aliases are retained for provenance, not counted as additional independent models.

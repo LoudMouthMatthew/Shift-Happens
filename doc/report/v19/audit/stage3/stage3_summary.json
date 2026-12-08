@@ -1,0 +1,130 @@
+{
+  "verification_date": "2026-12-05",
+  "audit_tolerance": 1e-10,
+  "previous_stage2": {
+    "targeted_archives_verified": 6,
+    "targeted_artifacts_verified": 8162,
+    "original_neural_runs": 48,
+    "augmented_directories": 18,
+    "xgboost_fits": 20,
+    "unique_official_prediction_metric_values": 5250,
+    "validation_threshold_optimality_checks": 1400,
+    "checks": {
+      "official_prediction_audit": {
+        "rows": 5250,
+        "maximum_absolute_error": 5.551115123125785e-16
+      },
+      "xgboost_metric_audit": {
+        "rows": 300,
+        "maximum_absolute_error": 1.1102230246251563e-16
+      },
+      "rq3_replicate_audit": {
+        "rows": 4200,
+        "maximum_absolute_error": 0.0
+      },
+      "rq3_secondary_replicate_audit": {
+        "rows": 6000,
+        "maximum_absolute_error": 0.0
+      },
+      "rq3_99ci_audit": {
+        "rows": 1400,
+        "maximum_absolute_error": 9.990923019453923e-17
+      },
+      "consolidated_point_audit": {
+        "rows": 3600,
+        "maximum_absolute_error": 4.440892098500626e-16
+      }
+    },
+    "config_lineage": "Earlier configuration lacks runtime.n_test; final contains 33256. All other parsed fields equal. Final evaluation and prediction metadata agree with final configuration hash.",
+    "limitations": [
+      "Intervals reconstructed from stored draws are not independent regeneration of those draws.",
+      "2,800 additional primary RQ3 intervals require model-specific draws or regeneration.",
+      "Historical and V10 unseen/corruption chunk point metrics and all independent bootstrap draws are not fully reproduced in this pass.",
+      "No independent refitting of source probes or checkpoint/waveform regeneration.",
+      "The 18 augmented directories include two ambiguous identities; no primary RQ3 inclusion change."
+    ]
+  },
+  "independent_checks": {
+    "full_rank_bootstrap_audit": {
+      "rows": 16880,
+      "max_absolute_error": 1.9995073305412173e-14,
+      "passed": true
+    },
+    "rq2_primary_independent_bootstrap": {
+      "rows": 420,
+      "max_absolute_error": 0.0,
+      "passed": true
+    },
+    "rq2_paired_independent_bootstrap": {
+      "rows": 348,
+      "max_absolute_error": 9.97465998686664e-17,
+      "passed": true
+    },
+    "rq3_secondary_independent_bootstrap": {
+      "rows": 6000,
+      "max_absolute_error": 1.7638126202645932e-14,
+      "passed": true
+    },
+    "rq3_99_independent_bootstrap": {
+      "rows": 1400,
+      "max_absolute_error": 1.6344212224947422e-14,
+      "passed": true
+    },
+    "additional_rank_bootstrap_audit": {
+      "rows": 2380,
+      "max_absolute_error": 1.9040324872321435e-14,
+      "passed": true
+    },
+    "prediction_point_audit": {
+      "rows": 12800,
+      "max_absolute_error": 0.0,
+      "passed": true
+    },
+    "cpu_fallback_point_audit": {
+      "rows": 240,
+      "max_absolute_error": 0.0,
+      "passed": true
+    },
+    "prediction_contrast_audit": {
+      "rows": 15400,
+      "max_absolute_error": 1.1102230246251563e-16,
+      "passed": true
+    },
+    "cpu_fallback_contrast_audit": {
+      "rows": 280,
+      "max_absolute_error": 1.3877787807814457e-17,
+      "passed": true
+    },
+    "corruption_draw_sample_audit": {
+      "rows": 1260,
+      "max_absolute_error": 0.0,
+      "passed": true
+    }
+  },
+  "primary_rank_intervals": 16880,
+  "source_probe_intervals": 768,
+  "secondary_corruption_intervals": 6000,
+  "nominal_99_percent_sensitivity_intervals": 1400,
+  "additional_rank_interval_rows_including_repeated_strategy_checks": 2380,
+  "total_interval_check_rows_not_unique": 27428,
+  "key_claim_checks": 52,
+  "initial_cpu_format_errors_resolved": 4,
+  "unresolved_audit_execution_errors": 0,
+  "pdf": {
+    "main_pages": 10,
+    "appendix_pages": 5,
+    "references_pages": 1,
+    "total_pages": 16,
+    "page_render_inspected": true,
+    "undefined_references": false,
+    "overfull_boxes": false
+  },
+  "limitations": [
+    "Fixed-prediction statistical reproduction, not end-to-end retraining or fresh waveform inference.",
+    "Source probe fitting not independently repeated from raw embeddings; saved source predictions and group resampling independently reproduced.",
+    "Four observed datasets, incomplete patient linkage, overlapping comparisons; no study-wide multiplicity adjustment.",
+    "Ambiguous Chapman augmentation identities excluded from primary matched augmentation results.",
+    "Historical augmentation uses one training seed and changed implementation provenance; no randomized causal attribution.",
+    "Schematic perturbation plot is synthetic and illustrative, not an actual waveform or frozen-code-generated sample."
+  ]
+}

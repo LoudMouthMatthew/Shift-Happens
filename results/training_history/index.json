@@ -1,0 +1,662 @@
+[
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_standard_chapman_shaoxing/history.json",
+    "category": "augmentation",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9188032662096491,
+    "sha256": "92d772c197648b5a8d37e370d895af61a39449f98962b1c710c690012f0cc23e"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_standard_chapmanshaoxing/history.json",
+    "category": "augmentation",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9148981994012398,
+    "sha256": "80325c2daa7dbc66b19ee6ed8d5210c572b2127f14b11327197a531ffaa2f613"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_standard_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_standard_georgia/history.json",
+    "category": "augmentation",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9082261357468434,
+    "sha256": "1adc9f7de9bb78d513b17e1d5ec6d5d00892c3cbc3cf35be305d3212622ac3f8"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_standard_ningbo/history.json",
+    "category": "augmentation",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.9057272286590287,
+    "sha256": "2b0a85650b2b9bfe63163c45fa19b340b7dbd7d9a46d6dd271b8b41bd67d37d2"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_standard_ptbxl/history.json",
+    "category": "augmentation",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.942400632921722,
+    "sha256": "356b046f44a10f936b6e02ed00ea3983522c5ea00829466fbdec5648edc91ff2"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_structured_chapman_shaoxing/history.json",
+    "category": "augmentation",
+    "epochs": 23,
+    "best_epoch": 17,
+    "best_monitor": 0.9614480533571721,
+    "sha256": "87a429adcb733d0c103a279e49f9e419fd7ad9fe03b31408c3e0a19ad86345e1"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_structured_chapmanshaoxing/history.json",
+    "category": "augmentation",
+    "epochs": 27,
+    "best_epoch": 21,
+    "best_monitor": 0.9609981701115144,
+    "sha256": "7903dc89a0f5ee04158fe449c6e649258a30efd164c681d75399ba7047a5f9d6"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_structured_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_structured_georgia/history.json",
+    "category": "augmentation",
+    "epochs": 28,
+    "best_epoch": 22,
+    "best_monitor": 0.9701952739102246,
+    "sha256": "300b076aec3e0f2172be3f0f4346caf830d57fe4ded67ef8d47d5e53d35f32d4"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_structured_ningbo/history.json",
+    "category": "augmentation",
+    "epochs": 22,
+    "best_epoch": 16,
+    "best_monitor": 0.9557569292137142,
+    "sha256": "59ea811db664787c311903aac3b9fe74aced2f2630a31404bf40b8908f523d72"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/rescnn_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/rescnn_structured_ptbxl/history.json",
+    "category": "augmentation",
+    "epochs": 24,
+    "best_epoch": 18,
+    "best_monitor": 0.9680377313623907,
+    "sha256": "20699f9c58b125064a3a18b053ccd22efe0cadc7429f82389c8130d28ea61e4b"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/transformer_standard_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/transformer_standard_georgia/history.json",
+    "category": "augmentation",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.8328283032490462,
+    "sha256": "ddda0f67cd8d2546910135bfd874973187d4f3288210dfbed6c81eadab136a88"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/transformer_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/transformer_standard_ningbo/history.json",
+    "category": "augmentation",
+    "epochs": 10,
+    "best_epoch": 4,
+    "best_monitor": 0.838571941169711,
+    "sha256": "0a0105b6dcfd351d017461d86bb7654fc8d93cadcf69ef99c20af151eef1e45e"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/transformer_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/transformer_standard_ptbxl/history.json",
+    "category": "augmentation",
+    "epochs": 24,
+    "best_epoch": 18,
+    "best_monitor": 0.8670950853592144,
+    "sha256": "2ec31fedff79bde324eccd3550e5bc1eb78c12233c5039d5e7a53a47c00ba8fd"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/transformer_structured_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/transformer_structured_georgia/history.json",
+    "category": "augmentation",
+    "epochs": 30,
+    "best_epoch": 30,
+    "best_monitor": 0.9598608870874152,
+    "sha256": "cee19396a9a38ae55ae7ddb301d01d4fb26d04a3b92c7c9aa69a0a1eee56d86e"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/transformer_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/transformer_structured_ningbo/history.json",
+    "category": "augmentation",
+    "epochs": 30,
+    "best_epoch": 30,
+    "best_monitor": 0.9430320233681424,
+    "sha256": "ae017ff2a3357610ac3da138b557204e2ba5cbf12a32e53696718ffe8b1634ec"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/transformer_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/transformer_structured_ptbxl/history.json",
+    "category": "augmentation",
+    "epochs": 30,
+    "best_epoch": 29,
+    "best_monitor": 0.9583762988661716,
+    "sha256": "aca35c131bbe9318c901d491bb24d480b2dd220691cf81e0a6a6962cc71c09dd"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/waveform_transformer_standard_chapman_shaoxing/history.json",
+    "category": "augmentation",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.8269709294598261,
+    "sha256": "b91f6841048e2d829ace1f24ed116f403b91329459963c5900494aae4642e448"
+  },
+  {
+    "path": "results/training_history/extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/extensions/augmentation_mild_v1/waveform_transformer_structured_chapman_shaoxing/history.json",
+    "category": "augmentation",
+    "epochs": 30,
+    "best_epoch": 30,
+    "best_monitor": 0.9527076129019578,
+    "sha256": "a7fea76c94b233dcc071325ea4a7d151a47ac6856ca8d7781e240aa1a5fa44dd"
+  },
+  {
+    "path": "results/training_history/production/rescnn_standard_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_standard_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.9169041015166103,
+    "sha256": "d44cd2782b540b60ed421e4bf847d4747c9ada4f703160da49b37e20c35ef8ae"
+  },
+  {
+    "path": "results/training_history/production/rescnn_standard_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_standard_georgia/history.json",
+    "category": "original",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9170548307203168,
+    "sha256": "7de35d5f5bf6715579148b3891a76db6ce71f65ef37137d9bd3a790ae285df7b"
+  },
+  {
+    "path": "results/training_history/production/rescnn_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_standard_ningbo/history.json",
+    "category": "original",
+    "epochs": 10,
+    "best_epoch": 4,
+    "best_monitor": 0.9269573051308363,
+    "sha256": "f2cc1aedaa442577916a94e6b022deda2a661779fb7401b8d1cd16b1bbade902"
+  },
+  {
+    "path": "results/training_history/production/rescnn_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_standard_ptbxl/history.json",
+    "category": "original",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.9309982211116823,
+    "sha256": "98589cb23c798a6140b9076b1c1872a6ff9346009cdf059602414d7696f9bbc7"
+  },
+  {
+    "path": "results/training_history/production/rescnn_structured_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_structured_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 17,
+    "best_epoch": 11,
+    "best_monitor": 0.9609057619191151,
+    "sha256": "ae51533a705904d0e55af0a945580a6f13cd36be7faf2b225e130fa14ea99eb3"
+  },
+  {
+    "path": "results/training_history/production/rescnn_structured_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_structured_georgia/history.json",
+    "category": "original",
+    "epochs": 19,
+    "best_epoch": 13,
+    "best_monitor": 0.9691404557208058,
+    "sha256": "d4503a3a72323a1766c580e3a64affc4f9b10c3a1a2a07f5ab5706c26f2eac0a"
+  },
+  {
+    "path": "results/training_history/production/rescnn_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_structured_ningbo/history.json",
+    "category": "original",
+    "epochs": 17,
+    "best_epoch": 11,
+    "best_monitor": 0.9560225461063379,
+    "sha256": "c4a63dd3cd8d31167c078a7f399abcbceb2af41bef84d73c1c183c6a40e11bf3"
+  },
+  {
+    "path": "results/training_history/production/rescnn_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/rescnn_structured_ptbxl/history.json",
+    "category": "original",
+    "epochs": 19,
+    "best_epoch": 13,
+    "best_monitor": 0.967613451335351,
+    "sha256": "e17ebe44b5a9a321e276ae74e55fd4a72c8e3aec6517a7f5e70efb63d0210dc9"
+  },
+  {
+    "path": "results/training_history/production/transformer_standard_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_standard_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.8293903529148429,
+    "sha256": "dd97cec2bfe5f58b53142dd5ac483c774cd3341f78b818073dedb47f4d5d6e45"
+  },
+  {
+    "path": "results/training_history/production/transformer_standard_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_standard_georgia/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.8212259088370333,
+    "sha256": "275f0345ddc60dda6bea02fa36b2e3afe3866ad7bd88376ff4d159421d7ae728"
+  },
+  {
+    "path": "results/training_history/production/transformer_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_standard_ningbo/history.json",
+    "category": "original",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.8407318602279791,
+    "sha256": "ece3e68ac34fe693b40f89fd34c3bffdfce547b32bff6268e45bb52154e338d3"
+  },
+  {
+    "path": "results/training_history/production/transformer_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_standard_ptbxl/history.json",
+    "category": "original",
+    "epochs": 15,
+    "best_epoch": 9,
+    "best_monitor": 0.851993613494159,
+    "sha256": "b84f3bb2431e664bcd6eb15121a3b5cb9cdb5a68f3748f3c673c5cc575f7ee09"
+  },
+  {
+    "path": "results/training_history/production/transformer_structured_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_structured_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 26,
+    "best_monitor": 0.9500864160552602,
+    "sha256": "91dbc9df9e2258334cccafbdcd345d7b34b3908a75c2fa516eeb72e0d825fd0e"
+  },
+  {
+    "path": "results/training_history/production/transformer_structured_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_structured_georgia/history.json",
+    "category": "original",
+    "epochs": 27,
+    "best_epoch": 21,
+    "best_monitor": 0.9582110013545806,
+    "sha256": "1bb05027b8d7ceaa7277525c202ecf303c83996e1a152aceea4e802a7f771c93"
+  },
+  {
+    "path": "results/training_history/production/transformer_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_structured_ningbo/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 29,
+    "best_monitor": 0.9410921575435511,
+    "sha256": "517593e5f83973180c509302620526de73f322d47050bc800c380cf5fe3e3108"
+  },
+  {
+    "path": "results/training_history/production/transformer_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/production/transformer_structured_ptbxl/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 30,
+    "best_monitor": 0.9556736721245492,
+    "sha256": "762266c3bf2c3479fa0010c806af7f2291aa3994af93b5d6a9d743fa8852cec5"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_standard_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_standard_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9214526747172345,
+    "sha256": "c57e7abc06a5dd7dcc9a86486e13d7d3b9634814b4cd09717690af08cc7659c9"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_standard_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_standard_georgia/history.json",
+    "category": "original",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.91903513656612,
+    "sha256": "008089488f9515b4dd7e69d0111ea38db35ca840d2e1d68c5411d05cea8b992d"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_standard_ningbo/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.9163378811466977,
+    "sha256": "558a33d6f4bb99ea69a2541cf81327117b93b674899fd4f05e90e238d6306fc5"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_standard_ptbxl/history.json",
+    "category": "original",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9261448787282136,
+    "sha256": "4dba0d4fdb0a44aae5a8c5be5d438a73ad8599eb5619ef8e67c3afe7e69351dd"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_structured_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_structured_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 17,
+    "best_epoch": 11,
+    "best_monitor": 0.9605939514676202,
+    "sha256": "bcd2b8a8aae09e5eab2be1103d4614810a6f1c5319df2f28b61e16c30a3c6cde"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_structured_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_structured_georgia/history.json",
+    "category": "original",
+    "epochs": 22,
+    "best_epoch": 16,
+    "best_monitor": 0.9697343858682832,
+    "sha256": "ac43ab21136663d701f39ee4f7fb712d54257def2d0ed9abd2d71d39a08e240d"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_structured_ningbo/history.json",
+    "category": "original",
+    "epochs": 17,
+    "best_epoch": 11,
+    "best_monitor": 0.9568183362974733,
+    "sha256": "67933755db51cfdccbf69657d13cdfcf5d3870dbd2fb2a48be9e5e87e3133068"
+  },
+  {
+    "path": "results/training_history/replication/seed43/rescnn_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/rescnn_structured_ptbxl/history.json",
+    "category": "original",
+    "epochs": 19,
+    "best_epoch": 13,
+    "best_monitor": 0.9680681628702743,
+    "sha256": "afbb33c0977a2a28f8253a9abfe23dee4e5142a49b3d578ea8eb50fd22c3eb46"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_standard_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_standard_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 11,
+    "best_epoch": 5,
+    "best_monitor": 0.8234435990044284,
+    "sha256": "dab21a94a7ef388cfed3776521d558e39fd1eb88bdb2425cac2605cd928e8e86"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_standard_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_standard_georgia/history.json",
+    "category": "original",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.811887294090764,
+    "sha256": "8e9c895169845d5df76227d74067eac2a2320f34d3a37bd1be6779304a88140b"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_standard_ningbo/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.8036072170582967,
+    "sha256": "f775ff8528bc0acde909d00565daefe436131efaa02e99a9137231b412c33ff6"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_standard_ptbxl/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.8443859177110312,
+    "sha256": "061fd0d2a6e327e50173fba7b9e0d2398623fb19bff780ab26611867dbef769e"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_structured_chapman_shaoxing/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_structured_chapman_shaoxing/history.json",
+    "category": "original",
+    "epochs": 27,
+    "best_epoch": 21,
+    "best_monitor": 0.9488138913902013,
+    "sha256": "b720722e2b1fe647ef5d05302ab4739e1d93e355d35d451d08e81c66aabd5a45"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_structured_georgia/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_structured_georgia/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 27,
+    "best_monitor": 0.9577345263365389,
+    "sha256": "eea3e258866b679e6a7046458200c6591de59e17069ac00a191c96d326977a84"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_structured_ningbo/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 29,
+    "best_monitor": 0.9407353704989652,
+    "sha256": "f7d1c821ebb5b5c3d154df1725a81c9373f6b1e891607f4220182963dba1b672"
+  },
+  {
+    "path": "results/training_history/replication/seed43/transformer_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed43/transformer_structured_ptbxl/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 30,
+    "best_monitor": 0.9564427330432579,
+    "sha256": "3a03bd27001fdcbebea085369ead15d2891b6abcfc78fc93c5283c282ad39b8e"
+  },
+  {
+    "path": "results/training_history/replication/seed44/rescnn_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/rescnn_standard_ningbo/history.json",
+    "category": "original",
+    "epochs": 8,
+    "best_epoch": 2,
+    "best_monitor": 0.9258254907804074,
+    "sha256": "37b62d8c55880b5522059b558f6ac98ce1867b9b75dc540148385ef59cedc0ad"
+  },
+  {
+    "path": "results/training_history/replication/seed44/rescnn_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/rescnn_standard_ptbxl/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.9441636779092356,
+    "sha256": "cbe17e88a95250f2e98b150f362a807ac6beff6800f988e85a9a469738c99a2a"
+  },
+  {
+    "path": "results/training_history/replication/seed44/rescnn_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/rescnn_structured_ningbo/history.json",
+    "category": "original",
+    "epochs": 16,
+    "best_epoch": 10,
+    "best_monitor": 0.9552965932070705,
+    "sha256": "be4ab47c27a96a39710b42878c0a57ff624c7f80d0e8fccb36092e0f959b22e0"
+  },
+  {
+    "path": "results/training_history/replication/seed44/rescnn_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/rescnn_structured_ptbxl/history.json",
+    "category": "original",
+    "epochs": 18,
+    "best_epoch": 12,
+    "best_monitor": 0.9675741300617977,
+    "sha256": "500ffcb60059316191649a23c2d81f403ea2f2534a8b0c016b45f8f443395095"
+  },
+  {
+    "path": "results/training_history/replication/seed44/transformer_standard_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/transformer_standard_ningbo/history.json",
+    "category": "original",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.7915261032190498,
+    "sha256": "c7dc8490bbe0e578bd4c141328c40e294a10d983e5406858e07ade292184d9a7"
+  },
+  {
+    "path": "results/training_history/replication/seed44/transformer_standard_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/transformer_standard_ptbxl/history.json",
+    "category": "original",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.8133095680902468,
+    "sha256": "216a977cd778e82f31e4ed0ff8d526fd0851fb63646b24504ac0e38a4e41e717"
+  },
+  {
+    "path": "results/training_history/replication/seed44/transformer_structured_ningbo/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/transformer_structured_ningbo/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 26,
+    "best_monitor": 0.9393944537561829,
+    "sha256": "4578fad85d3ef9dc4d004484e032bd1b8996cc99da62444ed394ad56cdae4d91"
+  },
+  {
+    "path": "results/training_history/replication/seed44/transformer_structured_ptbxl/history.json",
+    "source_archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "archive_member": "artifacts/replication/seed44/transformer_structured_ptbxl/history.json",
+    "category": "original",
+    "epochs": 30,
+    "best_epoch": 24,
+    "best_monitor": 0.9551945155435118,
+    "sha256": "b7655498380d3071ef4d422ba5e9bde523302a69fa608dda46493c522eb630ef"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/rescnn_standard_chapman_shaoxing/final/bdc91acadf361c0c6e1147fd78ee9846ee2cd870dc4e35d95f72ea72b4ef7a7e/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/rescnn_standard_chapman_shaoxing/final/bdc91acadf361c0c6e1147fd78ee9846ee2cd870dc4e35d95f72ea72b4ef7a7e/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9092542460195526,
+    "sha256": "09b20bd85a7bb735869414835d9292d5e6e61ee9e95c9b528646d069c252d05e"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/rescnn_standard_georgia/final/16d103da12743fba1b87c6f11088231fc9f16c03f07f4763d09dabaaa24d7d23/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/rescnn_standard_georgia/final/16d103da12743fba1b87c6f11088231fc9f16c03f07f4763d09dabaaa24d7d23/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 7,
+    "best_epoch": 1,
+    "best_monitor": 0.9246962247367356,
+    "sha256": "afe1d40caea73cd5350f1a921223534639e4e7df08c3d9d89f25e00472147e5a"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/rescnn_structured_chapman_shaoxing/final/98becd011c7e11f2a4f7ab34794924ae240db6dd80e3a58250b9b2f094ed4d54/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/rescnn_structured_chapman_shaoxing/final/98becd011c7e11f2a4f7ab34794924ae240db6dd80e3a58250b9b2f094ed4d54/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 17,
+    "best_epoch": 11,
+    "best_monitor": 0.9612200942875111,
+    "sha256": "0cea8fdf53db9648fd62e75889a27010c5867e3e86effe05584a92bcac2e79f6"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/rescnn_structured_georgia/final/16111c6d3a3f97dc9ec2dd95da927c5abfcf55d105bae531001adeef91677fa6/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/rescnn_structured_georgia/final/16111c6d3a3f97dc9ec2dd95da927c5abfcf55d105bae531001adeef91677fa6/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 18,
+    "best_epoch": 12,
+    "best_monitor": 0.9697774859599747,
+    "sha256": "5c3262ba2d3dec75367d074b109b1ee5777f53ace8f5090cde6cff336f26e40a"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/transformer_standard_chapman_shaoxing/final/b4418de479984bd0562f4e998538fa7159b7850c5e3773a22dbd5abc94077e81/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/transformer_standard_chapman_shaoxing/final/b4418de479984bd0562f4e998538fa7159b7850c5e3773a22dbd5abc94077e81/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 13,
+    "best_epoch": 7,
+    "best_monitor": 0.8280904543745841,
+    "sha256": "2407b1abe7d92afd854f22b5e96e26815a76de33d41af57730ebe4e400dde7f7"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/transformer_standard_georgia/final/a1f49f8930203ecd64d4597b1d8b4073d338b1506af35beabb3ab07bdad49e9d/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/transformer_standard_georgia/final/a1f49f8930203ecd64d4597b1d8b4073d338b1506af35beabb3ab07bdad49e9d/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 9,
+    "best_epoch": 3,
+    "best_monitor": 0.8169581138798903,
+    "sha256": "0718084dc790eb74827606e4abb376063124d9bc98f045b1cd40b3af801bb1ab"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/transformer_structured_chapman_shaoxing/final/6baaf17fd6f4beb03129498988a25bc1b8ddbe37952158fde55711cee90999dd/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/transformer_structured_chapman_shaoxing/final/6baaf17fd6f4beb03129498988a25bc1b8ddbe37952158fde55711cee90999dd/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 30,
+    "best_epoch": 25,
+    "best_monitor": 0.9506498154776588,
+    "sha256": "e92f0e24d0f627386ff94dbf8562558f56cce07aa4d9f3153d9fcaaadc38d2a0"
+  },
+  {
+    "path": "results/training_history/extensions/gpu_final_v9/replication/seed44/transformer_structured_georgia/final/66fac73b6f566d0080db48d633d958a844b8a4d46916f94d41654fd5c6e54f7c/history.json",
+    "source_archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "archive_member": "artifacts/extensions/gpu_final_v9/replication/seed44/transformer_structured_georgia/final/66fac73b6f566d0080db48d633d958a844b8a4d46916f94d41654fd5c6e54f7c/history.json",
+    "category": "original_seed44_extension",
+    "epochs": 30,
+    "best_epoch": 30,
+    "best_monitor": 0.9582809055258643,
+    "sha256": "9d74eaf2e7d97ac8106771c9287a9231d1ad8fb67ee0771e6dee8b6326f20517"
+  }
+]

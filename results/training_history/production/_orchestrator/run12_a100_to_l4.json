@@ -1,0 +1,14 @@
+{
+  "event": "accelerator_recovery",
+  "timestamp_utc": "2026-11-16T13:04:20.949454+00:00",
+  "reason": "Colab A100 runtime eviction",
+  "production_commit": "73a98b52d4013ce0c06640b3518286d003236348",
+  "run": "transformer_structured_chapman_shaoxing",
+  "resume_checkpoint_epoch": 16,
+  "previous_accelerator": "NVIDIA A100-SXM4-40GB",
+  "new_accelerator": "NVIDIA L4",
+  "pytorch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "resume_policy": "normal epoch-boundary resume",
+  "scientific_configuration_changed": false
+}

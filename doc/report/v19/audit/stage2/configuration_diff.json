@@ -1,0 +1,27 @@
+{
+  "runtime": {
+    "early": {
+      "mode": "production",
+      "device": "cuda",
+      "num_workers": 2,
+      "git_commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+      "n_train": 36339,
+      "n_validation": 6058,
+      "manifest_sha256": "a6904557541058f59fd425542750a3b5c153f29a264ce048c5914840b551ecdd",
+      "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
+      "threshold_policy": "per-lead"
+    },
+    "final": {
+      "mode": "production",
+      "device": "cuda",
+      "num_workers": 2,
+      "git_commit": "4d64b1cdd2910f1da7f99a583e31c8d15929b2ac",
+      "n_train": 36339,
+      "n_validation": 6058,
+      "manifest_sha256": "a6904557541058f59fd425542750a3b5c153f29a264ce048c5914840b551ecdd",
+      "label_map_sha256": "f9b4b6eeedcc0ee576633f43d0ed95475ffe33ff97ebd046aed99bcc1aa2c22c",
+      "threshold_policy": "per-lead",
+      "n_test": 33256
+    }
+  }
+}

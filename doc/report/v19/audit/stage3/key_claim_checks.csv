@@ -1,0 +1,53 @@
+claim,source,observed,expected,absolute_tolerance,status
+Official 2 leads AUROC gain pp,core_macro.csv,13.97795110755888,13.98,0.0051,PASS
+Official 2 leads positive intervals,core_macro.csv,24.0,24.0,1e-10,PASS
+Official 3 leads AUROC gain pp,core_macro.csv,9.12119455970204,9.12,0.0051,PASS
+Official 3 leads positive intervals,core_macro.csv,24.0,24.0,1e-10,PASS
+Official 4 leads AUROC gain pp,core_macro.csv,8.92398553117979,8.92,0.0051,PASS
+Official 4 leads positive intervals,core_macro.csv,24.0,24.0,1e-10,PASS
+Official 6 leads AUROC gain pp,core_macro.csv,8.31227989112587,8.31,0.0051,PASS
+Official 6 leads positive intervals,core_macro.csv,22.0,22.0,1e-10,PASS
+Official 12 leads AUROC gain pp,core_macro.csv,0.6977549809941099,0.7,0.0051,PASS
+Official 12 leads positive intervals,core_macro.csv,15.0,15.0,1e-10,PASS
+Official 2 lead four-way interaction pp,official_robustness_interactions.csv,13.280196126564755,13.28,0.0051,PASS
+Official 2 lead four-way positive intervals,official_robustness_interactions.csv,24.0,24.0,1e-10,PASS
+Official 3 lead four-way interaction pp,official_robustness_interactions.csv,8.42343957870792,8.42,0.0051,PASS
+Official 3 lead four-way positive intervals,official_robustness_interactions.csv,24.0,24.0,1e-10,PASS
+Official 4 lead four-way interaction pp,official_robustness_interactions.csv,8.226230550185669,8.23,0.0051,PASS
+Official 4 lead four-way positive intervals,official_robustness_interactions.csv,24.0,24.0,1e-10,PASS
+Official 6 lead four-way interaction pp,official_robustness_interactions.csv,7.614524910131745,7.61,0.0051,PASS
+Official 6 lead four-way positive intervals,official_robustness_interactions.csv,23.0,23.0,1e-10,PASS
+unseen_strategy mean pp,unseen_macro.csv,7.85134476387347,7.85,0.0051,PASS
+unseen_strategy positive intervals,unseen_macro.csv,114.0,114.0,1e-10,PASS
+robustness_interaction_vs_full mean pp,unseen_macro.csv,7.07176174683382,7.07,0.0051,PASS
+robustness_interaction_vs_full positive intervals,unseen_macro.csv,113.0,113.0,1e-10,PASS
+strategy_by_unseen_mask mean pp,unseen_macro.csv,-3.4613669287513997,-3.46,0.0051,PASS
+strategy_by_unseen_mask positive intervals,unseen_macro.csv,17.0,17.0,1e-10,PASS
+standard_unseen_minus_full mean pp,unseen_macro.csv,-10.05846559732647,-10.06,0.0051,PASS
+standard_unseen_minus_full positive intervals,unseen_macro.csv,3.0,3.0,1e-10,PASS
+structured_unseen_minus_full mean pp,unseen_macro.csv,-2.98670385049264,-2.99,0.0051,PASS
+structured_unseen_minus_full positive intervals,unseen_macro.csv,7.0,7.0,1e-10,PASS
+standard_unseen_minus_official mean pp,unseen_macro.csv,0.99972389170728,1.0,0.0051,PASS
+standard_unseen_minus_official positive intervals,unseen_macro.csv,63.0,63.0,1e-10,PASS
+structured_unseen_minus_official mean pp,unseen_macro.csv,-2.46164303704411,-2.46,0.0051,PASS
+structured_unseen_minus_official positive intervals,unseen_macro.csv,27.0,27.0,1e-10,PASS
+label_only mean BA %,rq2_probes.csv,50.75832239422857,50.76,0.0051,PASS
+neural_only mean BA %,rq2_probes.csv,66.14710376049325,66.15,0.0051,PASS
+neural_only intervals above chance,rq2_probes.csv,60.0,60.0,1e-10,PASS
+neural_plus_diagnoses mean BA %,rq2_probes.csv,68.28719378293961,68.29,0.0051,PASS
+pattern_centered mean BA %,rq2_probes.csv,61.070729646267274,61.07,0.0051,PASS
+pattern_centered intervals above chance,rq2_probes.csv,60.0,60.0,1e-10,PASS
+neural versus label positive,rq2_probes.csv,54.0,54.0,1e-10,PASS
+combined versus label positive,rq2_probes.csv,60.0,60.0,1e-10,PASS
+corruption interaction auroc pp,corruption_overall.csv,0.049822263392800006,0.0498,5.1e-05,PASS
+corruption interaction auroc pos,corruption_overall.csv,38.0,38.0,1e-10,PASS
+corruption interaction auroc neg,corruption_overall.csv,15.0,15.0,1e-10,PASS
+corruption interaction auprc pp,corruption_overall.csv,0.11174983155805,0.1117,5.1e-05,PASS
+corruption interaction auprc pos,corruption_overall.csv,28.0,28.0,1e-10,PASS
+corruption interaction auprc neg,corruption_overall.csv,7.0,7.0,1e-10,PASS
+XGBoost two-lead auroc %,xgboost_means.csv,76.63725129943674,76.64,0.0051,PASS
+XGBoost two-lead auprc %,xgboost_means.csv,44.64286538398406,44.64,0.0051,PASS
+XGBoost two-lead f1 %,xgboost_means.csv,44.27000187714104,44.27,0.0051,PASS
+Corrected conditional result rows,diagnosis_conditional_corrected.csv,3248.0,3248.0,1e-10,PASS
+Original model identities,original_point_metrics.csv,48.0,48.0,1e-10,PASS
+Final main-text pages,compiled PDF,10.0,10.0,1e-10,PASS
