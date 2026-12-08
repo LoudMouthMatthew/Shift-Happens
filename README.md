@@ -1,6 +1,10 @@
 # Shift-Happens
 FA26 CSCI 566 Course Project
 
+## Final report V19 reproducibility snapshot
+
+The December final report is supported by the [V19 reproducibility guide](doc/report/v19/REPRODUCIBILITY.md), [final report](doc/report/v19/main.pdf), [recovered training histories](results/training_history/README.md), and [historical analysis workers](scripts/analysis/final_workers/README.md). The V19 evidence supplements the earlier November 25 V18 release without changing the frozen model training code or dataset manifests.
+
 Current integration/experiment readiness is tracked in
 [`doc/final_integration_checklist.md`](doc/final_integration_checklist.md).
 

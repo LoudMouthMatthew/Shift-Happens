@@ -1,0 +1,90 @@
+{
+  "runs": {
+    "rescnn_standard_chapman_shaoxing": {
+      "architecture": "residual_cnn",
+      "holdout": "Chapman-Shaoxing",
+      "status": "completed",
+      "strategy": "standard",
+      "updated_at": "2026-11-16T05:25:53.784162+00:00"
+    },
+    "rescnn_standard_georgia": {
+      "architecture": "residual_cnn",
+      "holdout": "Georgia",
+      "status": "completed",
+      "strategy": "standard",
+      "updated_at": "2026-11-15T23:19:52.189685+00:00"
+    },
+    "rescnn_standard_ptbxl": {
+      "architecture": "residual_cnn",
+      "holdout": "PTB-XL",
+      "status": "completed",
+      "strategy": "standard",
+      "updated_at": "2026-11-15T17:27:49.666313+00:00"
+    },
+    "rescnn_structured_chapman_shaoxing": {
+      "architecture": "residual_cnn",
+      "holdout": "Chapman-Shaoxing",
+      "status": "completed",
+      "strategy": "structured_lead_dropout",
+      "updated_at": "2026-11-16T07:02:56.106875+00:00"
+    },
+    "rescnn_structured_georgia": {
+      "architecture": "residual_cnn",
+      "holdout": "Georgia",
+      "status": "completed",
+      "strategy": "structured_lead_dropout",
+      "updated_at": "2026-11-16T01:06:58.434526+00:00"
+    },
+    "rescnn_structured_ptbxl": {
+      "architecture": "residual_cnn",
+      "holdout": "PTB-XL",
+      "status": "completed",
+      "strategy": "structured_lead_dropout",
+      "updated_at": "2026-11-15T18:59:37.205474+00:00"
+    },
+    "transformer_standard_chapman_shaoxing": {
+      "architecture": "waveform_transformer",
+      "holdout": "Chapman-Shaoxing",
+      "status": "completed",
+      "strategy": "standard",
+      "updated_at": "2026-11-16T07:47:40.645338+00:00"
+    },
+    "transformer_standard_georgia": {
+      "architecture": "waveform_transformer",
+      "holdout": "Georgia",
+      "status": "completed",
+      "strategy": "standard",
+      "updated_at": "2026-11-16T02:02:19.532703+00:00"
+    },
+    "transformer_standard_ptbxl": {
+      "architecture": "waveform_transformer",
+      "holdout": "PTB-XL",
+      "status": "completed",
+      "strategy": "standard",
+      "updated_at": "2026-11-15T20:15:34.929640+00:00"
+    },
+    "transformer_structured_chapman_shaoxing": {
+      "architecture": "waveform_transformer",
+      "holdout": "Chapman-Shaoxing",
+      "status": "running",
+      "strategy": "structured_lead_dropout",
+      "updated_at": "2026-11-16T07:48:08.329390+00:00"
+    },
+    "transformer_structured_georgia": {
+      "architecture": "waveform_transformer",
+      "holdout": "Georgia",
+      "status": "completed",
+      "strategy": "structured_lead_dropout",
+      "updated_at": "2026-11-16T04:30:24.012596+00:00"
+    },
+    "transformer_structured_ptbxl": {
+      "architecture": "waveform_transformer",
+      "holdout": "PTB-XL",
+      "status": "completed",
+      "strategy": "structured_lead_dropout",
+      "updated_at": "2026-11-15T22:34:19.293676+00:00"
+    }
+  },
+  "updated_at": "2026-11-16T07:48:08.329390+00:00",
+  "version": 1
+}

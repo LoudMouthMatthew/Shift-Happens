@@ -1,0 +1,50 @@
+[
+  {
+    "archive": "Shift_Happens_Research_Results_20261124T023131Z.zip",
+    "manifest_hashes_verified": 0,
+    "members": 3450,
+    "zip_sha256": "47fc930c36372767a3eb91f3bcf8d47a53c423dd287dbc684f1d1c2311abc26b"
+  },
+  {
+    "archive": "Shift_Happens_Final_Research_20261125T023445422448Z_e03e4cd1.zip",
+    "manifest_hashes_verified": 13675,
+    "members": 13676,
+    "zip_sha256": "50e841b1ea9ddd966322975d18fd8d4cc0dd8a9eb6fc743184ad5950b3d9bea8"
+  },
+  {
+    "archive": "Shift_Happens_V15_Consolidated_20261125T124632343212Z_9da37aa9.zip",
+    "manifest_hashes_verified": 4185,
+    "members": 4186,
+    "zip_sha256": "9da8bd77f2cf62b3e9e8d439e8003c40ea00149371a672c323cd187cbd4ae29f"
+  },
+  {
+    "archive": "Shift_Happens_Poster_Cutoff_20261125.zip",
+    "manifest_hashes_verified": 25,
+    "members": 26,
+    "zip_sha256": "3929269d8761951b81421cf3602210c97831f9d6d3db46efae8d10b821a7ab5a"
+  },
+  {
+    "archive": "Shift_Happens_Consolidated_20261201T024048139121Z_5c6477bc.zip",
+    "manifest_hashes_verified": 3066,
+    "members": 3067,
+    "zip_sha256": "4d9008262fcfee63472af5dfbd704a4573d9d233d7ffc20c0185a4f5fb58f18d"
+  },
+  {
+    "archive": "Shift_Happens_Final_Extensions_20261202T085914821513Z_91f34e36.zip",
+    "manifest_hashes_verified": 1760,
+    "members": 1761,
+    "zip_sha256": "9ec4297d43424dc5fb9f31c9211f6d2ebb1a2b862c5fb608a7b9088e8b6fbf80"
+  },
+  {
+    "archive": "Shift_Happens_Final_Followup_20261203T031427965888Z_a9c9762c.zip",
+    "manifest_hashes_verified": 676,
+    "members": 677,
+    "zip_sha256": "7666d2b6b8a4e7bbe06fd8b7d5f3dc58e7eaa76b8b82c0205e62300e90c30bd3"
+  },
+  {
+    "archive": "Shifts_Happen_Handoff_v18.zip",
+    "manifest_hashes_verified": 66,
+    "members": 67,
+    "zip_sha256": "78fcc5bfa60f7f3ab0d6eeb8102128d0d139198fc3bfda8039b5e5bbfcf9302e"
+  }
+]
