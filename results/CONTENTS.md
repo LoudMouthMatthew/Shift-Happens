@@ -16,7 +16,7 @@ This is a curated research snapshot, not a copy of the ignored runtime `outputs/
 - `results/rq1/` and `results/rq3/`: committed aggregate task records, attempts where present, session-level tables and handoffs.
 - `results/rq2/aggregate_items/`: aggregate derivatives of 157 committed RQ2 records. Per-record `predicted` arrays are omitted; original record and result hashes, fitted probe parameters and aggregate metrics are retained. `probe_intervals.csv` contains the 683 available intervals. Derivative hashes are not original result hashes.
 - `results/provenance/collection/`: original handoff paths/hashes, collection status, selected generation-pinned GCS provenance and source archive digests.
-- `scripts/analysis/`: exact supplied GPU/CPU execution notebooks and Python cells, including the CPU A targeted recovery worker.
+- `scripts/orchestration/analysis/`: exact supplied GPU/CPU execution notebooks and Python cells, including the CPU A targeted recovery worker.
 
 ## Storage and verification
 

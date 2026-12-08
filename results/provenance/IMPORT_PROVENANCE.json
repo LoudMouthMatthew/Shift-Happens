@@ -8322,7 +8322,7 @@
     },
     {
       "bytes": 148028,
-      "path": "scripts/analysis/cpu_a_v15/CPU_A_V15_Cell_1.py",
+      "path": "scripts/orchestration/analysis/cpu_a_v15/CPU_A_V15_Cell_1.py",
       "previous_snapshot_path": "analysis_code/cpu_a_v15/CPU_A_V15_Cell_1.py",
       "sha256": "6fc74bed11dfdd035a843bbca56d6e10d1f5ff668ba1e50f778c2436fb85c62b",
       "source_archive": "CPU_A_V15_Cell_1.py",
@@ -8332,7 +8332,7 @@
     },
     {
       "bytes": 22723,
-      "path": "scripts/analysis/cpu_a_v15/CPU_A_V15_Cell_2.py",
+      "path": "scripts/orchestration/analysis/cpu_a_v15/CPU_A_V15_Cell_2.py",
       "previous_snapshot_path": "analysis_code/cpu_a_v15/CPU_A_V15_Cell_2.py",
       "sha256": "083b19711ec37ca3d174c9e4b68999d67dfafa36269dd6972497f620f90d3831",
       "source_archive": "CPU_A_V15_Cell_2.py",
@@ -8342,7 +8342,7 @@
     },
     {
       "bytes": 184443,
-      "path": "scripts/analysis/cpu_a_v15/Shift_Happens_CPU_A_V15.ipynb",
+      "path": "scripts/orchestration/analysis/cpu_a_v15/Shift_Happens_CPU_A_V15.ipynb",
       "previous_snapshot_path": "analysis_code/cpu_a_v15/Shift_Happens_CPU_A_V15.ipynb",
       "sha256": "3352ca5baced9b3822fa54f56a3fe6aa998ed95d214ebba2c3d60a1cb4f6e748",
       "source_archive": "Shift_Happens_CPU_A_V15.ipynb",
@@ -8352,7 +8352,7 @@
     },
     {
       "bytes": 43077,
-      "path": "scripts/analysis/cpu_b_v15/CPU_B_V15_Cell_1.py",
+      "path": "scripts/orchestration/analysis/cpu_b_v15/CPU_B_V15_Cell_1.py",
       "previous_snapshot_path": "analysis_code/cpu_b_v15/CPU_B_V15_Cell_1.py",
       "sha256": "009a6abb0e63f0f1f07d2a597c655ea274eca3e9c3c56f33e9fcb9b6cc4c6af2",
       "source_archive": "CPU_B_V15_Cell_1.py",
@@ -8362,7 +8362,7 @@
     },
     {
       "bytes": 24333,
-      "path": "scripts/analysis/cpu_b_v15/CPU_B_V15_Cell_2.py",
+      "path": "scripts/orchestration/analysis/cpu_b_v15/CPU_B_V15_Cell_2.py",
       "previous_snapshot_path": "analysis_code/cpu_b_v15/CPU_B_V15_Cell_2.py",
       "sha256": "49e19086f50f01a23a3632b9f3ffd7fd2e8dc13be9728f48c733c490e6f1f3a7",
       "source_archive": "CPU_B_V15_Cell_2.py",
@@ -8372,7 +8372,7 @@
     },
     {
       "bytes": 73911,
-      "path": "scripts/analysis/cpu_b_v15/Shift_Happens_CPU_B_V15.ipynb",
+      "path": "scripts/orchestration/analysis/cpu_b_v15/Shift_Happens_CPU_B_V15.ipynb",
       "previous_snapshot_path": "analysis_code/cpu_b_v15/Shift_Happens_CPU_B_V15.ipynb",
       "sha256": "186b0e4d45915850088814f7e836dd863d434646497caae634454d6ea0c96e03",
       "source_archive": "Shift_Happens_CPU_B_V15.ipynb",
@@ -8382,7 +8382,7 @@
     },
     {
       "bytes": 77625,
-      "path": "scripts/analysis/cpu_c_v15/CPU_C_V15_Cell_1.py",
+      "path": "scripts/orchestration/analysis/cpu_c_v15/CPU_C_V15_Cell_1.py",
       "previous_snapshot_path": "analysis_code/cpu_c_v15/CPU_C_V15_Cell_1.py",
       "sha256": "835ce2d4095692ffa568c2a5833c4853f0dfc9103d811eee43346fdea3db2a7e",
       "source_archive": "CPU_C_V15_Cell_1.py",
@@ -8392,7 +8392,7 @@
     },
     {
       "bytes": 29511,
-      "path": "scripts/analysis/cpu_c_v15/CPU_C_V15_Cell_2.py",
+      "path": "scripts/orchestration/analysis/cpu_c_v15/CPU_C_V15_Cell_2.py",
       "previous_snapshot_path": "analysis_code/cpu_c_v15/CPU_C_V15_Cell_2.py",
       "sha256": "2d61fe78d07faae478f029127b5bcdecc9a716e210b2cad4e792262f5aa99bb9",
       "source_archive": "CPU_C_V15_Cell_2.py",
@@ -8402,7 +8402,7 @@
     },
     {
       "bytes": 116433,
-      "path": "scripts/analysis/cpu_c_v15/Shift_Happens_CPU_C_V15.ipynb",
+      "path": "scripts/orchestration/analysis/cpu_c_v15/Shift_Happens_CPU_C_V15.ipynb",
       "previous_snapshot_path": "analysis_code/cpu_c_v15/Shift_Happens_CPU_C_V15.ipynb",
       "sha256": "fbd87c80400ce47791ba69b2ba92a7cf200ff3eb75f2d9d077a961cd3a9fe5da",
       "source_archive": "Shift_Happens_CPU_C_V15.ipynb",
@@ -8412,7 +8412,7 @@
     },
     {
       "bytes": 160866,
-      "path": "scripts/analysis/cpu_a_v15_recovery/CPU_A_V15_Recovery_Cell_1.py",
+      "path": "scripts/orchestration/analysis/cpu_a_v15_recovery/CPU_A_V15_Recovery_Cell_1.py",
       "previous_snapshot_path": "analysis_code/cpu_a_v15_recovery/CPU_A_V15_Recovery_Cell_1.py",
       "sha256": "92c8a1aa69f24ab7965082af10f982d7285c18606d068158a159f10c2ef4e2af",
       "source_archive": "CPU_A_V15_Recovery_Cell_1.py",
@@ -8422,7 +8422,7 @@
     },
     {
       "bytes": 22729,
-      "path": "scripts/analysis/cpu_a_v15_recovery/CPU_A_V15_Recovery_Cell_2.py",
+      "path": "scripts/orchestration/analysis/cpu_a_v15_recovery/CPU_A_V15_Recovery_Cell_2.py",
       "previous_snapshot_path": "analysis_code/cpu_a_v15_recovery/CPU_A_V15_Recovery_Cell_2.py",
       "sha256": "0fbfa26498133836f96b3837e68ac11ed518596ca3df5e5698b41b0caf3d9b77",
       "source_archive": "CPU_A_V15_Recovery_Cell_2.py",
@@ -8432,7 +8432,7 @@
     },
     {
       "bytes": 197364,
-      "path": "scripts/analysis/cpu_a_v15_recovery/Shift_Happens_CPU_A_V15_Recovery.ipynb",
+      "path": "scripts/orchestration/analysis/cpu_a_v15_recovery/Shift_Happens_CPU_A_V15_Recovery.ipynb",
       "previous_snapshot_path": "analysis_code/cpu_a_v15_recovery/Shift_Happens_CPU_A_V15_Recovery.ipynb",
       "sha256": "d4ff602f03d763ef37301973e76d6035e264e0365d396d8bafb816387729dfb1",
       "source_archive": "Shift_Happens_CPU_A_V15_Recovery.ipynb",
@@ -8442,7 +8442,7 @@
     },
     {
       "bytes": 56628,
-      "path": "scripts/analysis/previous_workers/Shift_Happens_GPU_V8.ipynb",
+      "path": "scripts/orchestration/analysis/previous_workers/Shift_Happens_GPU_V8.ipynb",
       "previous_snapshot_path": "analysis_code/previous_workers/Shift_Happens_GPU_V8.ipynb",
       "sha256": "96601442ca02a1e31ae4cb6c75ca6d36ab1f491cef1ec4f5be3d063fa615528c",
       "source_archive": "Shift_Happens_GPU_V8.ipynb",
@@ -8452,7 +8452,7 @@
     },
     {
       "bytes": 16912,
-      "path": "scripts/analysis/previous_workers/GPU_V8_Cell_1.py",
+      "path": "scripts/orchestration/analysis/previous_workers/GPU_V8_Cell_1.py",
       "previous_snapshot_path": "analysis_code/previous_workers/GPU_V8_Cell_1.py",
       "sha256": "fdf4c280d0401f56b8d0dbd78e5e2ba3562c79839323b4b80002a20e856ce61f",
       "source_archive": "GPU_V8_Cell_1.py",
@@ -8462,7 +8462,7 @@
     },
     {
       "bytes": 33596,
-      "path": "scripts/analysis/previous_workers/GPU_V8_Cell_2.py",
+      "path": "scripts/orchestration/analysis/previous_workers/GPU_V8_Cell_2.py",
       "previous_snapshot_path": "analysis_code/previous_workers/GPU_V8_Cell_2.py",
       "sha256": "b720de51212c17223c26ef59a5051e7d98ec48002b3ab51241c229b2069adc51",
       "source_archive": "GPU_V8_Cell_2.py",
@@ -8472,7 +8472,7 @@
     },
     {
       "bytes": 50703,
-      "path": "scripts/analysis/previous_workers/Shift_Happens_CPU_C_V14.ipynb",
+      "path": "scripts/orchestration/analysis/previous_workers/Shift_Happens_CPU_C_V14.ipynb",
       "previous_snapshot_path": "analysis_code/previous_workers/Shift_Happens_CPU_C_V14.ipynb",
       "sha256": "ebc63df4f14327f9a995271b31b92ae0fff7936c7fd463b5178f3fa7df7b30bd",
       "source_archive": "Shift_Happens_CPU_C_V14.ipynb",
@@ -8482,7 +8482,7 @@
     },
     {
       "bytes": 4711,
-      "path": "scripts/analysis/previous_workers/CPU_C_V14_Cell_1.py",
+      "path": "scripts/orchestration/analysis/previous_workers/CPU_C_V14_Cell_1.py",
       "previous_snapshot_path": "analysis_code/previous_workers/CPU_C_V14_Cell_1.py",
       "sha256": "7984454402cd89fc6a498da43de70b14a2bacc1460411f57552d7cdb5c072a87",
       "source_archive": "CPU_C_V14_Cell_1.py",
@@ -8492,7 +8492,7 @@
     },
     {
       "bytes": 40375,
-      "path": "scripts/analysis/previous_workers/CPU_C_V14_Cell_2.py",
+      "path": "scripts/orchestration/analysis/previous_workers/CPU_C_V14_Cell_2.py",
       "previous_snapshot_path": "analysis_code/previous_workers/CPU_C_V14_Cell_2.py",
       "sha256": "45815cee8e502213e4c7df0a59631b1cc772be04144524369a0986067a4f6e23",
       "source_archive": "CPU_C_V14_Cell_2.py",
@@ -8511,11 +8511,11 @@
       "transformation": "summary projection plus independently verified counts and source hashes"
     },
     {
-      "bytes": 3146,
+      "bytes": 3160,
       "path": "results/CONTENTS.md",
       "previous_snapshot_path": "CONTENTS.md",
       "previous_snapshot_sha256": "3fc4f91b81a40104f0f29d6c5af46ab4a9084ac41074ffd3128571ec46678850",
-      "sha256": "8697d4d2bc35e6372849c844e3e12d1e907b0c3a168fffe99b212c4143352b8e",
+      "sha256": "05c3ec588a3c77474d2fb938d77c143562e2b0eca7342ea91cd67c3321ac0630",
       "source_archive": null,
       "source_member": null,
       "source_sha256": null,

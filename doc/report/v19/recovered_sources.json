@@ -721,91 +721,91 @@
     "bytes": 32182
   },
   {
-    "path": "scripts/analysis/final_workers/Shift_Happens_CPU_A_V17.ipynb",
+    "path": "scripts/orchestration/analysis/final_workers/Shift_Happens_CPU_A_V17.ipynb",
     "source": "Shift_Happens_CPU_A_V17.ipynb",
     "transformation": "stripped outputs and repeated independent status cells",
     "sha256": "2d5d6a1f876aba6e7f79db5db3a72e3ce4bc4b0fda8fb888f0f57a08cf990a7b",
     "bytes": 53613
   },
   {
-    "path": "scripts/analysis/final_workers/Shift_Happens_CPU_B_V17.ipynb",
+    "path": "scripts/orchestration/analysis/final_workers/Shift_Happens_CPU_B_V17.ipynb",
     "source": "Shift_Happens_CPU_B_V17.ipynb",
     "transformation": "stripped outputs and repeated independent status cells",
     "sha256": "c6e8cc6d911608f6416e2e85a60f0d95ac6fe05095753f5634312d8dc989bb6a",
     "bytes": 54028
   },
   {
-    "path": "scripts/analysis/final_workers/Shift_Happens_GPU_V10.ipynb",
+    "path": "scripts/orchestration/analysis/final_workers/Shift_Happens_GPU_V10.ipynb",
     "source": "Shift_Happens_GPU_V10.ipynb",
     "transformation": "stripped outputs and repeated independent status cells",
     "sha256": "424ff96a31f16962283ee1348d63408ff4cd9942d4a15b13ed1069a0a3bfb667",
     "bytes": 48901
   },
   {
-    "path": "scripts/analysis/final_workers/Shift_Happens_Collect_Final.ipynb",
+    "path": "scripts/orchestration/analysis/final_workers/Shift_Happens_Collect_Final.ipynb",
     "source": "Shift_Happens_Collect_Final.ipynb",
     "transformation": "stripped outputs and repeated independent status cells",
     "sha256": "f295e333374e1d88dbe980641c973d4d7d5eb9fbd5fda72d58efe532be64a9dd",
     "bytes": 8560
   },
   {
-    "path": "scripts/analysis/final_workers/Shift_Happens_CPU_A_V11_Independent_Audit.ipynb",
+    "path": "scripts/orchestration/analysis/final_workers/Shift_Happens_CPU_A_V11_Independent_Audit.ipynb",
     "source": "Shift_Happens_CPU_A_V11_Independent_Audit.ipynb",
     "transformation": "stripped outputs and repeated independent status cells",
     "sha256": "b37af97279c4d7a74441359be182204acf4225f751c90b79ce221ac38298f6a0",
     "bytes": 26828
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_lead_worker.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_lead_worker.py",
     "source": "Shift_Happens_CPU_B_Lead_Degradation_Bootstrap.ipynb:cell 4",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "26500ce6837b2dcf4b85811f55a91b3faafcf7e5cd030d49dc838f1c645b7212",
     "bytes": 8512
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_b_xgb_importance.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_b_xgb_importance.py",
     "source": "Shift_Happens_CPU_B_XGBoost_Importance.ipynb:cell 3",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "5c9b1bee4a10f83ec04e9dae262c4f90439876d7f680c4e81164117edb0bb06d",
     "bytes": 12847
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_b_disagreement_worker.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_b_disagreement_worker.py",
     "source": "Shift_Happens_CPU_B_Disagreement_Analysis.ipynb:cell 4",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "4524ba8160cf7227e953460741ca08bc6f931d2f61ce9ef4fa8ff8417be1e7ee",
     "bytes": 12493
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_arch_worker.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_arch_worker.py",
     "source": "Shift_Happens_CPU_A_Architecture_Bootstrap.ipynb:cell 4",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "94d8af923d7156128488cfb9c09005a3b1bd967292801dc235b9130f6fa62bc7",
     "bytes": 8645
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_b_threshold.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_b_threshold.py",
     "source": "Shift_Happens_CPU_B_Threshold_Sensitivity.ipynb:cell 4",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "99cbcc9c0430a3db5a181be2ebac4dd8dbd79d678671c7e038bc5918c4ca01ed",
     "bytes": 11981
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_jobs.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_jobs.py",
     "source": "Shift_Happens_Overnight_CPU_Analysis_v2.ipynb:cell 4",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "176af0df947680b3262d1cc89920d583d2402bd28d2cbde25723582e9c9b11f8",
     "bytes": 27947
   },
   {
-    "path": "scripts/analysis/early_workers/shift_cpu_extensions.py",
+    "path": "scripts/orchestration/analysis/early_workers/shift_cpu_extensions.py",
     "source": "Shift_Happens_Overnight_CPU_Analysis_v2.ipynb:cell 6",
     "transformation": "removed Jupyter writefile wrapper only",
     "sha256": "9e2caec29bbfbdb75d9cfd3758b78130b261266951a618296160c47523877a37",
     "bytes": 12347
   },
   {
-    "path": "scripts/analysis/final_workers/Shift_Happens_V19_Targeted_Download.ipynb",
+    "path": "scripts/orchestration/analysis/final_workers/Shift_Happens_V19_Targeted_Download.ipynb",
     "source": "Shift_Happens_V19_Targeted_Download.ipynb",
     "transformation": "stripped outputs; externalized embedded gzip manifest without changing manifest SHA256 or collector logic",
     "sha256": "0c2d7acc107fd60256f66eead3238a9be30a87f8a14bdf9acafcf87c8318b403",

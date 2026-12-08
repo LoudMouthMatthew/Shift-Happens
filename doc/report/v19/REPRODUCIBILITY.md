@@ -10,10 +10,10 @@ This additive snapshot supplements the project's existing source and November 25
 | Models and trainer | `src/models/`, `src/training/`, `src/masking/`, `scripts/train.py`, `scripts/run_experiments.py`, `configs/` |
 | XGBoost feature extraction and training | `src/baselines/`, `scripts/run_xgboost.py` |
 | Evaluation, perturbations, bootstrap and source probes | `src/evaluation/`, `src/augmentation/`, `src/analysis/`, `scripts/evaluate.py`, `scripts/bootstrap_compare.py`, `scripts/run_source_probe.py` |
-| Existing V8/V14/V15 workers | `scripts/analysis/previous_workers/`, `scripts/analysis/cpu_*_v15*/` |
+| Existing V8/V14/V15 workers | `scripts/orchestration/analysis/previous_workers/`, `scripts/orchestration/analysis/cpu_*_v15*/` |
 | Later training recovery notebook | `scripts/training/Shift_Happens_A100_Recovery_v6.ipynb` |
-| Earlier distinct CPU workers | `scripts/analysis/early_workers/` |
-| Final V10 GPU, V17 CPU A/B, collection, V11 audit and V19 targeted retrieval | `scripts/analysis/final_workers/` |
+| Earlier distinct CPU workers | `scripts/orchestration/analysis/early_workers/` |
+| Final V10 GPU, V17 CPU A/B, collection, V11 audit and V19 targeted retrieval | `scripts/orchestration/analysis/final_workers/` |
 | All recovered original/augmentation epoch histories | `results/training_history/` |
 | V19 report inputs, claim checker, figure generator, independent audits | `doc/report/v19/` |
 
